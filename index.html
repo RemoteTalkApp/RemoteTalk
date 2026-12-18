@@ -10,10 +10,10 @@
 <meta property="og:title" content="RemoteTalk — Talk to your terminal">
 <meta property="og:type" content="website">
 <meta property="og:description" content="A Mac app for dictating, editing and sending prompts to Codex CLI and Claude Code. Bring your own compatible remote.">
-<meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=2db44e4386">
+<meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=3da00498fc">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=5386e2aaad">
-<script defer src="site.js?v=6303e37df8"></script>
+<link rel="stylesheet" href="style.css?v=5972e2c6c1">
+<script defer src="site.js?v=fd2f481d18"></script>
 </head>
 <body>
 <header id="top">
@@ -22,6 +22,7 @@
    <div class="links">
     <a href="#demo" data-zh="使用演示">Demo</a>
     <a href="#app" data-zh="功能">Features</a>
+    <a href="#pro-demo" data-zh="Pro 演示">Pro demo</a>
     <a href="#editions" data-zh="版本对比">Basic vs Pro</a>
     <a href="#compatibility" data-zh="常见问题">FAQ</a>
    </div>
@@ -39,7 +40,7 @@
     <h1><span data-zh="让代码">Talk to your</span><br><span data-zh="听你的">terminal</span></h1>
     <p data-zh="用 RemoteTalk 给 Codex CLI 和 Claude Code 口述指令. 松开语音键, 草稿就出现在终端里. 检查后按 OK 发送.">Dictate prompts to Codex CLI and Claude Code with RemoteTalk. Release the mic button on your Bluetooth remote, review the draft in your terminal, then press OK to send.</p>
     <div class="hero-actions">
-     <a id="watch" class="primary" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5a1 1 0 0 1 1.5-.9l9.1 5.5a1 1 0 0 1 0 1.8l-9.1 5.5a1 1 0 0 1-1.5-.9Z"/></svg><span data-zh="观看演示">Watch demo</span><time>0:24</time></a>
+     <a id="watch" class="primary" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5a1 1 0 0 1 1.5-.9l9.1 5.5a1 1 0 0 1 0 1.8l-9.1 5.5a1 1 0 0 1-1.5-.9Z"/></svg><span data-zh="观看 Basic 演示">Watch Basic</span><time>0:32</time></a>
      <a id="build" href="https://github.com/RemoteTalkApp/RemoteTalk#build-and-run" class="secondary" data-zh="获取 Basic 源码 ↗">Build Basic ↗</a>
     </div>
     <div class="requirement"><span data-zh="仅提供软件, 需自备">Software only. Bring your own </span><a href="#compatibility" data-zh="兼容的蓝牙语音遥控器">compatible voice remote</a>.</div>
@@ -63,21 +64,21 @@
    </div>
   </div>
  </section>
- <section id="demo" class="wrap section">
-   <h2 data-zh="在终端里口述指令">From voice to prompt</h2>
+ <section id="demo" class="wrap section" data-film="basic">
+   <h2 data-zh="Basic · 在终端里口述指令">Basic · From voice to prompt</h2>
    <div class="showcase">
     <div>
      <div class="film">
-      <video width="1920" height="1080" preload="metadata" playsinline controls poster="assets/poster-en.jpg?v=2db44e4386" src="assets/demo-en.mp4?v=d656032c5a" aria-label="RemoteTalk demonstration"></video>
+      <video width="1920" height="1080" preload="metadata" playsinline controls poster="assets/poster-en.jpg?v=3da00498fc" src="assets/demo-en.mp4?v=fccb27d77b" aria-label="RemoteTalk demonstration"></video>
       <button class="play" type="button" aria-label="Play demo" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 6 20Z"/></svg></button>
      </div>
-     <div class="caption"><span data-zh="Codex CLI 实际画面, 模拟按键与语音输入, AI 配音.">Codex CLI capture with simulated input and AI voices.</span><a id="video-link" href="assets/demo-en.mp4?v=d656032c5a" data-zh="打开视频 ↗">Open video ↗</a></div>
+     <div class="caption"><span data-zh="Codex CLI 实际画面, 模拟按键与语音输入, AI 配音.">Codex CLI capture with simulated input and AI voices.</span><a id="video-link" class="video-link" href="assets/demo-en.mp4?v=fccb27d77b" data-zh="打开视频 ↗">Open video ↗</a></div>
     </div>
     <div class="chapters">
-     <button type="button" data-time="0"><time>0:00</time><span><strong data-zh="停留在 Codex CLI">Stay in Codex CLI</strong><small data-zh="点进终端里的输入框. RemoteTalk Basic 在后台运行.">Focus the prompt in your terminal. RemoteTalk Basic runs in the background.</small></span></button>
-     <button type="button" data-time="5"><time>0:05</time><span><strong data-zh="按住语音键说话">Hold the mic and speak</strong><small data-zh="说 &quot;修复登录超时的问题.&quot; 松开语音键, 文字填入终端, 等你确认.">Say “Fix the login timeout.” Release the mic button to insert the text without submitting it.</small></span></button>
-     <button type="button" data-time="10"><time>0:10</time><span><strong data-zh="按主页键换行">Tap Home for a new line</strong><small data-zh="再按住语音键说 &quot;再跑一遍测试.&quot; 松手后检查两行指令.">Hold the mic again and say “Run the tests again.” Release and review both lines.</small></span></button>
-     <button type="button" data-time="17"><time>0:17</time><span><strong data-zh="按遥控器的 OK 键">Press OK on the remote</strong><small data-zh="中间的 OK 键相当于回车. 确认光标在 Codex 输入框, 再提交指令.">The center button sends Return. Check that Codex has focus before you submit the prompt.</small></span></button>
+     <button type="button" data-time="0"><time>0:00</time><span><strong data-zh="停留在 Codex CLI">Stay in Codex CLI</strong><small data-zh="登录测试超时了. 打开 RemoteTalk Basic, 将焦点放在 Codex 输入框.">The login test timed out. With RemoteTalk Basic running, focus the Codex prompt.</small></span></button>
+     <button type="button" data-time="6"><time>0:06</time><span><strong data-zh="按住语音键说话">Hold the mic and speak</strong><small data-zh="说 &quot;修复登录超时的问题.&quot; 松开语音键, 文字填入终端, 等你确认.">Say “Fix the login timeout.” Release the mic button to insert the text without submitting it.</small></span></button>
+     <button type="button" data-time="13"><time>0:13</time><span><strong data-zh="按主页键换行">Tap Home for a new line</strong><small data-zh="再按住语音键说 &quot;再跑一遍测试.&quot; 松手后检查两行指令.">Hold the mic again and say “Run the tests again.” Release and review both lines.</small></span></button>
+     <button type="button" data-time="23"><time>0:23</time><span><strong data-zh="按遥控器的 OK 键">Press OK on the remote</strong><small data-zh="中间的 OK 键相当于回车. 确认光标在 Codex 输入框, 再提交指令.">The center button sends Return. Check that Codex has focus before you submit the prompt.</small></span></button>
     </div>
    </div>
  </section>
@@ -99,6 +100,7 @@
  <section id="editions" class="wrap section" aria-labelledby="compare-heading">
   <h2 id="compare-heading" data-zh="Basic 和 Pro 有什么区别?">Basic or Pro?</h2>
   <p data-zh="用遥控器口述、修改并发送指令, Basic 就够了. Pro 可以手动添加纠错规则, 为每个项目单独建词库, 也可以用 AI 整理口述.">Basic lets you dictate, edit and send prompts. Pro adds custom correction rules, project dictionaries and optional AI cleanup.</p>
+  <a class="underline pro-jump" href="#pro-demo" data-zh="观看 Pro 演示 · 0:43 ↓">Watch Pro · 0:43 ↓</a>
   <table aria-labelledby="compare-heading">
    <thead><tr><th scope="col" data-zh="功能">Feature</th><th scope="col">Basic<small data-zh="免费开源">Free, open source</small></th><th scope="col">Pro<small data-zh="Mac 软件授权">Mac software license</small><small><span data-zh="早鸟价">Early bird</span> <b data-zh="¥29.90">US$9.90</b></small></th></tr></thead>
    <tbody>
@@ -113,9 +115,27 @@
    </tbody>
   </table>
   <p class="terms" data-zh="Pro 仍在内测, 暂未开放购买. 早鸟价仅含软件授权, 不含遥控器. 一次买断, 可用于两台 Mac, 含一年更新. 已获授权的版本可永久使用. 第三方 AI 服务可能另行收费. Basic 已按 MIT 许可开源, 可自行编译.">Pro is in private testing and is not yet for sale. The early bird price covers the app only. No remote is included. Pay once for two Macs and one year of updates. You can keep using covered versions indefinitely. Third-party AI services may charge separately. Basic is available to build from source under the MIT License.</p>
+  <section id="pro-demo" data-film="pro" aria-labelledby="pro-heading">
+    <h2 id="pro-heading" data-zh="Pro · 让指令用对词">Pro · Get the words right</h2>
+    <div class="showcase">
+      <div>
+     <div class="film">
+      <video width="1920" height="1080" preload="metadata" playsinline controls poster="assets/pro-poster-en.jpg?v=411d446bec" src="assets/pro-demo-en.mp4?v=3be373fcba" aria-label="RemoteTalk demonstration"></video>
+      <button class="play" type="button" aria-label="Play demo" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 6 20Z"/></svg></button>
+     </div>
+     <div class="caption"><span data-zh="示例词条和 AI 整理效果, AI 配音.">Sample corrections and AI cleanup with synthetic voices.</span><a id="pro-video-link" class="video-link" href="assets/pro-demo-en.mp4?v=3be373fcba" data-zh="打开视频 ↗">Open video ↗</a></div>
+      </div>
+      <div class="chapters">
+     <button type="button" data-time="0"><time>0:00</time><span><strong data-zh="读音相近, 意思不同">One sound, two meanings</strong><small data-zh="长裤还是仓库? 看看项目词库如何区分.">Cash or cache? Hear the difference a project dictionary makes.</small></span></button>
+<button type="button" data-time="8"><time>0:08</time><span><strong data-zh="按项目设置纠错规则">Set a project rule</strong><small data-zh="保留商城里的长裤. 在后端项目里, 遇到 &quot;远程&quot; 才改成 &quot;仓库&quot;.">Keep cash at checkout. Use cache when Redis appears in a backend prompt.</small></span></button>
+<button type="button" data-time="21"><time>0:21</time><span><strong data-zh="整理成编程指令">Clean up a spoken request</strong><small data-zh="编程模式帮你去掉口头禅. AI 整理需要自备 API Key.">Coding mode removes filler words. AI cleanup requires your own API key.</small></span></button>
+<button type="button" data-time="33"><time>0:33</time><span><strong data-zh="核对后发送">Review and send</strong><small data-zh="在 Codex 里检查整理好的草稿, 按遥控器的 OK 键发送.">Check the edited prompt in Codex, then press OK on your remote.</small></span></button>
+    </div>
+    </div>
+  </section>
   <details id="pro-preview">
    <summary data-zh="查看 Pro 界面">Preview the Pro interface</summary>
-   <figure><img id="pro-view" loading="lazy" width="620" height="630" src="assets/app-en.png?v=98523b2" alt="RemoteTalk Pro with AI cleanup and project dictionaries"><figcaption data-zh="RemoteTalk Pro 内测版, 使用示例指令.">RemoteTalk Pro preview with a sample prompt.</figcaption></figure>
+   <figure><img id="pro-view" loading="lazy" width="620" height="630" src="assets/app-en.png?v=685dc161a0" alt="RemoteTalk Pro with AI cleanup and project dictionaries"><figcaption data-zh="RemoteTalk Pro 内测版, 使用示例指令.">RemoteTalk Pro preview with a sample prompt.</figcaption></figure>
   </details>
  </section>
  <section id="privacy" aria-labelledby="privacy-heading">
@@ -131,7 +151,7 @@
     <article><h3>AI ASR</h3>
      <p data-zh="松开语音键后, Mac 将录音直接发到你确认的语音识别地址. RemoteTalk 服务器不转发录音.">On release, your Mac sends the recording directly to the speech recognition URL you confirmed. RemoteTalk servers never relay your audio.</p></article>
     <article><h3 data-zh="Pro 的 AI 整理和 AI 建议">AI Cleanup and AI Suggestions in Pro</h3>
-     <p data-zh="两项功能可分别开启. 即使语音在本机识别, 开启这些功能后, 草稿或识别文字也可能在按 OK 前直接发给 DeepSeek.">Each feature is optional. Even with local recognition, enabling either can send draft or transcript text directly to DeepSeek before you press OK.</p></article>
+     <p data-zh="两项功能可分别开启. 即使语音在本机识别, 开启这些功能后, 草稿或识别文字也可能在按 OK 前直接发给你确认的文字模型服务.">Each feature is optional. Even with local recognition, enabling either can send draft or transcript text directly to the text service you approve before you press OK.</p></article>
    </div>
   </div>
  </section>

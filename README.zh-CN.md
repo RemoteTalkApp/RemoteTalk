@@ -12,7 +12,7 @@
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong> ·
   <a href="https://remotetalkapp.com/?lang=zh">官网</a> ·
-  <a href="https://remotetalkapp.com/?lang=zh#demo">观看 24 秒演示</a> ·
+  <a href="https://remotetalkapp.com/?lang=zh#demo">观看 32 秒 Basic 演示</a> ·
   <a href="#编译和运行">编译和运行</a> · <a href="LICENSE">MIT</a>
 </p>
 
