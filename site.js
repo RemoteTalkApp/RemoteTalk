@@ -27,6 +27,11 @@ function start(at) {
   video.play().catch(() => { if (video.paused) play.hidden = false; });
 }
 
+// Change only the language, keeping the asset version from the page.
+function localizedMedia(path, locale) {
+  return path.replace(/-(en|zh)(?=\.)/, '-' + locale);
+}
+
 function localize(locale) {
   const zh = locale === 'zh';
   document.documentElement.lang = zh ? 'zh-Hans' : 'en';
@@ -42,16 +47,16 @@ function localize(locale) {
     (zh ? '/blob/main/README.zh-CN.md#编译和运行' : '#build-and-run');
   const app = document.querySelector('#app-view');
   app.alt = zh ? 'RemoteTalk Basic 界面和登录超时示例指令' : 'RemoteTalk Basic with a sample login timeout prompt';
-  app.src = 'assets/basic-' + locale + '.png';
+  app.src = localizedMedia(app.getAttribute('src'), locale);
   const pro = document.querySelector('#pro-view');
   pro.alt = zh ? 'RemoteTalk Pro 界面中的 AI 整理和项目词库' : 'RemoteTalk Pro with AI cleanup and project dictionaries';
-  pro.src = 'assets/app-' + locale + '.png';
+  pro.src = localizedMedia(pro.getAttribute('src'), locale);
   play.setAttribute('aria-label', zh ? '播放演示' : 'Play demo');
   video.setAttribute('aria-label', zh ? 'RemoteTalk 操作演示' : 'RemoteTalk demonstration');
-  const src = 'assets/demo-' + locale + '.mp4';
+  const src = localizedMedia(video.getAttribute('src'), locale);
   if (video.getAttribute('src') !== src) {
     video.pause();
-    video.poster = 'assets/poster-' + locale + '.jpg';
+    video.poster = localizedMedia(video.getAttribute('poster'), locale);
     video.src = src;
     document.querySelector('#video-link').href = src;
     video.load();
