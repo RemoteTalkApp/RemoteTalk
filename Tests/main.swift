@@ -338,71 +338,17 @@ history.setLimit(0)
 _ = addClip(19)
 check(history.entries.isEmpty && !history.keepAudio, "disabling history purges entries and audio consent")
 
-let pairs: [Corrections.Rule] = [
-    .init(" 方向剑 ", " 方向键 "), .init("deep sick", "DeepSeek"),
-    .init("remote", "远程"), .init("remote talk", "RemoteTalk"),
-    .init("git", "Git"), .init("a.b", "$1"), .init("甲", "乙"), .init("乙", "丙"),
-    .init("", "")
-]
-let corrections = try Corrections(enabled: true, rules: pairs)
-let plain = Corrections.saved(nil)
-check(plain.formattedDraft("我今天做了一个interview。") == "我今天做了一个 interview。",
+check(Draft.formatted("我今天做了一个interview。") == "我今天做了一个 interview。",
       "space English before Chinese punctuation without enabling corrections")
-check(plain.formattedDraft("用V0.4版本测试V8发动机和0.4.3 Pro版") == "用 V0.4 版本测试 V8 发动机和 0.4.3 Pro 版",
+check(Draft.formatted("用V0.4版本测试V8发动机和0.4.3 Pro版") == "用 V0.4 版本测试 V8 发动机和 0.4.3 Pro 版",
       "keep versions and alphanumeric names together")
-check(plain.formattedDraft("请用Codex CLI检查API_KEY和C++代码") == "请用 Codex CLI 检查 API_KEY 和 C++ 代码",
+check(Draft.formatted("请用Codex CLI检查API_KEY和C++代码") == "请用 Codex CLI 检查 API_KEY 和 C++ 代码",
       "format English names and identifiers on both sides of Chinese")
-check(plain.formattedDraft("今天有3个 API, 已经  OK了!") == "今天有3个 API, 已经  OK 了!",
+check(Draft.formatted("今天有3个 API, 已经  OK了!") == "今天有3个 API, 已经  OK 了!",
       "preserve quantities, existing spaces and punctuation")
-check(corrections.formattedDraft("用deep sick检查方向剑") == "用 DeepSeek 检查方向键",
-      "apply dictionary corrections before spacing")
-check(plain.formattedDraft(" \n") == nil, "ignore empty formatted speech")
-check(!Corrections.saved(nil).enabled, "corrections default to off")
-check(corrections.rules.count == 8, "skip empty editor rows")
-check(corrections.draft(" 方向剑和方向剑\nDeep  Sick的结果 ") == "方向键和方向键 DeepSeek的结果",
-      "correct repeated phrases and mixed-language drafts after cleaning")
-check(corrections.draft("看REMOTE TALK和remote") == "看RemoteTalk和远程", "prefer longer phrases at one position")
-check(corrections.draft("甲乙甲") == "乙丙乙", "never apply a second rule to a replacement")
-check(corrections.draft("git GitHub _git git_key git2 2git 用git.") == "Git GitHub _git git_key git2 2git 用Git.",
-      "avoid replacing part of an ASCII identifier")
-check(corrections.draft("a.b a-b") == "$1 a-b", "treat both sides literally")
-let international = try Corrections(enabled: true, rules: [.init("cafe", "café"), .init("тест", "текст")])
-check(international.draft("cafe précafe cafeïne тест тесты") == "café précafe cafeïne текст тесты",
-      "multilingual corrections respect whole words")
-check(corrections.draft("\n") == nil, "ignore empty speech")
-let paused = try Corrections(enabled: false, rules: pairs)
-let savedRules = Corrections.saved(paused.storedValue)
-check(!savedRules.enabled && savedRules.rules.count == 8 && savedRules.draft(" 方向剑 ") == "方向剑",
-      "disabling corrections keeps the dictionary across launches")
-let encodedRules = try PropertyListSerialization.data(fromPropertyList: corrections.storedValue, format: .binary, options: 0)
-let preferences = try PropertyListSerialization.propertyList(from: encodedRules, format: nil) as? [String: Any]
-check(Corrections.saved(preferences).draft("方向剑") == "方向键", "restore active corrections from preferences")
-for invalid: [Corrections.Rule] in [
-    [.init(" ", "text")], [.init("text", "")], [.init("text", "a\nb")],
-    [.init("text", "a\u{1B}b")], [.init("Deep Sick", "A"), .init(" deep  sick ", "B")]
-] {
-    do {
-        _ = try Corrections(enabled: true, rules: invalid)
-        fatalError("accepted invalid correction")
-    } catch let error as VoiceError {
-        check(error.message.inLanguage(.chinese).contains("条") && error.message.inLanguage(.english).contains("Row"),
-              "identify the incomplete, unsafe or duplicate rule in both languages")
-    }
-}
-
-check(Corrections.matches("  DEEP  sick ", source: "deep sick", replacement: "DeepSeek") &&
-      Corrections.matches("seek", source: "另一种写法", replacement: "DeepSeek") &&
-      !Corrections.matches("方向", source: "deep sick", replacement: "DeepSeek"),
-      "dictionary filters by both spellings, ignoring case and repeated spaces")
-let manual = try Corrections(enabled: false, rules: [.init("deep sick", "DeepSeek")])
-check(manual.containsSource("Deep   Sick") && manual.draft("deep sick") == "deep sick",
-      "paused rules stay visible without changing speech")
-
-// Preserve scoped entries from other editions without applying them globally.
-let scoped = try Corrections(enabled: true, rules: [.init("main", "Main", context: "branch")])
-let restored = Corrections.saved(scoped.storedValue)
-check(restored.rules.first?.context == "branch" && restored.draft("main") == "main",
-      "keep scoped corrections inactive in Basic")
+check(Draft.formatted(" \n") == nil, "ignore empty formatted speech")
+check(Draft.formatted("用deep sick检查方向剑") == "用 deep sick 检查方向剑",
+      "Basic adds spacing without applying dictionary replacements")
 
 let configFile = URL(fileURLWithPath: ".build/ai-test-\(UUID().uuidString)/ai.json")
 let supported = Set(["zh-CN", "en-GB", "en-US", "fr-FR"].map { Locale(identifier: $0) })

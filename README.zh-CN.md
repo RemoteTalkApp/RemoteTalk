@@ -74,7 +74,7 @@ open .build/RemoteTalk.app
 
 在 **按键设置** 里修改映射. 选择 **保留原功能** 即可恢复该键原来的行为. 小米遥控器的音量加减键默认在终端中上下移动光标.
 
-反复识别错的词可以在 **我的词库** 中手动纠正. 开启 **启用纠错**, 把 `方向剑` 填入听错的写法, 把 `方向键` 填入正确写法. 先输入一句话预览效果, 再保存. 规则保存在本机.
+Basic 支持在终端里直接改稿. [Pro](https://remotetalkapp.com/?lang=zh#editions) 可以手动添加纠错规则, 让以后的草稿自动采用你指定的写法. 切回 Basic 后, 本机词条会保留, 纠错暂停.
 
 ## 录音和隐私
 
@@ -104,7 +104,7 @@ open .build/RemoteTalk.app
 
 ## 阅读代码和反馈
 
-从 [蓝牙发现](Sources/RemoteManager.swift) 和 [收音](Sources/RemoteAudio.swift) 开始, 跟踪录音如何交给 [本机识别](Sources/OnDevice.swift) 或 [AI ASR](Sources/ASR.swift). [主会话](App/RemoteTalk.swift) 会应用 [词库规则](Sources/Corrections.swift), 再检查 [目标终端](Sources/Terminal.swift) 并输入文字.
+从 [蓝牙发现](Sources/RemoteManager.swift) 和 [收音](Sources/RemoteAudio.swift) 开始, 跟踪录音如何交给 [本机识别](Sources/OnDevice.swift) 或 [AI ASR](Sources/ASR.swift). [主会话](App/RemoteTalk.swift) 会整理[中英文间距](Sources/Corrections.swift), 再检查 [目标终端](Sources/Terminal.swift) 并输入文字.
 
 欢迎 [提交问题或反馈兼容机型](https://github.com/RemoteTalkApp/RemoteTalk/issues). 请注明 macOS 版本、遥控器型号、终端和复现步骤, 不要附带录音、密钥、蓝牙地址或私人终端内容.
 

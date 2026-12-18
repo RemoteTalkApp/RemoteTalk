@@ -74,7 +74,7 @@ The tests use simulated inputs and need no remote or API key. For everyday use, 
 
 Open **Buttons** to change the mappings. Choose **Native** to keep a button’s original action. On Xiaomi, the volume buttons move the cursor up and down by default.
 
-**Dictionary** lets you fix recurring recognition errors. Enable corrections, add `Git Hub` as the misheard phrase and `GitHub` as the correction, then preview a sentence before saving. Your rules stay on your Mac.
+Edit the current prompt directly in Basic. [Pro](https://remotetalkapp.com/#editions) lets you add dictionary rules to correct recurring mistakes automatically. Returning to Basic pauses corrections and keeps your rules on this Mac.
 
 ## Where your audio goes
 
@@ -104,7 +104,7 @@ Keys entered in the app are stored in macOS Keychain per endpoint. The built-in 
 
 ## Explore the code
 
-Follow a recording from [Bluetooth discovery](Sources/RemoteManager.swift) through [audio capture](Sources/RemoteAudio.swift) to [local recognition](Sources/OnDevice.swift) or [AI ASR](Sources/ASR.swift). The [session](App/RemoteTalk.swift) applies [corrections](Sources/Corrections.swift) and checks the [terminal target](Sources/Terminal.swift) before typing.
+Follow a recording from [Bluetooth discovery](Sources/RemoteManager.swift) through [audio capture](Sources/RemoteAudio.swift) to [local recognition](Sources/OnDevice.swift) or [AI ASR](Sources/ASR.swift). The [session](App/RemoteTalk.swift) formats [spacing in mixed-language text](Sources/Corrections.swift) and checks the [terminal target](Sources/Terminal.swift) before typing.
 
 To report a bug or a compatible remote, [open an issue](https://github.com/RemoteTalkApp/RemoteTalk/issues) with your macOS version, remote model, terminal and steps to reproduce. Please omit recordings, API keys, Bluetooth addresses and private terminal content.
 

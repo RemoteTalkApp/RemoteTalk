@@ -10,7 +10,7 @@
 <meta property="og:title" content="RemoteTalk — Talk to your terminal">
 <meta property="og:type" content="website">
 <meta property="og:description" content="A Mac app for dictating, editing and sending prompts to Codex CLI and Claude Code. Bring your own compatible remote.">
-<meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=6ec2c87f4a">
+<meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=2db44e4386">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="style.css?v=5386e2aaad">
 <script defer src="site.js?v=6303e37df8"></script>
@@ -68,10 +68,10 @@
    <div class="showcase">
     <div>
      <div class="film">
-      <video width="1440" height="810" preload="metadata" playsinline controls poster="assets/poster-en.jpg?v=6ec2c87f4a" src="assets/demo-en.mp4?v=e1611338d8" aria-label="RemoteTalk demonstration"></video>
+      <video width="1920" height="1080" preload="metadata" playsinline controls poster="assets/poster-en.jpg?v=2db44e4386" src="assets/demo-en.mp4?v=3b9b8c8c64" aria-label="RemoteTalk demonstration"></video>
       <button class="play" type="button" aria-label="Play demo" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 6 20Z"/></svg></button>
      </div>
-     <div class="caption"><span data-zh="Codex CLI 实际画面, 模拟按键与语音输入, AI 配音.">Codex CLI capture with simulated input and AI voices.</span><a id="video-link" href="assets/demo-en.mp4?v=e1611338d8" data-zh="打开视频 ↗">Open video ↗</a></div>
+     <div class="caption"><span data-zh="Codex CLI 实际画面, 模拟按键与语音输入, AI 配音.">Codex CLI capture with simulated input and AI voices.</span><a id="video-link" href="assets/demo-en.mp4?v=3b9b8c8c64" data-zh="打开视频 ↗">Open video ↗</a></div>
     </div>
     <div class="chapters">
      <button type="button" data-time="0"><time>0:00</time><span><strong data-zh="停留在 Codex CLI">Stay in Codex CLI</strong><small data-zh="点进终端里的输入框. RemoteTalk Basic 在后台运行.">Focus the prompt in your terminal. RemoteTalk Basic runs in the background.</small></span></button>
@@ -89,24 +89,24 @@
      <p data-zh="当地语言模式可在支持的 Mac 上离线识别. 选择 AI ASR 后, 松键时 Mac 会将录音直接发到你配置的语音识别地址.">Use on-device recognition for a supported language, or choose AI ASR to send each recording directly to your speech provider on release.</p></article>
     <article><h3 data-zh="用拇指改稿">Edit from the remote</h3>
      <p data-zh="多了一个字, 用方向键移过去删掉. 想另起一行, 按一下就好. 哪个键退格, 哪个键换行或加空格, 由你来定.">Move the cursor with the D-pad, fix a typo or start a new line. Choose which buttons handle backspace, spaces and line breaks.</p></article>
-    <article><h3 data-zh="记住常用写法">Save a correction</h3>
-     <p data-zh="总把 GitHub 写成 Git Hub? 在词库里手动添加一次纠错规则, 以后就能自动替换.">Keep getting “Git Hub” instead of “GitHub”? Add that correction to your dictionary once and RemoteTalk will apply it to future drafts.</p></article>
+    <article><h3 data-zh="回听刚才说的话">Replay a recording</h3>
+     <p data-zh="最后几个字没听清? 回放上一段录音, 或从历史记录里重新识别. 原草稿会保留, 方便对照.">Missed the last few words? Replay the recording or transcribe it again from History. Your original draft stays available for comparison.</p></article>
     <a class="underline" href="#editions" data-zh="对比 Basic 和 Pro ↓">Compare Basic and Pro ↓</a>
    </div>
-   <figure><img id="app-view" loading="lazy" width="620" height="630" src="assets/basic-en.png?v=98523b2" alt="RemoteTalk Basic with a sample login timeout prompt"><figcaption data-zh="RemoteTalk Basic 普通版, 使用示例指令.">RemoteTalk Basic preview with a sample prompt.</figcaption></figure>
+   <figure><img id="app-view" loading="lazy" width="620" height="630" src="assets/basic-en.png?v=e882c527b1" alt="RemoteTalk Basic with a sample login timeout prompt"><figcaption data-zh="RemoteTalk Basic 普通版, 使用示例指令.">RemoteTalk Basic preview with a sample prompt.</figcaption></figure>
   </div>
  </section>
  <section id="editions" class="wrap section" aria-labelledby="compare-heading">
   <h2 id="compare-heading" data-zh="Basic 和 Pro 有什么区别?">Basic or Pro?</h2>
-  <p data-zh="用遥控器口述、修改并发送指令, Basic 就够了. 如果你经常切换项目, 或想让 AI 把口述整理成编程指令, 可以选 Pro.">Basic lets you dictate, edit and send prompts. Choose Pro if you switch between project vocabularies or want AI to turn a rough draft into a coding prompt.</p>
+  <p data-zh="用遥控器口述、修改并发送指令, Basic 就够了. Pro 可以手动添加纠错规则, 为每个项目单独建词库, 也可以用 AI 整理口述.">Basic lets you dictate, edit and send prompts. Pro adds custom correction rules, project dictionaries and optional AI cleanup.</p>
   <table aria-labelledby="compare-heading">
    <thead><tr><th scope="col" data-zh="功能">Feature</th><th scope="col">Basic<small data-zh="免费开源">Free, open source</small></th><th scope="col">Pro<small data-zh="Mac 软件授权">Mac software license</small><small><span data-zh="早鸟价">Early bird</span> <b data-zh="¥29.90">US$9.90</b></small></th></tr></thead>
    <tbody>
     <tr><th scope="row" data-zh="当地语言识别和可选的 AI ASR">On-device dictation and optional AI ASR</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="用遥控器检查、编辑和发送指令">Review, edit and send from the remote</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="自定义按键">Custom button mappings</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
-    <tr><th scope="row" data-zh="手动添加词库纠错规则">Manual dictionary corrections</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="可选的历史记录、回放和重新识别">Optional history, replay and retranscription</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
+    <tr><th scope="row" data-zh="手动添加词库纠错规则">Manual dictionary corrections</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="按项目管理独立词库">Separate dictionaries for each project</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="根据语境纠错, 提出待确认的学习建议">Context-aware corrections and suggestions for review</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="AI 精简和编程模式, 可对比原稿">Concise and Coding modes with original draft comparison</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>

@@ -17,12 +17,6 @@ final class Session: ObservableObject {
     @Published private var cloud: PlanKey?
     var usingAI: Bool { cloud != nil }
     @Published var lastDraft = ""
-    @Published var corrections: Corrections {
-        didSet {
-            let key = "corrections"
-            UserDefaults.standard.set(corrections.storedValue, forKey: key)
-        }
-    }
     @Published var recording = false
     @Published var busy = false
     @Published var ready = false
@@ -51,7 +45,6 @@ final class Session: ObservableObject {
     var reveal: (() -> Void)?
 
     init() {
-        corrections = Corrections.saved(UserDefaults.standard.dictionary(forKey: "corrections"))
         reloadButtons()
         remote.onStateChange = { [weak self] state in self?.update(state) }
         remote.onCandidates = { [weak self] names in self?.candidates = names }
@@ -288,7 +281,7 @@ final class Session: ObservableObject {
             defer { busy = false }
             do {
                 let output = try await recognize(pcm, with: access)
-                guard let draft = corrections.formattedDraft(output) else { throw VoiceError("没有识别出文字, 请再试一次", "No text recognized. Try again.") }
+                guard let draft = Draft.formatted(output) else { throw VoiceError("没有识别出文字, 请再试一次", "No text recognized. Try again.") }
                 lastDraft = draft
                 history.add(id: id, transcript: output, draft: draft, audio: pcm, usingAI: access != nil)
                 if destination?.typeDraft(draft) == true {
@@ -348,7 +341,6 @@ struct ControlPanel: View {
     private var language: InterfaceLanguage { session.language }
     @AppStorage(RemoteManager.quietPreference) private var quietMs = RemoteCapture.defaultQuietMs
     @State private var confirmCloud: AISettings?
-    @State private var showCorrections = false
     @State private var showAISettings = false
     @State private var showButtons = false
     @Environment(\.openURL) private var openURL
@@ -519,9 +511,6 @@ struct ControlPanel: View {
                      : language.text("本机识别 · \(speechName)", "On device · \(speechName)"))
                     .font(.caption).foregroundStyle(.secondary)
                 Spacer()
-                Button(language.text("我的词库 (\(session.corrections.rules.count))", "Dictionary (\(session.corrections.rules.count))")) { showCorrections = true }
-                    .disabled(session.recording || session.busy)
-                    .sheet(isPresented: $showCorrections) { CorrectionEditor(session: session) }
                 Button(language.text("退出", "Quit")) { NSApp.terminate(nil) }
             }
         }
