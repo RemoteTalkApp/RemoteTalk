@@ -38,14 +38,14 @@ function localize(locale) {
     link.search = zh ? '?lang=zh' : '';
   }
   if (!video) return;
+  document.querySelector('#build').href = 'https://github.com/RemoteTalkApp/RemoteTalk' +
+    (zh ? '/blob/main/README.zh-CN.md#编译和运行' : '#build-and-run');
   const app = document.querySelector('#app-view');
-  app.alt = zh ? 'RemoteTalk Basic 界面和示例绘图指令' : 'RemoteTalk Basic with a sample chart prompt';
+  app.alt = zh ? 'RemoteTalk Basic 界面和登录超时示例指令' : 'RemoteTalk Basic with a sample login timeout prompt';
   app.src = 'assets/basic-' + locale + '.png';
   const pro = document.querySelector('#pro-view');
   pro.alt = zh ? 'RemoteTalk Pro 界面中的 AI 整理和项目词库' : 'RemoteTalk Pro with AI cleanup and project dictionaries';
   pro.src = 'assets/app-' + locale + '.png';
-  pro.width = zh ? 500 : 550;
-  app.width = zh ? 500 : 550;
   play.setAttribute('aria-label', zh ? '播放演示' : 'Play demo');
   video.setAttribute('aria-label', zh ? 'RemoteTalk 操作演示' : 'RemoteTalk demonstration');
   const src = 'assets/demo-' + locale + '.mp4';

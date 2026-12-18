@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Talk to your terminal</strong><br>
-  Push-to-talk for Codex CLI and Claude Code on macOS
+  An open-source Mac app for dictating prompts to Codex CLI and Claude Code
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
   <a href="#build-and-run">Build and run</a> · <a href="LICENSE">MIT</a>
 </p>
 
-Hold the mic button on a Bluetooth remote and say **“Find the failing login test and explain why it fails.”** Release the button. Your words appear in the terminal, ready to edit. Press **OK** when you want to send them.
+Bring your own compatible Bluetooth voice remote. Hold the mic button and say **“Fix the login timeout and rerun the tests.”** Release the button. Your words appear in the terminal, ready to edit. Press **OK** when you want to send them.
 
 RemoteTalk is a Swift menu bar app. It receives audio directly from a compatible remote, so you can keep your usual input method and microphone. On-device dictation works without a RemoteTalk account, API key or virtual audio driver.
 
