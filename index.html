@@ -10,7 +10,7 @@
 <meta property="og:title" content="RemoteTalk — Talk to your terminal">
 <meta property="og:type" content="website">
 <meta property="og:description" content="A Mac app for dictating, editing and sending prompts to Codex CLI and Claude Code. Bring your own compatible remote.">
-<meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=98523b2">
+<meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=6ec2c87f4a">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="style.css?v=5386e2aaad">
 <script defer src="site.js?v=6303e37df8"></script>
@@ -58,26 +58,26 @@
     <div class="voice">
      <div class="voice-title"><img src="assets/logo.png" width="36" height="36" alt="">RemoteTalk Basic</div>
      <svg viewBox="0 0 516 92" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M2 44v4M8 42v8M14 42v8M20 40v12M26 37.5v17M32 37v18M38 39v14M44 34v24M50 32v28M56 40v12M62 34v24M68 30.5v31M74 40.5v11M80 36v20M86 33v26M92 40.5v11M98 38.5v15M104 36v20M110 38.5v15M116 39v14M122 36v20M128 33.5v25M134 37.5v17M140 34v24M146 22.5v47M152 34v24M158 31.5v29M164 12v68M170 30v32M176 30v32M182 10.5v71M188 25.5v41M194 29v34M200 19v54M206 23v46M212 30.5v31M218 31v30M224 25.5v41M230 33.5v25M236 38.5v15M242 30v32M248 35.5v21M254 40.5v11M260 30v32M266 33.5v25M272 39v14M278 26.5v39M284 27v38M290 33v26M296 25v42M302 19.5v53M308 23.5v45M314 29.5v33M320 15v62M326 17.5v57M332 35.5v21M338 17.5v57M344 18.5v55M350 38.5v15M356 26v40M362 26.5v39M368 38.5v15M374 34v24M380 33.5v25M386 38.5v15M392 39v14M398 37v18M404 36.5v19M410 40v12M416 36v20M422 31.5v29M428 39.5v13M434 35v22M440 27.5v37M446 38.5v15M452 35v22M458 28.5v35M464 37.5v17M470 37v18M476 34.5v23M482 37.5v17M488 40.5v11M494 40.5v11M500 40.5v11M506 43v6M512 44v4"/></svg>
-     <div class="review"><span data-zh="草稿已填入终端">Draft ready in terminal</span><span><kbd>OK</kbd> <span data-zh="发送">Send</span></span></div>
+     <div class="review"><span data-zh="草稿已填入终端">Draft ready in terminal</span><span data-zh="按遥控器 OK 键发送">Press OK on the remote</span></div>
     </div>
    </div>
   </div>
  </section>
  <section id="demo" class="wrap section">
-   <h2 data-zh="从一句话到一条指令">From voice to prompt</h2>
+   <h2 data-zh="在终端里口述指令">From voice to prompt</h2>
    <div class="showcase">
     <div>
      <div class="film">
-      <video width="1440" height="810" preload="metadata" playsinline controls poster="assets/poster-en.jpg?v=98523b2" src="assets/demo-en.mp4?v=98523b2" aria-label="RemoteTalk demonstration"></video>
+      <video width="1440" height="810" preload="metadata" playsinline controls poster="assets/poster-en.jpg?v=6ec2c87f4a" src="assets/demo-en.mp4?v=e1611338d8" aria-label="RemoteTalk demonstration"></video>
       <button class="play" type="button" aria-label="Play demo" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 6 20Z"/></svg></button>
      </div>
-     <div class="caption"><span data-zh="模拟操作和示例结果, AI 配音.">Illustrated demo with AI voices and sample output.</span><a id="video-link" href="assets/demo-en.mp4?v=98523b2" data-zh="打开视频 ↗">Open video ↗</a></div>
+     <div class="caption"><span data-zh="Codex CLI 实际画面, 模拟按键与语音输入, AI 配音.">Codex CLI capture with simulated input and AI voices.</span><a id="video-link" href="assets/demo-en.mp4?v=e1611338d8" data-zh="打开视频 ↗">Open video ↗</a></div>
     </div>
     <div class="chapters">
-     <button type="button" data-time="0"><time>0:00</time><span><strong data-zh="在 Mac 上打开 Basic">Start with Basic on Mac</strong><small data-zh="点进终端里的 Codex 输入框, 按住自备遥控器的语音键.">Focus the Codex prompt in your terminal and hold the mic button on your remote.</small></span></button>
-     <button type="button" data-time="5"><time>0:05</time><span><strong data-zh="说出要修的问题">Describe the fix</strong><small data-zh="&quot;嗯, 修复一下登录超时的问题. 然后, 再跑一遍测试.&quot;">“Uh, fix the login timeout. And then, um, run the tests again.”</small></span></button>
-     <button type="button" data-time="9"><time>0:09</time><span><strong data-zh="松开查看草稿">Release to see your draft</strong><small data-zh="Basic 可以手动编辑. Pro 还可以用 AI 整理口述, 与原稿对照.">Edit the draft yourself in Basic. Pro adds optional AI cleanup and a view of the original.</small></span></button>
-     <button type="button" data-time="13"><time>0:13</time><span><strong data-zh="确认后发给 Codex">Review and send to Codex</strong><small data-zh="按 OK 发送. 示例中由 Codex 修改代码并运行测试. OK 相当于回车, 在命令行可能直接执行命令.">Press OK to send. Codex edits the code and runs the tests in this example. OK sends Return, which can run a shell command.</small></span></button>
+     <button type="button" data-time="0"><time>0:00</time><span><strong data-zh="停留在 Codex CLI">Stay in Codex CLI</strong><small data-zh="点进终端里的输入框. RemoteTalk Basic 在后台运行.">Focus the prompt in your terminal. RemoteTalk Basic runs in the background.</small></span></button>
+     <button type="button" data-time="5"><time>0:05</time><span><strong data-zh="按住语音键说话">Hold the mic and speak</strong><small data-zh="说 &quot;修复登录超时的问题.&quot; 松开语音键, 文字填入终端, 等你确认.">Say “Fix the login timeout.” Release the mic button to insert the text without submitting it.</small></span></button>
+     <button type="button" data-time="10"><time>0:10</time><span><strong data-zh="按主页键换行">Tap Home for a new line</strong><small data-zh="再按住语音键说 &quot;再跑一遍测试.&quot; 松手后检查两行指令.">Hold the mic again and say “Run the tests again.” Release and review both lines.</small></span></button>
+     <button type="button" data-time="17"><time>0:17</time><span><strong data-zh="按遥控器的 OK 键">Press OK on the remote</strong><small data-zh="中间的 OK 键相当于回车. 确认光标在 Codex 输入框, 再提交指令.">The center button sends Return. Check that Codex has focus before you submit the prompt.</small></span></button>
     </div>
    </div>
  </section>
