@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://remotetalkapp.com/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-zh="RemoteTalk - 用遥控器为 Mac 终端输入语音">RemoteTalk — Voice input for your Mac terminal</title>
+<meta name="description" content="Use a Bluetooth voice remote to dictate prompts in Codex CLI and Claude Code on your Mac. Review the draft, then press OK to send.">
+<meta name="theme-color" content="#030e13">
+<meta property="og:title" content="RemoteTalk — Talk to your terminal">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Dictate, review and send prompts with a Bluetooth remote. Built for Mac.">
+<meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header id="top">
+ <nav class="wrap">
+   <a href="#top" class="brand"><img src="assets/logo.png" alt="" width="44" height="44">RemoteTalk</a>
+   <div class="links">
+    <a href="#demo" data-zh="使用演示">Demo</a>
+    <a href="#app" data-zh="功能">Features</a>
+    <a href="#editions" data-zh="版本对比">Basic vs Pro</a>
+    <a href="#compatibility" data-zh="常见问题">FAQ</a>
+   </div>
+   <div class="actions">
+    <button id="lang" type="button" lang="zh-Hans" title="Switch language">中文</button>
+    <a class="github" href="https://github.com/RemoteTalkApp/RemoteTalk">GitHub <span aria-hidden="true">↗</span></a>
+   </div>
+ </nav>
+</header>
+<main>
+ <section class="hero">
+  <div class="wrap intro">
+   <img class="remote" src="assets/remote.webp" width="1536" height="1024" fetchpriority="high" alt="">
+   <div class="copy">
+    <h1><span data-zh="让代码">Talk to your</span><br><span data-zh="听你的">terminal</span></h1>
+    <p data-zh="对着蓝牙遥控器说 &quot;修好登录测试, 再跑一遍&quot;. 指令会出现在 Mac 终端里. 按 OK 发给 Codex CLI 或 Claude Code. 无需另装输入法.">Dictate to Codex CLI or Claude Code on your Mac with a Bluetooth remote. Review the draft and press OK to send. No extra input method needed.</p>
+    <div class="hero-actions">
+     <a id="watch" class="primary" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5a1 1 0 0 1 1.5-.9l9.1 5.5a1 1 0 0 1 0 1.8l-9.1 5.5a1 1 0 0 1-1.5-.9Z"/></svg><span data-zh="观看演示">Watch demo</span><time>0:24</time></a>
+     <a href="#compatibility" class="secondary" data-zh="查看兼容设备">Check compatibility</a>
+    </div>
+   </div>
+   <div class="availability"><span class="dot"></span><span data-zh="Basic 已开源">Open source Basic</span><i></i>macOS 14+<i></i>Apple silicon</div>
+  </div>
+ </section>
+ <section id="demo" class="wrap section">
+   <h2 data-zh="从一句话到一条指令">From voice to prompt</h2>
+   <div class="showcase">
+    <div>
+     <div class="film">
+      <video width="1440" height="810" preload="metadata" playsinline controls poster="assets/poster-en.jpg" src="assets/demo-en.mp4" aria-label="RemoteTalk demonstration"></video>
+      <button class="play" type="button" aria-label="Play demo" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 6 20Z"/></svg></button>
+     </div>
+     <div class="caption"><span data-zh="模拟操作和示例结果, AI 配音.">Illustrated demo with AI voices and sample output.</span><a id="video-link" href="assets/demo-en.mp4" data-zh="打开视频 ↗">Open video ↗</a></div>
+    </div>
+    <div class="chapters">
+     <button type="button" data-time="0"><time>0:00</time><span><strong data-zh="按住语音键">Hold the mic</strong><small data-zh="点进终端里的编程助手输入框, 按住遥控器语音键.">Focus your coding agent’s prompt in the terminal and hold the mic button.</small></span></button>
+     <button type="button" data-time="5"><time>0:05</time><span><strong data-zh="说出指令">Describe the chart</strong><small data-zh="把这周的访问量画成柱状图, 用薄荷绿标出最高的一天.">“Chart this week’s visits. Highlight the busiest day in mint green.”</small></span></button>
+     <button type="button" data-time="10"><time>0:10</time><span><strong data-zh="松开检查">Release and review</strong><small data-zh="检查文字, 需要时用方向键移动光标.">Check the draft and move the cursor with the D-pad.</small></span></button>
+     <button type="button" data-time="14"><time>0:14</time><span><strong data-zh="按 OK 发送">Press OK to send</strong><small data-zh="编程助手按指令画图. OK 相当于回车. 在命令行中可能直接执行命令.">The coding agent draws the chart. OK sends Return, which can run a command in a shell.</small></span></button>
+    </div>
+   </div>
+ </section>
+ <section id="app">
+  <div class="wrap section features">
+   <div>
+    <h2 data-zh="从 Basic 开始">Start with Basic</h2>
+    <article><h3 data-zh="选择语音识别方式">Choose where speech is processed</h3>
+     <p data-zh="当地语言模式可在支持的 Mac 上离线识别. 选择 AI ASR 后, 松键时 Mac 会将录音直接发到你配置的语音识别地址.">Use on-device recognition for a supported language, or choose AI ASR to send each recording directly to your speech provider on release.</p></article>
+    <article><h3 data-zh="用拇指改稿">Edit from the remote</h3>
+     <p data-zh="多了一个字, 用方向键移过去删掉. 想另起一行, 按一下就好. 哪个键退格, 哪个键换行或加空格, 由你来定.">Move the cursor with the D-pad, fix a typo or start a new line. Choose which buttons handle backspace, spaces and line breaks.</p></article>
+    <article><h3 data-zh="记住常用写法">Save a correction</h3>
+     <p data-zh="总把 GitHub 写成 Git Hub? 在词库里手动添加一次纠错规则, 以后就能自动替换.">Keep getting “Git Hub” instead of “GitHub”? Add that correction to your dictionary once and RemoteTalk will apply it to future drafts.</p></article>
+    <a class="underline" href="#editions" data-zh="对比 Basic 和 Pro ↓">Compare Basic and Pro ↓</a>
+   </div>
+   <figure><img id="app-view" loading="lazy" width="550" height="496" src="assets/basic-en.png" alt="RemoteTalk Basic with a sample chart prompt"><figcaption data-zh="RemoteTalk Basic 普通版, 使用示例指令.">RemoteTalk Basic preview with a sample prompt.</figcaption></figure>
+  </div>
+ </section>
+ <section id="editions" class="wrap section" aria-labelledby="compare-heading">
+  <h2 id="compare-heading" data-zh="Basic 和 Pro 有什么区别?">Basic or Pro?</h2>
+  <p data-zh="用遥控器口述、修改并发送指令, Basic 就够了. 如果你经常切换项目, 或想让 AI 把口述整理成编程指令, 可以选 Pro.">Basic lets you dictate, edit and send prompts. Choose Pro if you switch between project vocabularies or want AI to turn a rough draft into a coding prompt.</p>
+  <table aria-labelledby="compare-heading">
+   <thead><tr><th scope="col" data-zh="功能">Feature</th><th scope="col">Basic<small data-zh="免费">Free</small></th><th scope="col">Pro<small><span data-zh="早鸟价">Early bird</span> <b data-zh="¥29.90">US$9.90</b></small></th></tr></thead>
+   <tbody>
+    <tr><th scope="row" data-zh="当地语言识别和可选的 AI ASR">On-device dictation and optional AI ASR</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
+    <tr><th scope="row" data-zh="用遥控器检查、编辑和发送指令">Review, edit and send from the remote</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
+    <tr><th scope="row" data-zh="自定义按键">Custom button mappings</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
+    <tr><th scope="row" data-zh="手动添加词库纠错规则">Manual dictionary corrections</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
+    <tr><th scope="row" data-zh="可选的历史记录、回放和重新识别">Optional history, replay and retranscription</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
+    <tr><th scope="row" data-zh="按项目管理独立词库">Separate dictionaries for each project</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
+    <tr><th scope="row" data-zh="根据语境纠错, 提出待确认的学习建议">Context-aware corrections and suggestions for review</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
+    <tr><th scope="row" data-zh="AI 精简和编程模式, 可对比原稿">Concise and Coding modes with original draft comparison</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
+   </tbody>
+  </table>
+  <p class="terms" data-zh="Pro 仍在内测, 暂未开放购买. 早鸟价为一次买断, 可用于两台 Mac, 含一年更新. 已获授权的版本可永久使用. 第三方 AI 服务可能另行收费. Basic 已按 MIT 许可开源, 可自行编译.">Pro is in private testing and is not yet for sale. The early bird price is a one-time payment for two Macs and one year of updates. You can keep using covered versions indefinitely. Third-party AI services may charge separately. Basic is available to build from source under the MIT License.</p>
+  <details id="pro-preview">
+   <summary data-zh="查看 Pro 界面">Preview the Pro interface</summary>
+   <figure><img id="pro-view" loading="lazy" width="550" height="592" src="assets/app-en.png" alt="RemoteTalk Pro with AI cleanup and project dictionaries"><figcaption data-zh="RemoteTalk Pro 内测版, 使用示例指令.">RemoteTalk Pro preview with a sample prompt.</figcaption></figure>
+  </details>
+ </section>
+ <section id="privacy" aria-labelledby="privacy-heading">
+  <div class="wrap section faq">
+   <div>
+    <h2 id="privacy-heading" data-zh="哪些内容会离开 Mac?">What leaves your Mac?</h2>
+    <p data-zh="RemoteTalk 不收集使用统计, 不追踪你的操作, 也不会自动上传诊断日志.">We don’t collect usage statistics or track your activity. RemoteTalk never uploads diagnostic logs automatically.</p>
+    <a class="underline" href="privacy/" data-local data-zh="查看隐私政策">Read the privacy policy</a>
+   </div>
+   <div>
+    <article><h3 data-zh="当地语言">Local Language</h3>
+     <p data-zh="录音在 Mac 上识别. 关闭 AI 整理和 AI 建议后, RemoteTalk 也不会把文字发给 AI 服务.">Your Mac transcribes the audio locally. With AI Cleanup and AI Suggestions off, RemoteTalk keeps the text on your Mac too.</p></article>
+    <article><h3>AI ASR</h3>
+     <p data-zh="松开语音键后, Mac 将录音直接发到你确认的语音识别地址. RemoteTalk 服务器不转发录音.">On release, your Mac sends the recording directly to the speech recognition URL you confirmed. RemoteTalk servers never relay your audio.</p></article>
+    <article><h3 data-zh="Pro 的 AI 整理和 AI 建议">AI Cleanup and AI Suggestions in Pro</h3>
+     <p data-zh="两项功能可分别开启. 即使语音在本机识别, 开启这些功能后, 草稿或识别文字也可能在按 OK 前直接发给 DeepSeek.">Each feature is optional. Even with local recognition, enabling either can send draft or transcript text directly to DeepSeek before you press OK.</p></article>
+   </div>
+  </div>
+ </section>
+ <section id="compatibility" class="wrap section faq">
+   <h2 data-zh="开始前">Before you start</h2>
+   <div>
+    <details open><summary data-zh="支持哪些设备?">What hardware do I need?</summary><p data-zh="需要运行 macOS 14 或更高版本的 Apple 芯片 Mac. 已测试 小米蓝牙遥控器 和 G9N9N 蓝牙遥控器. 其他蓝牙遥控器的语音和按键功能尚未验证. 遥控器需自备.">Use an Apple silicon Mac with macOS 14 or later. We’ve tested the Xiaomi Bluetooth Remote and the G9N9N Bluetooth Remote. Voice and button support on other models is unverified. Bring your own remote.</p></details>
+    <details><summary data-zh="支持哪些应用?">Where can I dictate?</summary><p data-zh="支持 Terminal, iTerm2, Ghostty, kitty, Alacritty, WezTerm 和 Warp. 换行等快捷键可能因终端而异. 其他应用可手动复制草稿.">RemoteTalk targets Terminal, iTerm2, Ghostty, kitty, Alacritty, WezTerm and Warp. Shortcuts can vary. For other apps, copy the draft manually.</p></details>
+    <details><summary data-zh="需要更改系统麦克风吗?">Do I need to change my Mac’s microphone?</summary><p data-zh="不用. RemoteTalk 通过蓝牙直接接收遥控器音频. 耳机或内置麦克风可以照常使用. 首次设置时按提示允许蓝牙和辅助功能, 部分功能还需要输入监控和语音识别权限.">No. RemoteTalk receives audio directly over Bluetooth. You can keep using your headset or built-in microphone. Allow Bluetooth and Accessibility during setup, plus Input Monitoring and Speech Recognition when prompted.</p></details>
+    <details><summary data-zh="如何安装 Basic?">How do I install Basic?</summary><p data-zh="可按 GitHub 上的步骤在 Mac 上编译 Basic. 暂未提供预编译安装包.">Follow the instructions on GitHub to build Basic on your Mac. A prebuilt installer is not yet available.</p><a class="underline" href="https://github.com/RemoteTalkApp/RemoteTalk" data-zh="查看 Basic 源码和编译说明 ↗">Get the source and build instructions ↗</a></details>
+   </div>
+ </section>
+</main>
+<footer>
+ <div class="wrap">
+  <a href="#top" class="brand"><img src="assets/logo.png" alt="" width="42" height="42">RemoteTalk</a>
+  <a data-local href="privacy/" data-zh="隐私政策">Privacy</a>
+  <a data-local href="terms/" data-zh="服务条款">Terms</a>
+  <a href="mailto:support@remotetalkapp.com" class="contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>support@remotetalkapp.com</a>
+  <a href="https://github.com/RemoteTalkApp/RemoteTalk/issues" data-zh="提供反馈 ↗">Send feedback ↗</a>
+  <a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a>
+ </div>
+</footer>
+</body>
+</html>

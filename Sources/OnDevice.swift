@@ -1,0 +1,90 @@
+import AVFoundation
+import Speech
+
+@MainActor
+final class OnDevice {
+    nonisolated static func match(_ preferred: String, supported: Set<Locale>) -> Locale? {
+        let language = Locale.Language(identifier: preferred)
+        let target = language.maximalIdentifier
+        if let exact = supported.first(where: { $0.language.maximalIdentifier == target }) { return exact }
+        // If the region is missing, prefer the default region for this language and script.
+        let candidates = supported.filter {
+            $0.language.languageCode == language.languageCode && $0.language.script == language.script
+        }
+        let base = Locale.Language(languageCode: language.languageCode, script: language.script)
+        return candidates.first { $0.language.maximalIdentifier == base.maximalIdentifier }
+            ?? candidates.sorted { $0.identifier < $1.identifier }.first
+    }
+
+    nonisolated static let localLocale = match(Locale.preferredLanguages.first ?? Locale.current.identifier,
+                                               supported: SFSpeechRecognizer.supportedLocales())
+    nonisolated static let context = [
+        "Codex", "Java", "PostgreSQL", "方向键", "方向上键", "方向下键", "向上键", "向下键",
+        "音量加", "音量减", "光标上移", "光标下移", "Home 键", "换行键"
+    ]
+    private var job: SFSpeechRecognitionTask?
+    private var recognizer: SFSpeechRecognizer?
+    private var continuation: CheckedContinuation<String, Error>?
+    private var timeout: Task<Void, Never>?
+
+    nonisolated static func recognitionBuffer(_ data: Data) throws -> AVAudioPCMBuffer {
+        let frames = AVAudioFrameCount(data.count / 2)
+        // Give the recognizer a trailing pause without keeping the microphone open.
+        let silence: AVAudioFrameCount = 8_000
+        guard frames > 0, let format = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: 16000,
+            channels: 1, interleaved: false),
+            let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames + silence),
+            let ptr = buffer.int16ChannelData?[0] else { throw VoiceError("音频为空", "No audio received.") }
+        buffer.frameLength = frames + silence
+        _ = data.copyBytes(to: UnsafeMutableBufferPointer(start: ptr, count: Int(frames)))
+        ptr.advanced(by: Int(frames)).update(repeating: 0, count: Int(silence))
+        return buffer
+    }
+
+    func recognize(_ data: Data) async throws -> String {
+        if SFSpeechRecognizer.authorizationStatus() == .notDetermined {
+            _ = await withCheckedContinuation { reply in
+                SFSpeechRecognizer.requestAuthorization { reply.resume(returning: $0) }
+            }
+        }
+        guard SFSpeechRecognizer.authorizationStatus() == .authorized else {
+            throw VoiceError("请在系统设置中允许 RemoteTalk 使用语音识别", "Allow RemoteTalk to use Speech Recognition in System Settings.")
+        }
+        guard let locale = Self.localLocale, let speech = SFSpeechRecognizer(locale: locale),
+              speech.supportsOnDeviceRecognition else {
+            throw VoiceError("当地语言识别不可用, 请检查听写语言包或选择 AI ASR", "On-device recognition is unavailable. Check your dictation languages or select AI ASR.")
+        }
+        let buffer = try Self.recognitionBuffer(data)
+        recognizer = speech
+        let request = SFSpeechAudioBufferRecognitionRequest()
+        request.requiresOnDeviceRecognition = true
+        request.shouldReportPartialResults = false
+        request.contextualStrings = locale.language.languageCode == "zh" ? Self.context : []
+        return try await withCheckedThrowingContinuation { continuation in
+            self.continuation = continuation
+            job = speech.recognitionTask(with: request) { [weak self] result, error in
+                let text = result?.isFinal == true ? result?.bestTranscription.formattedString : nil
+                Task { @MainActor in
+                    if let text { self?.finish(.success(text)) }
+                    else if error != nil { self?.finish(.failure(VoiceError("未识别到语音, 请检查当地语言的听写语言包", "No speech recognized. Check your dictation languages."))) }
+                }
+            }
+            request.append(buffer)
+            request.endAudio()
+            timeout = Task { [weak self] in
+                do { try await Task.sleep(for: .seconds(20)) } catch { return }
+                self?.finish(.failure(VoiceError("本机识别超时", "On-device recognition timed out.")))
+            }
+        }
+    }
+
+    private func finish(_ result: Result<String, Error>) {
+        guard let pending = continuation else { return }
+        continuation = nil
+        timeout?.cancel()
+        job?.cancel()
+        job = nil
+        recognizer = nil
+        pending.resume(with: result)
+    }
+}

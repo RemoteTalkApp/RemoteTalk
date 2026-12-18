@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.remotetalk.mac</string>
+<key>CFBundleName</key><string>RemoteTalk</string>
+<key>CFBundleIconFile</key><string>RemoteTalk.icns</string>
+<key>CFBundleExecutable</key><string>RemoteTalk</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleVersion</key><string>37</string>
+<key>CFBundleShortVersionString</key><string>0.5.15</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSUIElement</key><true/>
+<key>NSBluetoothAlwaysUsageDescription</key><string>连接支持 ATVV 的蓝牙遥控器, 按住语音键时接收声音.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>使用 Mac 本机的当地语言识别, 将遥控器语音转为可编辑文字.</string>
+</dict></plist>

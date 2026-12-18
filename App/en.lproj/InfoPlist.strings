@@ -1,0 +1,2 @@
+"NSBluetoothAlwaysUsageDescription" = "RemoteTalk connects to your Bluetooth voice remote to receive audio while you hold the voice button.";
+"NSSpeechRecognitionUsageDescription" = "RemoteTalk uses on-device speech recognition to turn speech from your remote into editable text.";
