@@ -594,4 +594,6 @@ let off = VoiceKey.merge(current: combined.mapping, owned: combined.owned, reque
 check(off.mapping == existing, "restore when leaving terminal")
 let replaced = VoiceKey.merge(current: existing, owned: shortcuts, requested: [:])
 check(replaced.mapping == existing, "preserve a user's later changes")
+check(OnDevice.developerTerms.contains("Claude Code") && OnDevice.developerTerms.contains("GitHub") &&
+      OnDevice.context.starts(with: OnDevice.developerTerms), "developer hints in local recognition")
 check(OnDevice.context.contains("方向键") && OnDevice.context.contains("方向下键"), "remote terms in Chinese speech context")

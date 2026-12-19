@@ -78,7 +78,7 @@ Edit the current prompt directly in Basic. [Pro](https://remotetalkapp.com/#edit
 
 ## Where your audio goes
 
-- **Local Language** is selected at every launch. Recognition follows the Mac’s preferred language. Switching the interface between English and Chinese does not change it. If local recognition is unavailable, the app reports the problem without uploading audio.
+- **Local Language** is selected at every launch. Recognition follows the Mac’s preferred language. Switching the interface between English and Chinese does not change it. If local recognition is unavailable, the app reports the problem without uploading audio. On-device recognition uses hints for developer terms such as GitHub, Codex and Claude Code.
 - **AI ASR** is optional. In **AI Settings**, enter your provider’s HTTPS transcription URL and key. Confirm the destination before enabling AI ASR. Each time you release the mic, your Mac sends the recording directly to that URL. RemoteTalk servers never relay your audio. Provider fees and data policies apply.
 - **Replay** keeps the last clip in memory. **History** is off by default. Turn on **Keep Audio** in History to replay or retry recent clips. An AI retry uploads that clip again. Quitting clears the session history and replay audio.
 

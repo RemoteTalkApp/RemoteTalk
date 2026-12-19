@@ -18,8 +18,12 @@ final class OnDevice {
 
     nonisolated static let localLocale = match(Locale.preferredLanguages.first ?? Locale.current.identifier,
                                                supported: SFSpeechRecognizer.supportedLocales())
-    nonisolated static let context = [
-        "Codex", "Java", "PostgreSQL", "方向键", "方向上键", "方向下键", "向上键", "向下键",
+    nonisolated static let developerTerms = [
+        "GitHub", "GitLab", "Codex", "Claude Code", "API Key", "RemoteTalk",
+        "Swift", "Java", "PostgreSQL", "Docker", "Kubernetes"
+    ]
+    nonisolated static let context = developerTerms + [
+        "方向键", "方向上键", "方向下键", "向上键", "向下键",
         "音量加", "音量减", "光标上移", "光标下移", "Home 键", "换行键"
     ]
     private var job: SFSpeechRecognitionTask?
@@ -59,7 +63,7 @@ final class OnDevice {
         let request = SFSpeechAudioBufferRecognitionRequest()
         request.requiresOnDeviceRecognition = true
         request.shouldReportPartialResults = false
-        request.contextualStrings = locale.language.languageCode == "zh" ? Self.context : []
+        request.contextualStrings = locale.language.languageCode == "zh" ? Self.context : Self.developerTerms
         return try await withCheckedThrowingContinuation { continuation in
             self.continuation = continuation
             job = speech.recognitionTask(with: request) { [weak self] result, error in
