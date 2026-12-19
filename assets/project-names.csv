@@ -1,0 +1,81 @@
+﻿id,locale,voice,speed,target,prompt,phase,rule_source,Basic_transcript,Basic_draft,Basic_hit,Pro_transcript,Pro_draft,Pro_hit
+en-US-0-0,en-US,Samantha,180,PixelForge,Open Pixel Forge please.,setup,pixel Forge,"Open pixel Forge, please","Open pixel Forge, please",,,,
+en-US-0-1,en-US,Samantha,180,RiverStone,Open River Stone please.,setup,Riverstone,"Open Riverstone, please","Open Riverstone, please",,,,
+en-US-0-2,en-US,Samantha,180,BluePeak,Open Blue Peak please.,setup,blue pea,"Open blue pea, please","Open blue pea, please",,,,
+en-US-0-3,en-US,Samantha,180,SwiftCart,Open Swift Cart please.,setup,Swift card,"Open Swift card, please","Open Swift card, please",,,,
+en-US-0-4,en-US,Samantha,180,PaperTrail,Open Paper Trail please.,setup,paper trail,"Open paper trail, please","Open paper trail, please",,,,
+en-US-0-5,en-US,Samantha,180,Atlas,Open Atlas please.,setup,,"Open Atlas, please","Open Atlas, please",,,,
+en-US-0-6,en-US,Samantha,180,Juniper,Open Juniper please.,setup,Juniter,"Open Juniter, please","Open Juniter, please",,,,
+en-US-0-7,en-US,Samantha,180,Orion,Open Orion please.,setup,,"Open Orion, please","Open Orion, please",,,,
+en-US-0-8,en-US,Samantha,180,Falcon,Open Falcon please.,setup,fall,"Open fall, please","Open fall, please",,,,
+en-US-0-9,en-US,Samantha,180,Cobalt,Open Cobalt please.,setup,cobalt,"Open cobalt, please","Open cobalt, please",,,,
+en-US-1-0,en-US,Samantha,175,PixelForge,Run the tests for Pixel Forge.,test,,Run the test for pixel Forge,Run the test for pixel Forge,0,Run the test for PixelForge,Run the test for PixelForge,1
+en-US-1-1,en-US,Samantha,175,RiverStone,Run the tests for River Stone.,test,,Run the test for Riverstone,Run the test for Riverstone,0,Run the test for RiverStone,Run the test for RiverStone,1
+en-US-1-2,en-US,Samantha,175,BluePeak,Run the tests for Blue Peak.,test,,Run the test for blue pea,Run the test for blue pea,0,Run the test for BluePeak,Run the test for BluePeak,1
+en-US-1-3,en-US,Samantha,175,SwiftCart,Run the tests for Swift Cart.,test,,Run the test for Swift card,Run the test for Swift card,0,Run the test for swift card,Run the test for SwiftCart,1
+en-US-1-4,en-US,Samantha,175,PaperTrail,Run the tests for Paper Trail.,test,,Run the test for paper trail,Run the test for paper trail,0,Run the test for PaperTrail,Run the test for PaperTrail,1
+en-US-1-5,en-US,Samantha,175,Atlas,Run the tests for Atlas.,test,,Run the test for Atlas,Run the test for Atlas,1,Run the test for Atlas,Run the test for Atlas,1
+en-US-1-6,en-US,Samantha,175,Juniper,Run the tests for Juniper.,test,,Run the test for Juniper,Run the test for Juniper,1,Run the test for Juniper,Run the test for Juniper,1
+en-US-1-7,en-US,Samantha,175,Orion,Run the tests for Orion.,test,,Run the test for Orion,Run the test for Orion,1,Run the test for Orion,Run the test for Orion,1
+en-US-1-8,en-US,Samantha,175,Falcon,Run the tests for Falcon.,test,,Run the test for falcon,Run the test for falcon,0,Run the test for Falcon,Run the test for Falcon,1
+en-US-1-9,en-US,Samantha,175,Cobalt,Run the tests for Cobalt.,test,,Run the test for cobalt,Run the test for cobalt,0,Run the test for Cobalt,Run the test for Cobalt,1
+en-US-2-0,en-US,Samantha,195,PixelForge,Check the latest build of Pixel Forge for errors.,test,,Check the latest build of pixel Forge errors,Check the latest build of pixel Forge errors,0,Check the latest build of PixelForge errors,Check the latest build of PixelForge errors,1
+en-US-2-1,en-US,Samantha,195,RiverStone,Check the latest build of River Stone for errors.,test,,Check the latest build of Riverstone mirrors,Check the latest build of Riverstone mirrors,0,Check the latest build of Riverstone mirrors,Check the latest build of RiverStone mirrors,1
+en-US-2-2,en-US,Samantha,195,BluePeak,Check the latest build of Blue Peak for errors.,test,,Check the latest build of blue peak mirrors,Check the latest build of blue peak mirrors,0,Check the latest build of BluePeak mirrors,Check the latest build of BluePeak mirrors,1
+en-US-2-3,en-US,Samantha,195,SwiftCart,Check the latest build of Swift Cart for errors.,test,,Check the latest build of Swift card errors,Check the latest build of Swift card errors,0,Check the latest build of swift card errors,Check the latest build of SwiftCart errors,1
+en-US-2-4,en-US,Samantha,195,PaperTrail,Check the latest build of Paper Trail for errors.,test,,Check the latest build of paper trail errors,Check the latest build of paper trail errors,0,Check the latest build of PaperTrail errors,Check the latest build of PaperTrail errors,1
+en-US-2-5,en-US,Samantha,195,Atlas,Check the latest build of Atlas for errors.,test,,Check the latest build of Atlas errors,Check the latest build of Atlas errors,1,Check the latest build of Atlas errors,Check the latest build of Atlas errors,1
+en-US-2-6,en-US,Samantha,195,Juniper,Check the latest build of Juniper for errors.,test,,Check the latest build of June repairers,Check the latest build of June repairers,0,Check the latest build of June repairers,Check the latest build of June repairers,0
+en-US-2-7,en-US,Samantha,195,Orion,Check the latest build of Orion for errors.,test,,Check the latest build of Orion errors,Check the latest build of Orion errors,1,Check the latest bill of Orion errors,Check the latest bill of Orion errors,1
+en-US-2-8,en-US,Samantha,195,Falcon,Check the latest build of Falcon for errors.,test,,Check the latest build of fall errors,Check the latest build of fall errors,0,Check the latest build of fall errors,Check the latest build of Falcon errors,1
+en-US-2-9,en-US,Samantha,195,Cobalt,Check the latest build of Cobalt for errors.,test,,Check the latest build of cobalt errors,Check the latest build of cobalt errors,0,Check the latest build of cobalt errors,Check the latest build of Cobalt errors,1
+en-US-3-0,en-US,Samantha,165,PixelForge,Where is the Pixel Forge repository?,test,,Where is the pixel forged repository?,Where is the pixel forged repository?,0,Where is the PixelForge repository,Where is the PixelForge repository,1
+en-US-3-1,en-US,Samantha,165,RiverStone,Where is the River Stone repository?,test,,Where is the Riverstone repository,Where is the Riverstone repository,0,Where is the RiverStone repository,Where is the RiverStone repository,1
+en-US-3-2,en-US,Samantha,165,BluePeak,Where is the Blue Peak repository?,test,,Where is the blue pea repository?,Where is the blue pea repository?,0,Where is the BluePeak repository,Where is the BluePeak repository,1
+en-US-3-3,en-US,Samantha,165,SwiftCart,Where is the Swift Cart repository?,test,,Where is the Swift card repository,Where is the Swift card repository,0,Where is the swift card repository?,Where is the SwiftCart repository?,1
+en-US-3-4,en-US,Samantha,165,PaperTrail,Where is the Paper Trail repository?,test,,Where is the paper trail repository,Where is the paper trail repository,0,Where is the PaperTrail repository,Where is the PaperTrail repository,1
+en-US-3-5,en-US,Samantha,165,Atlas,Where is the Atlas repository?,test,,Where is the Atlas repository,Where is the Atlas repository,1,Where is the Atlas repository,Where is the Atlas repository,1
+en-US-3-6,en-US,Samantha,165,Juniper,Where is the Juniper repository?,test,,Where is the Juni for repository?,Where is the Juni for repository?,0,Where is the Juniper repository,Where is the Juniper repository,1
+en-US-3-7,en-US,Samantha,165,Orion,Where is the Orion repository?,test,,Where is the Orion repository,Where is the Orion repository,1,Where is the Orion repository,Where is the Orion repository,1
+en-US-3-8,en-US,Samantha,165,Falcon,Where is the Falcon repository?,test,,Where is the Vulcan repository?,Where is the Vulcan repository?,0,Where is the Falcon repository,Where is the Falcon repository,1
+en-US-3-9,en-US,Samantha,165,Cobalt,Where is the Cobalt repository?,test,,Where is the cobalt repository?,Where is the cobalt repository?,0,Where is the Cobalt repository,Where is the Cobalt repository,1
+zh-CN-0-0,zh-CN,Tingting,180,星桥,请打开星桥项目,setup,新桥,请打开新桥项目,请打开新桥项目,,,,
+zh-CN-0-1,zh-CN,Tingting,180,云帆,请打开云帆项目,setup,,请打开云帆项目,请打开云帆项目,,,,
+zh-CN-0-2,zh-CN,Tingting,180,青舟,请打开青舟项目,setup,轻舟,请打开轻舟项目,请打开轻舟项目,,,,
+zh-CN-0-3,zh-CN,Tingting,180,海棠,请打开海棠项目,setup,,请打开海棠项目,请打开海棠项目,,,,
+zh-CN-0-4,zh-CN,Tingting,180,星河,请打开星河项目,setup,,请打开星河项目,请打开星河项目,,,,
+zh-CN-0-5,zh-CN,Tingting,180,北辰,请打开北辰项目,setup,,请打开北辰项目,请打开北辰项目,,,,
+zh-CN-0-6,zh-CN,Tingting,180,松塔,请打开松塔项目,setup,,请打开松塔项目,请打开松塔项目,,,,
+zh-CN-0-7,zh-CN,Tingting,180,蓝鲸,请打开蓝鲸项目,setup,南京,请打开南京项目,请打开南京项目,,,,
+zh-CN-0-8,zh-CN,Tingting,180,澄舟,请打开澄舟项目,setup,常州,请打开常州项目,请打开常州项目,,,,
+zh-CN-0-9,zh-CN,Tingting,180,讯风,请打开讯风项目,setup,旋风,请打开旋风项目,请打开旋风项目,,,,
+zh-CN-1-0,zh-CN,Tingting,175,星桥,运行星桥的单元测试,test,,运行新桥的单元测试,运行新桥的单元测试,0,运行星桥的单元测试,运行星桥的单元测试,1
+zh-CN-1-1,zh-CN,Tingting,175,云帆,运行云帆的单元测试,test,,运行云帆的单元测试,运行云帆的单元测试,1,运行云帆的单元测试,运行云帆的单元测试,1
+zh-CN-1-2,zh-CN,Tingting,175,青舟,运行青舟的单元测试,test,,运行钦州的单元测试,运行钦州的单元测试,0,运行青舟的单元测试,运行青舟的单元测试,1
+zh-CN-1-3,zh-CN,Tingting,175,海棠,运行海棠的单元测试,test,,运行海棠的单元测试,运行海棠的单元测试,1,运行海棠的单元测试,运行海棠的单元测试,1
+zh-CN-1-4,zh-CN,Tingting,175,星河,运行星河的单元测试,test,,运行星河的单元测试,运行星河的单元测试,1,运行星河的单元测试,运行星河的单元测试,1
+zh-CN-1-5,zh-CN,Tingting,175,北辰,运行北辰的单元测试,test,,运行北辰的单元测试,运行北辰的单元测试,1,运行北辰的单元测试,运行北辰的单元测试,1
+zh-CN-1-6,zh-CN,Tingting,175,松塔,运行松塔的单元测试,test,,运行松塔的单元测试,运行松塔的单元测试,1,运行松塔的单元测试,运行松塔的单元测试,1
+zh-CN-1-7,zh-CN,Tingting,175,蓝鲸,运行蓝鲸的单元测试,test,,运行蓝鲸的单元测试,运行蓝鲸的单元测试,1,运行蓝鲸的单元测试,运行蓝鲸的单元测试,1
+zh-CN-1-8,zh-CN,Tingting,175,澄舟,运行澄舟的单元测试,test,,运行乘舟的单元测试,运行乘舟的单元测试,0,运行澄舟的单元测试,运行澄舟的单元测试,1
+zh-CN-1-9,zh-CN,Tingting,175,讯风,运行讯风的单元测试,test,,运行顺风的单元测试,运行顺风的单元测试,0,运行讯风的单元测试,运行讯风的单元测试,1
+zh-CN-2-0,zh-CN,Tingting,195,星桥,检查一下星桥最新的构建有没有报错,test,,检查一下新桥最新的构建有没有报错,检查一下新桥最新的构建有没有报错,0,检查一下星桥最新的构建有没有报错,检查一下星桥最新的构建有没有报错,1
+zh-CN-2-1,zh-CN,Tingting,195,云帆,检查一下云帆最新的构建有没有报错,test,,检查一下云帆最新的构建有没有报错,检查一下云帆最新的构建有没有报错,1,检查一下云帆最新的构建有没有报错,检查一下云帆最新的构建有没有报错,1
+zh-CN-2-2,zh-CN,Tingting,195,青舟,检查一下青舟最新的构建有没有报错,test,,检查一下钦州最新的构建有没有报错,检查一下钦州最新的构建有没有报错,0,检查一下钦州最新的构建有没有报错,检查一下钦州最新的构建有没有报错,0
+zh-CN-2-3,zh-CN,Tingting,195,海棠,检查一下海棠最新的构建有没有报错,test,,检查一下海棠最新的构建有没有报错,检查一下海棠最新的构建有没有报错,1,检查一下海棠最新的构建有没有报错,检查一下海棠最新的构建有没有报错,1
+zh-CN-2-4,zh-CN,Tingting,195,星河,检查一下星河最新的构建有没有报错,test,,检查一下星河最新的构建有没有报错,检查一下星河最新的构建有没有报错,1,检查一下星河最新的构建有没有报错,检查一下星河最新的构建有没有报错,1
+zh-CN-2-5,zh-CN,Tingting,195,北辰,检查一下北辰最新的构建有没有报错,test,,检查一下北辰最新的构建有没有报错,检查一下北辰最新的构建有没有报错,1,检查一下北辰最新的构建有没有报错,检查一下北辰最新的构建有没有报错,1
+zh-CN-2-6,zh-CN,Tingting,195,松塔,检查一下松塔最新的构建有没有报错,test,,检查一下松塔最新的构件有没有报错,检查一下松塔最新的构件有没有报错,1,检查一下松塔最新的构件有没有报错,检查一下松塔最新的构件有没有报错,1
+zh-CN-2-7,zh-CN,Tingting,195,蓝鲸,检查一下蓝鲸最新的构建有没有报错,test,,检查一下南京最新的构建有没有报错,检查一下南京最新的构建有没有报错,0,检查一下南京最新的构建有没有报错,检查一下蓝鲸最新的构建有没有报错,1
+zh-CN-2-8,zh-CN,Tingting,195,澄舟,检查一下澄舟最新的构建有没有报错,test,,检查一下最新的构建有没有报错,检查一下最新的构建有没有报错,0,检查一下澄舟最新的构建有没有报错,检查一下澄舟最新的构建有没有报错,1
+zh-CN-2-9,zh-CN,Tingting,195,讯风,检查一下讯风最新的构建有没有报错,test,,检查一下顺丰最新的构件有没有报错,检查一下顺丰最新的构件有没有报错,0,检查一下讯风最新的构建有没有报错,检查一下讯风最新的构建有没有报错,1
+zh-CN-3-0,zh-CN,Tingting,165,星桥,星桥的代码仓库在哪里,test,,新桥的代码仓库在哪里？,新桥的代码仓库在哪里？,0,新桥的代码仓库在哪里？,星桥的代码仓库在哪里？,1
+zh-CN-3-1,zh-CN,Tingting,165,云帆,云帆的代码仓库在哪里,test,,云帆的代码仓库在哪里？,云帆的代码仓库在哪里？,1,云帆的代码仓库在哪里？,云帆的代码仓库在哪里？,1
+zh-CN-3-2,zh-CN,Tingting,165,青舟,青舟的代码仓库在哪里,test,,钦州的代码仓库在哪里？,钦州的代码仓库在哪里？,0,钦州的代码仓库在哪里？,钦州的代码仓库在哪里？,0
+zh-CN-3-3,zh-CN,Tingting,165,海棠,海棠的代码仓库在哪里,test,,海棠的代码仓库在哪里？,海棠的代码仓库在哪里？,1,海棠的代码仓库在哪里？,海棠的代码仓库在哪里？,1
+zh-CN-3-4,zh-CN,Tingting,165,星河,星河的代码仓库在哪里,test,,星河的代码仓库在哪里？,星河的代码仓库在哪里？,1,星河的代码仓库在哪里？,星河的代码仓库在哪里？,1
+zh-CN-3-5,zh-CN,Tingting,165,北辰,北辰的代码仓库在哪里,test,,美辰的代码仓库在哪里？,美辰的代码仓库在哪里？,0,北辰的代码仓库在哪里？,北辰的代码仓库在哪里？,1
+zh-CN-3-6,zh-CN,Tingting,165,松塔,松塔的代码仓库在哪里,test,,松塔的代码仓库在哪里？,松塔的代码仓库在哪里？,1,松塔的代码仓库在哪里？,松塔的代码仓库在哪里？,1
+zh-CN-3-7,zh-CN,Tingting,165,蓝鲸,蓝鲸的代码仓库在哪里,test,,蓝鲸的代码仓库在哪里？,蓝鲸的代码仓库在哪里？,1,蓝鲸的代码仓库在哪里？,蓝鲸的代码仓库在哪里？,1
+zh-CN-3-8,zh-CN,Tingting,165,澄舟,澄舟的代码仓库在哪里,test,,琼州的代码仓库在哪里？,琼州的代码仓库在哪里？,0,琼州的代码仓库在哪里？,琼州的代码仓库在哪里？,0
+zh-CN-3-9,zh-CN,Tingting,165,讯风,讯风的代码仓库在哪里,test,,顺丰的代码仓库在哪里？,顺丰的代码仓库在哪里？,0,顺丰的代码仓库在哪里？,顺丰的代码仓库在哪里？,0

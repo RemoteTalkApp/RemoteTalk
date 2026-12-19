@@ -12,7 +12,7 @@
 <meta property="og:description" content="Dictate prompts to Codex CLI and Claude Code on Mac. Switch iTerm2 tabs and panes with your own Bluetooth voice remote, even in free RemoteTalk Basic.">
 <meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=3da00498fc">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=4d927b076e">
+<link rel="stylesheet" href="style.css?v=09e43703a0">
 <script defer src="site.js?v=14662befcb"></script>
 </head>
 <body>
@@ -123,6 +123,35 @@
    <summary data-zh="查看 Pro 界面">Preview the Pro interface</summary>
    <figure><img id="pro-view" loading="lazy" width="620" height="630" src="assets/app-en.png?v=7e33370f03" alt="RemoteTalk Pro with AI cleanup and project dictionaries"><figcaption data-zh="RemoteTalk Pro 内测版, 使用示例指令.">RemoteTalk Pro preview with a sample prompt.</figcaption></figure>
   </details>
+ </section>
+ <section id="accuracy" aria-labelledby="accuracy-title">
+  <div class="wrap section name-test">
+   <div>
+    <div class="edition-label" data-zh="RemoteTalk Pro · 项目词库">RemoteTalk Pro · Project dictionaries</div>
+    <h2 id="accuracy-title" data-zh="让 Pro 记住项目名">Spend less time fixing project names</h2>
+    <p data-zh="把项目名加入 Pro 词库, 再为常见的误听写法加一条纠错规则. 两个版本听到同一条测试指令, 草稿里只差一个字.">Add your project names to Pro and set rules for recurring mistakes. Here’s how the same test clip came out in each draft.</p>
+    <div class="example">
+     <div><b>Basic</b><span><span data-zh="运行">Run the test for </span><del data-zh="新桥">pixel Forge</del><span data-zh="的单元测试"></span></span></div>
+     <div><b>Pro</b><span><span data-zh="运行">Run the test for </span><ins data-zh="星桥">PixelForge</ins><span data-zh="的单元测试"></span></span></div>
+    </div>
+    <a class="underline" href="#editions" data-zh="对比 Basic 和 Pro ↓">Compare Basic and Pro ↓</a>
+   </div>
+   <figure aria-labelledby="score-title">
+    <h3 id="score-title" data-zh="项目名写对率 · 60 条合成语音">Exact project names in 60 synthetic voice prompts</h3>
+    <div class="score">Basic<span>23 / 60</span><b>38.3%</b></div>
+    <div aria-hidden="true" class="tally" style="--hits:23;--fill:#b2c7c8"></div>
+    <div class="score pro"><strong data-zh="Pro · 已配置">Pro · Configured</strong><span>55 / 60</span><b>91.7%</b></div>
+    <div aria-hidden="true" class="tally" style="--hits:55;--fill:var(--mint)"></div>
+    <figcaption data-zh="两版均用 Apple 本地识别. Pro 预先配置了词库和纠错规则. 只统计最终草稿中的项目名, 区分大小写和空格. 真人口述和整句识别效果可能不同.">Both used Apple’s on-device recognition. Pro had a dictionary and correction rules set up in advance. We scored only the project name in the final draft, including case and spacing. Live dictation and full-sentence accuracy may differ.</figcaption>
+   </figure>
+   <details>
+    <summary data-zh="查看分项结果与测试样本">See the method, language breakdown and all samples</summary>
+    <p data-zh="我们用 macOS 26.5 的 Samantha 和 Tingting 合成语音. 英语和普通话各选 10 个项目名, 每个名字先用 1 条指令设置 Pro, 共添加 8 条英文和 5 条中文纠错规则. 这 20 条不计分.">We used the Samantha and Tingting voices on macOS 26.5 with 10 project names per language. One setup clip per name gave us 8 English and 5 Mandarin correction rules for Pro. We excluded all 20 setup clips from scoring.</p>
+    <p data-zh="每个名字再换 3 条指令, 两版使用同一批合成音频生成草稿, 不经过遥控器, 关闭云端识别和 AI 整理. 测试只覆盖已配置的名字, 没有评估其他词被误改的情况.">We ran three new prompts per name through both editions’ local recognition and draft processing using identical audio, without a remote, cloud recognition or AI cleanup. The test covers known names only. It doesn’t measure unwanted corrections to other words.</p>
+    <p data-zh="英语 30 条, Basic 写对 7 条, Pro 写对 29 条. 普通话 30 条, Basic 写对 16 条, Pro 写对 26 条. Pro 加载项目词库后, 应用纠错规则前写对了 47 条, 规则又改对了 8 条.">In English, Basic got 7 of 30 names right and Pro got 29. In Mandarin, Basic got 16 of 30 and Pro got 26. With its dictionary loaded, Pro got 47 names right before correction rules fixed another 8.</p>
+    <a class="underline" href="assets/project-names.csv" download data-zh="下载全部 80 条样本和结果 (CSV) ↓">Download all 80 prompts and results (CSV) ↓</a>
+   </details>
+  </div>
  </section>
  <section id="sessions" class="wrap section" aria-labelledby="switch-title">
   <div>

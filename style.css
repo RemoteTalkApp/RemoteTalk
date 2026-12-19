@@ -197,3 +197,26 @@ footer .wrap{flex-wrap:wrap}
 .switch-demo button:focus-visible{outline-color:var(--mint)}
 @media(max-width:910px){#sessions{grid-template-columns:1fr;gap:28px}}
 @media(max-width:500px){.switch-demo{font-size:13px}.switch-demo .pane{padding:10px 6px}.pane .state{font-size:12px}.keyrow button{min-width:0}.switch-demo .keyrow{gap:4px}.switch-demo output{font-size:12px}}
+
+/* Project name benchmark */
+#accuracy{background:#071e21;color:var(--paper)}
+.name-test{display:grid;grid-template-columns:1fr 1.07fr;gap:4px 8%;align-items:center}
+.name-test .edition-label,.name-test .underline,.name-test summary:after,.name-test ins,.score.pro{color:var(--mint)}
+.name-test h2{font-size:clamp(36px,3.8vw,56px);line-height:1.08;margin-bottom:20px}
+.name-test p,.name-test figcaption{color:#bdd0cd;line-height:1.55}
+.name-test .example{font:clamp(13px,1.15vw,16px)/1.65 var(--mono);margin-top:24px}
+.name-test .example div{display:grid;grid-template-columns:6ch 1fr;gap:1ch}
+.name-test .example b{color:#bdd0cd;font-weight:400}
+.name-test del{color:#ffbba8;text-decoration-thickness:1px}
+.name-test ins{text-underline-offset:4px}
+.name-test h3{font-size:19px;font-weight:500}
+.score{display:flex;align-items:baseline;gap:14px;margin-top:22px}
+.score span{margin-left:auto;font:15px var(--mono);color:#bdd0cd;white-space:nowrap}
+.score b{font-size:clamp(32px,3.3vw,46px);line-height:1;letter-spacing:-.045em}
+.tally{height:24px;margin-top:10px;background:linear-gradient(to right,var(--fill) calc(100% * var(--hits) / 60),#30494b 0);mask:linear-gradient(to right,black calc(100% - 2px),transparent 0) 0 0 / calc(100% / 60) 100%}
+.name-test figcaption{margin-top:20px;font-size:15px}
+.name-test details{grid-column:1/-1;border:0;border-top:1px solid #365152;margin-top:32px;padding:18px 0 0}
+.name-test summary{font-size:17px;align-items:center}
+.name-test details p{max-width:90ch;font-size:16px}
+@media(max-width:910px){.name-test{grid-template-columns:1fr;gap:32px}.name-test details{margin-top:0}}
+@media(max-width:540px){.score{gap:8px;font-size:15px;flex-wrap:wrap}.score span{font-size:13px}.tally{height:19px}}
