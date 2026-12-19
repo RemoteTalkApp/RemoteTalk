@@ -5,11 +5,11 @@
 <link rel="canonical" href="https://remotetalkapp.com/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-zh="RemoteTalk - Mac 终端语音输入应用">RemoteTalk — Voice input for your Mac terminal</title>
-<meta name="description" content="RemoteTalk is a macOS app for dictating prompts to Codex CLI and Claude Code. Review and send them with your own compatible Bluetooth voice remote.">
+<meta name="description" content="RemoteTalk is a macOS app for dictating prompts to Codex CLI and Claude Code. Use your Bluetooth voice remote to edit drafts, switch iTerm2 tabs and panes, and send prompts.">
 <meta name="theme-color" content="#030e13">
 <meta property="og:title" content="RemoteTalk — Talk to your terminal">
 <meta property="og:type" content="website">
-<meta property="og:description" content="A Mac app for dictating, editing and sending prompts to Codex CLI and Claude Code. Bring your own compatible remote.">
+<meta property="og:description" content="Dictate prompts to Codex CLI and Claude Code on Mac. Switch iTerm2 tabs and panes with your own Bluetooth voice remote, even in free RemoteTalk Basic.">
 <meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=3da00498fc">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="style.css?v=4d927b076e">
@@ -38,7 +38,7 @@
    <div class="copy">
     <div class="platform" data-zh="Mac 终端语音输入应用">Voice input app for macOS</div>
     <h1><span data-zh="让代码">Talk to your</span><br><span data-zh="听你的">terminal</span></h1>
-    <p data-zh="用 RemoteTalk 给 Codex CLI 和 Claude Code 口述指令. 松开语音键, 草稿就出现在终端里. 检查后按 OK 发送.">Dictate prompts to Codex CLI and Claude Code with RemoteTalk. Release the mic button on your Bluetooth remote, review the draft in your terminal, then press OK to send.</p>
+    <p data-zh="用蓝牙语音遥控器给 Codex CLI 和 Claude Code 口述指令. 松开语音键, 在终端核对草稿, 按 OK 发送. 长按方向键就能切换 iTerm2 标签页和分屏.">Dictate to Codex CLI and Claude Code with your Bluetooth remote. Release to review your draft, then press OK to send. Hold the D-pad to switch iTerm2 tabs and panes.</p>
     <div class="hero-actions">
      <a id="watch" class="primary" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5a1 1 0 0 1 1.5-.9l9.1 5.5a1 1 0 0 1 0 1.8l-9.1 5.5a1 1 0 0 1-1.5-.9Z"/></svg><span data-zh="观看 Basic 演示">Watch Basic</span><time>0:32</time></a>
      <a id="build" href="https://github.com/RemoteTalkApp/RemoteTalk#build-and-run" class="secondary" data-zh="获取 Basic 源码 ↗">Build Basic ↗</a>
@@ -86,13 +86,15 @@
   <div class="wrap section features">
    <div>
     <div class="edition-label" data-zh="RemoteTalk Basic · 免费开源">RemoteTalk Basic · Free and open source</div>
-    <h2 data-zh="开口就说开发术语">Speak your stack</h2>
+    <h2 data-zh="开口写指令, 随手切会话">Dictate, edit, switch</h2>
     <article><h3 data-zh="340 组中英文开发词汇">340 English and Chinese term pairs</h3>
-     <p data-zh="从 GitHub 和 Docker 到拉取请求、连接池和回归测试, Basic 把常用开发词汇交给 Mac 上的 Apple 语音模型. 中文口述也支持混合短语, 例如 “切换 Session” 和 “Basic 版”.">From GitHub and Docker to pull requests and regression tests, Basic gives Apple’s on-device speech model a built-in developer vocabulary. Mandarin dictation also includes mixed phrases like “切换 Session” and “Basic 版”.</p></article>
+     <p data-zh="Basic 为 Mac 的本地语音识别加入开发词汇, 包括 &quot;GitHub 仓库&quot; 和 &quot;切换 Session&quot; 等中英文混合短语. 系统会尝试自动添加标点.">Basic gives Apple’s on-device speech model developer terms like GitHub, Docker and pull request. It also supports automatic punctuation and English terms in Mandarin prompts.</p></article>
     <article><h3 data-zh="本地识别, 免费离线用">Free. Offline. Private.</h3>
      <p data-zh="装好支持的 macOS 听写语言包即可离线识别. 无需账号、订阅或 API 密钥. Basic 不上传录音.">With a supported macOS dictation language installed, transcribe offline without an account, subscription or API key. Basic never uploads recordings.</p></article>
+    <article><h3 data-zh="免费切换 iTerm2 会话">Switch iTerm2 sessions for free</h3>
+     <p data-zh="长按左右切换标签页, 长按上下切换分屏. 默认按住 0.6 秒切换一次. 如果在录音或识别时用遥控器切换, 草稿会留在 RemoteTalk 里, 方便核对.">Hold Left or Right for tabs, Up or Down for panes. Each hold switches once after 0.6 seconds by default. If you switch while speaking or transcribing, RemoteTalk keeps the draft out of the new session.</p></article>
     <article><h3 data-zh="用拇指改稿">Edit from the remote</h3>
-     <p data-zh="多了一个字, 用方向键移过去删掉. 想另起一行, 按一下就好. 哪个键退格, 哪个键换行或加空格, 由你来定.">Move the cursor with the D-pad, fix a typo or start a new line. Choose which buttons handle backspace, spaces and line breaks.</p></article>
+     <p data-zh="短按方向键移动光标. 退格, 换行和空格都可以分配给你顺手的按键.">Tap the D-pad to move the cursor. Choose which buttons handle backspace, spaces and line breaks.</p></article>
     <article><h3 data-zh="回听刚才说的话">Replay a recording</h3>
      <p data-zh="最后几个字没听清? 回放上一段录音, 或从历史记录里重新识别. 原草稿会保留, 方便对照.">Missed the last few words? Replay the recording or transcribe it again from History. Your original draft stays available for comparison.</p></article>
     <a class="underline" href="#pro-demo" data-zh="观看 Pro 演示 · 0:43 ↓">Watch Pro · 0:43 ↓</a>
@@ -124,9 +126,9 @@
  </section>
  <section id="sessions" class="wrap section" aria-labelledby="switch-title">
   <div>
-   <strong>RemoteTalk Pro</strong>
+   <strong data-zh="RemoteTalk Pro · 会话切换器">RemoteTalk Pro · Session Switcher</strong>
    <h2 id="switch-title" data-zh="随时切换开发会话">Switch sessions in iTerm2</h2>
-   <p data-zh="Claude Code 还在写前端, Codex 已经跑完测试. 长按 OK 查看当前窗口的会话和状态. 上下选标签页, 左右选分屏, 按 OK 切换. 切换时不会发送指令.">While Claude Code works on the frontend, Codex finishes a test run. Hold OK to see sessions and their status in the current window. Move up or down for tabs, left or right for panes. Press OK to switch without sending a prompt.</p>
+   <p data-zh="想知道哪个任务跑完了? 长按 OK 查看当前窗口的会话和状态. 在列表里, 短按上下选标签页, 左右选分屏. 按 OK 切换, 按返回键取消. 两种操作都不会发送指令.">Which task finished first? Hold OK to see sessions and their status in the current window. In the list, tap Up or Down to choose a tab and Left or Right to choose a pane. Press OK to switch or Back to cancel. Neither action sends a prompt.</p>
    <p class="try-keys" data-zh="试一试. 在 API 行按 →, 再按 OK.">Try it here. On the API row, press → then OK.</p>
    <a class="underline" href="#editions" data-zh="对比 Basic 和 Pro ↓">Compare Basic and Pro ↓</a>
   </div>
@@ -146,7 +148,7 @@
  </section>
  <section id="editions" class="wrap section" aria-labelledby="compare-heading">
   <h2 id="compare-heading" data-zh="Basic 和 Pro 有什么区别?">Basic or Pro?</h2>
-  <p data-zh="Basic 自带开发词典. 在 iTerm2 里, 长按左右切换标签页, 长按上下切换分屏. Pro 还支持项目词库, 长按 OK 可查看会话列表和状态. 这些功能都无需 API 密钥.">Basic includes a developer dictionary. In iTerm2, hold Left or Right to switch tabs and Up or Down to switch panes. Pro adds project dictionaries and a session list with status. None of these features require an API key.</p>
+  <p data-zh="Basic 免费提供本地识别, 开发词典和 iTerm2 方向键切换. Pro 增加项目词库和带状态的会话列表. 这些功能都无需 API 密钥.">Basic includes on-device dictation, a developer dictionary and iTerm2 navigation. Pro adds project dictionaries and a session list with status. All of these work without an API key.</p>
   <table aria-labelledby="compare-heading">
    <thead><tr><th scope="col" data-zh="功能">Feature</th><th scope="col">Basic<small data-zh="免费开源">Free, open source</small></th><th scope="col">Pro<small data-zh="Mac 软件授权">Mac software license</small><small><span data-zh="早鸟价">Early bird</span> <b data-zh="¥29.90">US$9.90</b></small></th></tr></thead>
    <tbody>
