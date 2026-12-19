@@ -83,7 +83,7 @@ article p,details p{color:var(--soft);margin-top:10px;line-height:1.6;text-wrap:
 figure{justify-self:center;text-align:center;max-width:490px}
 figure img{display:block;width:100%;height:auto;border-radius:15px;box-shadow:0 25px 55px -20px #122e354d,0 0 0 1px #0002}
 figcaption{margin-top:30px}
-#editions{border-bottom:1px solid var(--line)}
+#pro-demo,#editions{border-bottom:1px solid var(--line)}
 #editions>p{max-width:760px;margin-top:22px;color:var(--soft);line-height:1.6}
 table{margin-top:40px;border-collapse:collapse;width:100%;table-layout:fixed}
 th,td{border-bottom:1px solid var(--line);padding:15px 10px}
@@ -170,8 +170,6 @@ footer .wrap{flex-wrap:wrap}
 
 .film .play{top:71%;padding:clamp(9px,1.4vw,20px)}
 @media(max-width:600px){.film .play{top:70%;left:52%;padding:9px}.film .play svg{width:18px;height:18px}}
-#pro-demo{margin-top:58px;border-top:1px solid var(--line);padding-top:54px}
-.pro-jump{display:inline-block;margin-top:18px}
 [data-film]{scroll-margin-top:24px}
 
 /* iTerm2 switcher preview */
