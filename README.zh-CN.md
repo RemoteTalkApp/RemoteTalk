@@ -31,7 +31,7 @@ RemoteTalk 是一款用 Swift 编写的 Mac 菜单栏应用. 它直接通过蓝�
 | Mac | Apple 芯片, macOS 14 或更高版本. 仓库的 Makefile 面向 arm64 构建. |
 | 实测遥控器 | 小米蓝牙遥控器 2 (RC001) 和 Chromecast 语音遥控器 (G9N9N). |
 | 终端 | 已在 iTerm2 中测试 Codex CLI 和 Claude Code. 应用也能识别 Terminal、Ghostty、kitty、Alacritty、WezTerm 和 Warp. 各终端的快捷键可能不同. |
-| 本机识别 | Mac 需支持所选语言的本机语音识别. 也可以自行配置语音转文字服务. |
+| 本机识别 | Mac 需支持所选语言的本机语音识别. |
 
 其他遥控器需支持 Android TV 蓝牙语音协议 (ATVV) 1.0、16 kHz IMA ADPCM 音频和按住说话模式. 蓝牙配对成功不代表语音可用. 通用遥控器保留原生按键功能. 暂不支持 Apple TV 的 Siri Remote.
 
@@ -78,20 +78,12 @@ Basic 支持在终端里直接改稿. [Pro](https://remotetalkapp.com/?lang=zh#e
 
 ## 录音和隐私
 
-- **当地语言** 是每次启动时的默认选项. 识别跟随 Mac 的首选语言, 切换中英文界面不会改变识别语言. 如果本机识别不可用, 应用会提示你, 不会自动上传录音. 本机识别会参考 GitHub、Codex 和 Claude Code 等开发术语.
-- **AI ASR** 可选. 在 **AI 设置** 中填写语音转文字服务的 HTTPS 地址和密钥, 启用前核对服务地址. 每次松开语音键后, Mac 都会把这段录音直接发到该地址. RemoteTalk 服务器不转发录音. 服务商的费用及数据政策另行适用.
-- **回放上一段** 只在内存中保留最近的录音. **历史** 默认关闭. 如需回放或重新识别多段录音, 请在历史中选择条数并开启 **保留录音**. 用 AI 重新识别会再次上传选中的录音. 退出应用会清空本次历史和回放录音.
+- **当地语言** 在 Mac 上识别, 跟随系统首选语言. 切换应用界面语言不会切换听写语言. Basic 不上传录音. 如缺少本机听写语言包, 请先在 macOS 中安装.
+- **[内置开发词典](Sources/DeveloperVocabulary.swift)** 包含 340 组中英文术语和常用短语, 例如 pull request、拉取请求、连接池和回归测试. 应用在后台准备 Apple 本机语音模型. 模型准备中或不可用时仍使用本机识别和高频词提示. 词典不会强制替换草稿中的同音词.
+- **[Pro](https://remotetalkapp.com/?lang=zh#editions)** 支持项目词库、个人纠错和 iTerm2 会话切换. 可选的 AI ASR、AI 整理和 AI 建议需要自备密钥, 服务商可能另行收费. 已发布的旧版 Basic 可能仍有云端选项.
+- **回放上一段** 只在内存中保留最近的录音. **历史** 默认关闭. 如需回放或重新识别多段录音, 请在历史中选择条数并开启 **保留录音**. 退出应用会清空本次历史和回放录音.
 
 应用不收集使用统计. 直接输入通过键盘事件完成, 不会改写剪贴板. 提交给编程助手的内容由相应服务按其政策处理.
-
-<details>
-<summary>配置自定义语音识别接口</summary>
-
-请使用支持 HTTPS multipart POST 的语音转文字接口. 上传内容包括 `file` 字段中的 WAV 文件、可选的 `model` 字段和用于验证的 Bearer 密钥. 接口需返回类似 `{"text":"运行测试"}` 的 JSON. 聊天和语音合成接口不适用.
-
-在应用中输入的密钥按接口地址分别保存在 macOS 钥匙串中. 内置 DeepSeek 配置也可读取交互式 zsh 中的 `DS_APIKEY`. 自定义地址需要单独设置密钥. 请勿将密钥提交到仓库或问题反馈中.
-
-</details>
 
 ## 常见问题
 
@@ -104,7 +96,7 @@ Basic 支持在终端里直接改稿. [Pro](https://remotetalkapp.com/?lang=zh#e
 
 ## 阅读代码和反馈
 
-从 [蓝牙发现](Sources/RemoteManager.swift) 和 [收音](Sources/RemoteAudio.swift) 开始, 跟踪录音如何交给 [本机识别](Sources/OnDevice.swift) 或 [AI ASR](Sources/ASR.swift). [主会话](App/RemoteTalk.swift) 会整理[中英文间距](Sources/Corrections.swift), 再检查 [目标终端](Sources/Terminal.swift) 并输入文字.
+从 [蓝牙发现](Sources/RemoteManager.swift) 和 [收音](Sources/RemoteAudio.swift) 开始, 跟踪录音如何交给 [本机识别](Sources/OnDevice.swift). [主会话](App/RemoteTalk.swift) 会整理[中英文间距](Sources/Corrections.swift), 再检查 [目标终端](Sources/Terminal.swift) 并输入文字.
 
 欢迎 [提交问题或反馈兼容机型](https://github.com/RemoteTalkApp/RemoteTalk/issues). 请注明 macOS 版本、遥控器型号、终端和复现步骤, 不要附带录音、密钥、蓝牙地址或私人终端内容.
 

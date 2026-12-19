@@ -278,6 +278,20 @@ let testClip = Data(count: 32000)
 let testPlayer = try AVAudioPlayer(data: RemoteWAV.encode(testClip))
 check(testPlayer.numberOfChannels == 1 && abs(testPlayer.duration - 1) < 0.001,
       "system player decodes one second without recognition padding")
+let englishVocabulary = DeveloperVocabulary.english
+let chineseVocabulary = DeveloperVocabulary.chinese
+for words in [englishVocabulary, chineseVocabulary] {
+    check(words.count >= 300 && Set(words.map { $0.lowercased() }).count == words.count &&
+          words.allSatisfy { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty },
+          "at least 300 distinct built-in phrases per language")
+}
+for (id, words) in [("en-US", englishVocabulary), ("zh-CN", chineseVocabulary)] {
+    let phrases = DeveloperVocabulary.phrases(for: Locale(identifier: id), prioritizing: ["ExampleKit", "GitHub"])
+    check(phrases.first == "ExampleKit" && Set(words).isSubset(of: Set(phrases)) &&
+          phrases.filter { $0 == "GitHub" }.count == 1, "compile all phrases including those beyond the hint budget")
+    let hints = OnDevice.hints(["ExampleKit"], chinese: id == "zh-CN")
+    check(hints.count <= 100 && hints.first == "ExampleKit" && hints.contains("Codex"), "bounded hints keep personal terms first")
+}
 let localBuffer = try OnDevice.recognitionBuffer(raw)
 check(localBuffer.frameLength == 8004, "half a second of trailing silence for local recognition")
 let localSamples = UnsafeBufferPointer(start: localBuffer.int16ChannelData![0], count: Int(localBuffer.frameLength))
@@ -291,7 +305,7 @@ let historyAudio = Data(repeating: 0, count: 3200)
 func addClip(_ number: Int, failed: Bool = false) -> UUID {
     let id = UUID()
     history.add(id: id, transcript: failed ? nil : "raw \(number)", draft: failed ? nil : "draft \(number)",
-                audio: historyAudio, usingAI: false)
+                audio: historyAudio)
     return id
 }
 _ = addClip(0)
@@ -306,19 +320,18 @@ history.setKeepAudio(true)
 let failedClip = addClip(3, failed: true)
 check(history.entries.first?.audio == historyAudio && history.entries.first?.draft == nil &&
       history.entries.last?.audio == nil, "audio retention can rescue failed transcriptions without backfilling older entries")
-history.setRetry("new\nresult", usingAI: true, for: failedClip)
-check(history.entries.first?.retry?.text == "new result" && history.entries.first?.retry?.usingAI == true &&
+history.setRetry("new\nresult", for: failedClip)
+check(history.entries.first?.retry?.text == "new result" &&
       history.entries.first?.draft == nil, "retry stays separate and safe for single-line insertion")
 let recentClip = addClip(4)
-history.setRetry("alternative", usingAI: false, for: recentClip)
-check(history.entries[0].retry?.usingAI == false, "label local retries separately from cloud retries")
+history.setRetry("alternative", for: recentClip)
 check(history.entries.first?.draft == "draft 4" && history.entries.first?.retry?.text == "alternative" &&
       history.entries[1].retry?.text == "new result", "compare by recording ID without changing either draft")
 history.clearAudio(for: recentClip)
 check(history.entries.first?.audio == nil && history.entries[1].audio != nil,
       "clear the current recording without deleting other recordings")
 history.remove(failedClip)
-history.setRetry("late", usingAI: false, for: failedClip)
+history.setRetry("late", for: failedClip)
 check(history.entries.map(\.id) == [recentClip, firstClip], "a late retry never revives a removed recording")
 history.setLimit(10)
 for number in 5...16 { _ = addClip(number) }
@@ -350,7 +363,6 @@ check(Draft.formatted(" \n") == nil, "ignore empty formatted speech")
 check(Draft.formatted("用deep sick检查方向剑") == "用 deep sick 检查方向剑",
       "Basic adds spacing without applying dictionary replacements")
 
-let configFile = URL(fileURLWithPath: ".build/ai-test-\(UUID().uuidString)/ai.json")
 let supported = Set(["zh-CN", "en-GB", "en-US", "fr-FR"].map { Locale(identifier: $0) })
 check(OnDevice.match("zh-Hans-CN", supported: supported)?.identifier == "zh-CN",
       "match the Mac's simplified Chinese preference to mainland Mandarin")
@@ -358,88 +370,10 @@ check(OnDevice.match("en-GB", supported: supported)?.identifier == "en-GB" &&
       OnDevice.match("fr", supported: supported)?.identifier == "fr-FR",
       "match the preferred language and region rather than hardcoding Mandarin")
 check(OnDevice.match("es-ES", supported: supported) == nil, "never substitute an unrelated language")
-let defaultAI = try AISettings.load(from: configFile)
-check(defaultAI == AISettings() && defaultAI.isDeepSeek && defaultAI.keySource == .environment,
-      "default to DeepSeek with the existing DS_APIKEY")
-try FileManager.default.createDirectory(at: configFile.deletingLastPathComponent(), withIntermediateDirectories: true)
-let legacy = #"{"deepSeekSource":"keychain","deepSeekURL":"https://api.deepseek.com/v1/tools/asr","doubaoSource":"environment","doubaoModel":"unused"}"#
-try Data(legacy.utf8).write(to: configFile)
-let migrated = try AISettings.load(from: configFile)
-check(migrated.keySource == .keychain && migrated.account == "deepseek" && migrated.model.isEmpty,
-      "preserve the previous DeepSeek Keychain account and request format")
-try migrated.save(to: configFile)
-let fields = try JSONSerialization.jsonObject(with: Data(contentsOf: configFile)) as? [String: String]
-check(Set(fields?.keys.map { $0 } ?? []) == ["endpoint", "model", "keySource"],
-      "one ASR configuration without provider lists or secrets")
-var settings = AISettings(endpoint: "https://speech.example.org:8443/v1/audio/transcriptions",
-                          model: "vendor/speech-v2", keySource: .keychain)
-try settings.save(to: configFile)
-let restoredAI = try AISettings.load(from: configFile)
-check(restoredAI == settings && !settings.isDeepSeek && settings.account != migrated.account,
-      "custom ASR settings persist without sharing the DeepSeek key")
-let customRequest = try AIASR(key: "test-only", settings: restoredAI).request(Data([0,0]), boundary: "boundary")
-check(customRequest.url?.absoluteString == settings.endpoint &&
-      customRequest.value(forHTTPHeaderField: "Authorization") == "Bearer test-only" &&
-      String(decoding: customRequest.httpBody!, as: UTF8.self).contains("name=\"model\"\r\n\r\nvendor/speech-v2\r\n--boundary"),
-      "custom endpoints receive a model alongside the audio file")
-var other = settings
-other.endpoint = "https://second.example.com/recognize"
-check(other.account != settings.account, "never reuse a stored key for a different ASR URL")
-other.keySource = .environment
-do { try other.validate(); fatalError("custom service received DeepSeek environment credentials") }
-catch is VoiceError { print("PASS no environment key for custom endpoints") }
-for invalid in ["", "bad key", "test-only\n"] {
-    do { _ = try PlanKey.validated(invalid); fatalError("invalid key accepted") }
-    catch let error as VoiceError {
-        check(!error.localizedDescription.contains("test-only"), "reject invalid keys without echoing values")
-    }
-}
-for invalid in ["http://speech.example.org/asr", "https://api.deepseek.com@invalid.test/asr",
-                "https://speech.example.org/asr?token=test", "https://speech.example.org/v1/chat/completions",
-                "https://speech.example.org/v1/audio/speech", "https://speech.example.org"] {
-    var bad = settings
-    bad.endpoint = invalid
-    do { try bad.save(to: configFile); fatalError("invalid endpoint saved") }
-    catch is VoiceError { print("PASS reject malformed or non-ASR endpoint") }
-}
-var badModel = settings
-badModel.model = "bad\r\nX-Test: value"
-do { try badModel.save(to: configFile); fatalError("invalid model saved") }
-catch is VoiceError { print("PASS reject invalid multipart model") }
-try check(try AISettings.load(from: configFile) == settings, "failed edit preserves saved AI settings")
-try Data("{".utf8).write(to: configFile)
-do { _ = try AISettings.load(from: configFile); fatalError("malformed configuration ignored") }
-catch is VoiceError { print("PASS malformed configuration never silently changes credential source") }
-
-let ds = AIASR(key: "test-only")
-let upload = try ds.request(raw, boundary: "testBoundary")
-check(upload.url?.absoluteString == "https://api.deepseek.com/v1/tools/asr" && upload.httpMethod == "POST",
-      "DeepSeek uses the official audio endpoint")
-check(upload.value(forHTTPHeaderField: "Authorization") == "Bearer test-only" &&
-      upload.value(forHTTPHeaderField: "Content-Type") == "multipart/form-data; boundary=testBoundary",
-      "DeepSeek bearer and multipart headers")
-let prefix = Data("--testBoundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"speech.wav\"\r\nContent-Type: audio/wav\r\n\r\n".utf8)
-let wavHeader = Data([82,73,70,70,44,0,0,0,87,65,86,69,102,109,116,32,16,0,0,0,1,0,1,0,
-                      128,62,0,0,0,125,0,0,2,0,16,0,100,97,116,97,8,0,0,0])
-try check(try RemoteWAV.encode(raw) == wavHeader + raw, "playback preserves raw samples through the last byte")
-check(upload.httpBody == prefix + wavHeader + raw + Data("\r\n--testBoundary--\r\n".utf8),
-      "single 16 kHz mono PCM WAV part preserves the final sample")
-try check(try AIASR.result(Data(#"{"text":"你好","duration_ms":3200}"#.utf8), status: 200) == "你好",
-      "DeepSeek returns the transcript")
-for status in [200, 401, 402, 429, 503] {
-    do {
-        _ = try AIASR.result(Data(#"{"error":"private-test-detail"}"#.utf8), status: status)
-        fatalError("invalid DeepSeek response accepted")
-    } catch let error as VoiceError {
-        check(!error.localizedDescription.contains("private-test-detail"), "DeepSeek errors exclude response body")
-    }
-}
-for invalid in [Data(), Data([0x12])] {
-    do {
-        _ = try ds.request(invalid)
-        fatalError("invalid PCM accepted")
-    } catch is VoiceError { print("PASS reject invalid PCM") }
-}
+let localRequest = OnDevice.request(locale: Locale(identifier: "en-US"), terms: [], model: nil)
+check(localRequest.requiresOnDeviceRecognition && localRequest.customizedLanguageModel == nil &&
+      localRequest.contextualStrings.contains("GitHub") && localRequest.contextualStrings.contains("Claude Code"),
+      "Basic keeps developer hints and requires on-device recognition even without a compiled model")
 let ordinary = [UInt64(7) << 32 | 4: UInt64(7) << 32 | 5]
 check(!VoiceKey.needsInputAccess(trusted: true, listening: false, access: kIOHIDAccessTypeGranted),
       "a missing keyboard listener with permission is not a permission failure")
@@ -543,7 +477,7 @@ check(VoiceKey.shortcuts(buttons: ButtonSettings(newline: "home", cursor: false)
       "no listener leaves Home and Back untouched")
 check(VoiceKey.shortcuts(buttons: ButtonSettings(newline: "home", cursor: true), inTerminal: false, listening: true).isEmpty,
       "normal keys outside terminal")
-let buttonURL = configFile.deletingLastPathComponent().appendingPathComponent("buttons.json")
+let buttonURL = URL(fileURLWithPath: ".build/button-test-\(UUID().uuidString)/buttons.json")
 let previousButtons = ButtonSettings(newline: "tv", cursor: false)
 let firstButtons = try ButtonSettings.loadOrCreate(from: buttonURL, legacy: previousButtons)
 check(firstButtons[.tv] == .newline && firstButtons[.home] == .native && firstButtons[.volumeUp] == .native &&

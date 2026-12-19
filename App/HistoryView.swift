@@ -4,13 +4,7 @@ struct HistoryView: View {
     @ObservedObject var session: Session
     @ObservedObject var replay: AudioReplay
     @State private var selection: UUID?
-    @State private var upload: Upload?
     @State private var confirmClear = false
-
-    private struct Upload: Identifiable {
-        let id: UUID
-        let endpoint: String
-    }
 
     private var language: InterfaceLanguage { session.language }
     private var history: DictationHistory { session.history }
@@ -96,7 +90,7 @@ struct HistoryView: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Text(entry.date, format: .dateTime.hour().minute().second()).monospacedDigit()
-                    Text(entry.usingAI ? "AI ASR" : language.text("本机", "Local"))
+                    Text(language.text("本机", "Local"))
                     Spacer()
                     if entry.audio != nil { Image(systemName: "waveform") }
                 }.font(.caption).foregroundStyle(.secondary)
@@ -120,20 +114,8 @@ struct HistoryView: View {
                         Label(replay.playing ? language.text("停止", "Stop") : language.text("回放", "Replay"),
                               systemImage: replay.playing ? "stop.fill" : "play.fill")
                     }
-                    Menu(language.text("重新识别", "Transcribe Again")) {
-                        Button(language.text("本机识别", "On Device")) { session.retryHistory(entry.id) }
-                        if let endpoint = session.historyEndpoint {
-                            Button("AI ASR…") { upload = Upload(id: entry.id, endpoint: endpoint) }
-                        }
-                    }.fixedSize()
-                    .help(language.text("要用 AI 重试, 先在主窗口选择 AI ASR.", "Select AI ASR in the main window to retry with AI."))
-                    .alert(item: $upload) { request in
-                        Alert(title: Text(language.text("上传这一段录音?", "Upload this recording?")),
-                              message: Text(language.text("仅发送选中的录音以重新识别, 可能收费.\n\(request.endpoint)",
-                                                          "Only this clip will be sent for transcription. Charges may apply.\n\(request.endpoint)")),
-                              primaryButton: .default(Text(language.text("上传并识别", "Upload and Transcribe"))) {
-                                session.retryHistory(request.id, confirmedEndpoint: request.endpoint)
-                              }, secondaryButton: .cancel(Text(language.text("取消", "Cancel"))))
+                    Button(language.text("本机重新识别", "Transcribe Again on Device")) {
+                        session.retryHistory(entry.id)
                     }
                     Text(String(format: "%.1f s", Double(audio.count) / 32000)).font(.caption).foregroundStyle(.secondary)
                 } else {
@@ -152,7 +134,7 @@ struct HistoryView: View {
                             .foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
                     }
                     if let result = entry.retry {
-                        let mode = result.usingAI ? "AI ASR" : language.text("本机", "On Device")
+                        let mode = language.text("本机", "On Device")
                         let same = entry.transcript == result.text ? language.text(" (与原文相同)", " (unchanged)") : ""
                         version(language.text("重新识别 · \(mode)", "Retry · \(mode)") + same, result.text)
                     }

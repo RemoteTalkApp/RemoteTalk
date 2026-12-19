@@ -14,8 +14,7 @@ final class Session: ObservableObject {
     var canSendWithOK: Bool { hasEditProfile || (isChromecast && keys.shortcutsReady) }
     var frameBytes: Int? { remote.capabilities?.frameBytes }
     @Published var message = InterfaceMessage("按住语音键说话, 松开后查看文字", "Hold the voice button to speak. Release to see the draft.")
-    @Published private var cloud: PlanKey?
-    var usingAI: Bool { cloud != nil }
+    let developerModel = LocalSpeechModel()
     @Published var lastDraft = ""
     @Published var recording = false
     @Published var busy = false
@@ -45,6 +44,7 @@ final class Session: ObservableObject {
     var reveal: (() -> Void)?
 
     init() {
+        developerModel.update(OnDevice.developerTerms)
         reloadButtons()
         remote.onStateChange = { [weak self] state in self?.update(state) }
         remote.onCandidates = { [weak self] names in self?.candidates = names }
@@ -148,39 +148,12 @@ final class Session: ObservableObject {
     }
 
     func finish() {
+        developerModel.update([])
         replay.clear()
         historyReplay.clear()
         history.clear()
         retry?.cancel()
         keys.restore()
-    }
-
-    func selectCloud(_ settings: AISettings) {
-        guard !busy, !recording else { return }
-        cloud = nil
-        busy = true
-        message = InterfaceMessage("正在检查 AI ASR 密钥", "Checking the AI ASR key")
-        Task {
-            defer { busy = false }
-            do {
-                cloud = try await Task.detached { try PlanKey.load(settings) }.value
-                message = InterfaceMessage("已选择 AI ASR, 按住语音键说话", "AI ASR is ready. Hold the voice button to speak.")
-            } catch {
-                message = InterfaceMessage(error: error)
-            }
-        }
-    }
-
-    func selectLocal() {
-        guard !busy, !recording else { return }
-        cloud = nil
-        message = InterfaceMessage("已选择当地语言", "On-device recognition selected.")
-    }
-
-    func didSaveAISettings() {
-        // Existing credentials and consent belong to the old settings.
-        cloud = nil
-        message = InterfaceMessage("AI 设置已保存, 如需云端请重新选择", "AI settings saved. Select AI ASR to use the service.")
     }
 
     private func begin() {
@@ -217,38 +190,25 @@ final class Session: ObservableObject {
         if let id { history.remove(id) } else { history.clear() }
     }
 
-    private func recognize(_ pcm: Data, with access: PlanKey?) async throws -> String {
-        if let access {
-            return try await AIASR(key: access.key, settings: access.settings).recognize(pcm)
-        }
-        return try await OnDevice().recognize(pcm)
+    private func recognize(_ pcm: Data) async throws -> String {
+        let model = developerModel.modelForRequest()
+        defer { withExtendedLifetime(model) {} }
+        return try await OnDevice().recognize(pcm, model: model?.configuration)
     }
 
-    var historyEndpoint: String? { cloud?.settings.endpoint }
-
     // A retry only creates a comparison. It never types into the terminal.
-    func retryHistory(_ id: UUID, confirmedEndpoint: String? = nil) {
+    func retryHistory(_ id: UUID) {
         guard !busy, !recording, let pcm = history.entries.first(where: { $0.id == id })?.audio else { return }
-        let access: PlanKey?
-        if let confirmedEndpoint {
-            guard let cloud, cloud.settings.endpoint == confirmedEndpoint else {
-                historyStatus = InterfaceMessage("请重新确认 AI ASR 地址", "Confirm the AI ASR endpoint again.")
-                return
-            }
-            access = cloud
-        } else {
-            access = nil
-        }
         busy = true
         historyStatus = InterfaceMessage("正在重新识别...", "Transcribing again...")
         Task {
             defer { busy = false }
             do {
-                let output = try await recognize(pcm, with: access)
+                let output = try await recognize(pcm)
                 guard let text = Draft.clean(output) else {
                     throw VoiceError("没有识别出文字", "No speech recognized.")
                 }
-                history.setRetry(text, usingAI: access != nil, for: id)
+                history.setRetry(text, for: id)
                 historyStatus = InterfaceMessage("已更新对比结果, 原草稿保留", "New result ready. Original draft kept.")
             } catch {
                 historyStatus = InterfaceMessage(error: error)
@@ -274,16 +234,15 @@ final class Session: ObservableObject {
         }
         let id = UUID()
         replayID = id
-        let access = cloud
         busy = true
         message = InterfaceMessage("正在转成文字", "Transcribing")
         Task {
             defer { busy = false }
             do {
-                let output = try await recognize(pcm, with: access)
+                let output = try await recognize(pcm)
                 guard let draft = Draft.formatted(output) else { throw VoiceError("没有识别出文字, 请再试一次", "No text recognized. Try again.") }
                 lastDraft = draft
-                history.add(id: id, transcript: output, draft: draft, audio: pcm, usingAI: access != nil)
+                history.add(id: id, transcript: output, draft: draft, audio: pcm)
                 if destination?.typeDraft(draft) == true {
                     message = canSendWithOK
                         ? InterfaceMessage("请在终端检查文字, 按 OK 发送", "Review in the terminal, then press OK to send.")
@@ -293,7 +252,7 @@ final class Session: ObservableObject {
                     reveal?()
                 }
             } catch {
-                history.add(id: id, transcript: nil, draft: nil, audio: pcm, usingAI: access != nil)
+                history.add(id: id, transcript: nil, draft: nil, audio: pcm)
                 message = InterfaceMessage(error: error)
                 reveal?()
             }
@@ -340,8 +299,6 @@ struct ControlPanel: View {
     @ObservedObject var session: Session
     private var language: InterfaceLanguage { session.language }
     @AppStorage(RemoteManager.quietPreference) private var quietMs = RemoteCapture.defaultQuietMs
-    @State private var confirmCloud: AISettings?
-    @State private var showAISettings = false
     @State private var showButtons = false
     @Environment(\.openURL) private var openURL
     private var activity: Color {
@@ -360,8 +317,8 @@ struct ControlPanel: View {
                     HStack(spacing: 8) {
                         Text("RemoteTalk").font(.title2.weight(.semibold)).fixedSize()
                         Picker(language.text("界面语言", "Interface language"), selection: $session.language) {
-                            Text(verbatim: "中文").tag(InterfaceLanguage.chinese)
                             Text(verbatim: "English").tag(InterfaceLanguage.english)
+                            Text(verbatim: "中文").tag(InterfaceLanguage.chinese)
                         }
                         .labelsHidden().pickerStyle(.segmented).controlSize(.small).fixedSize()
                         .help(language.text("切换界面语言, 不改变语音识别语言", "Change the interface language only."))
@@ -373,9 +330,6 @@ struct ControlPanel: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Button(language.text("AI 设置", "AI Settings")) { showAISettings = true }
-                    .disabled(session.recording || session.busy)
-                    .sheet(isPresented: $showAISettings) { AISettingsEditor(session: session) }
                 Button(language.text("检查连接", "Check Connection")) { session.checkConnection() }
             }
             if let size = session.frameBytes {
@@ -393,23 +347,6 @@ struct ControlPanel: View {
                         Button("\(index + 1). \(title)") { session.selectRemote(index) }
                     }
                 }
-            }
-            Picker(language.text("语音识别", "Recognition"), selection: Binding(get: { session.usingAI }, set: { useAI in
-                guard useAI else { session.selectLocal(); return }
-                do { confirmCloud = try AISettings.load() }
-                catch { session.message = InterfaceMessage(error: error) }
-            })) {
-                Text(language.text("当地语言", "Local Language")).tag(false)
-                Text("AI ASR").tag(true)
-            }
-            .pickerStyle(.segmented)
-            .disabled(session.busy || session.recording)
-            .alert(item: $confirmCloud) { settings in
-                // Use the same snapshot for consent and subsequent requests.
-                Alert(title: Text(language.text("使用 AI ASR 语音识别?", "Use AI ASR?")),
-                      message: Text(language.text("请确认这是 ASR 语音转文字接口. 每次松键后, Mac 将录音直接发到下方地址, 不经过 RemoteTalk 服务器. 服务可能收费. 重启后恢复当地语言.\n\n\(settings.endpoint)", "Confirm this is a speech-to-text endpoint. On each release, your Mac sends the recording directly to the URL below. RemoteTalk servers never relay your audio. Charges may apply. The app returns to Local Language on restart.\n\n\(settings.endpoint)")),
-                      primaryButton: .default(Text(language.text("本次运行使用", "Use for This Session"))) { session.selectCloud(settings) },
-                      secondaryButton: .cancel(Text(language.text("取消", "Cancel"))))
             }
             HStack {
                 Text(language.text("松键后等待", "Wait after release"))
@@ -507,14 +444,13 @@ struct ControlPanel: View {
             }
             HStack {
                 let speechName = language.speechName(OnDevice.localLocale)
-                Text(session.usingAI ? language.text("松键后发送至 AI ASR", "Send to AI ASR on release")
-                     : language.text("本机识别 · \(speechName)", "On device · \(speechName)"))
+                LocalSpeechStatus(model: session.developerModel, language: language, speechName: speechName)
                     .font(.caption).foregroundStyle(.secondary)
                 Spacer()
                 Button(language.text("退出", "Quit")) { NSApp.terminate(nil) }
             }
         }
-        .padding(22).frame(width: language == .english ? 550 : 500)
+        .padding(22).frame(width: 550)
         .environment(\.locale, language.locale)
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             session.checkKeys()

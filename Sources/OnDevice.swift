@@ -45,7 +45,32 @@ final class OnDevice {
         return buffer
     }
 
-    func recognize(_ data: Data) async throws -> String {
+    nonisolated static func uniqueTerms(_ terms: [String]) -> [String] {
+        var seen = Set<String>()
+        var selected: [String] = []
+        for term in terms where seen.insert(term.lowercased()).inserted {
+            selected.append(term)
+            if selected.count == 100 { break }
+        }
+        return selected
+    }
+
+    nonisolated static func hints(_ terms: [String], chinese: Bool) -> [String] {
+        uniqueTerms(terms + (chinese ? context : developerTerms))
+    }
+
+    nonisolated static func request(locale: Locale, terms: [String],
+                                    model: SFSpeechLanguageModel.Configuration?) -> SFSpeechAudioBufferRecognitionRequest {
+        let request = SFSpeechAudioBufferRecognitionRequest()
+        request.requiresOnDeviceRecognition = true
+        request.shouldReportPartialResults = false
+        request.contextualStrings = hints(terms, chinese: locale.language.languageCode == "zh")
+        request.customizedLanguageModel = model
+        return request
+    }
+
+    func recognize(_ data: Data, terms: [String] = [],
+                   model: SFSpeechLanguageModel.Configuration? = nil) async throws -> String {
         if SFSpeechRecognizer.authorizationStatus() == .notDetermined {
             _ = await withCheckedContinuation { reply in
                 SFSpeechRecognizer.requestAuthorization { reply.resume(returning: $0) }
@@ -56,14 +81,11 @@ final class OnDevice {
         }
         guard let locale = Self.localLocale, let speech = SFSpeechRecognizer(locale: locale),
               speech.supportsOnDeviceRecognition else {
-            throw VoiceError("当地语言识别不可用, 请检查听写语言包或选择 AI ASR", "On-device recognition is unavailable. Check your dictation languages or select AI ASR.")
+            throw VoiceError("当地语言识别不可用, 请检查听写语言包", "On-device recognition is unavailable. Check your dictation languages.")
         }
         let buffer = try Self.recognitionBuffer(data)
         recognizer = speech
-        let request = SFSpeechAudioBufferRecognitionRequest()
-        request.requiresOnDeviceRecognition = true
-        request.shouldReportPartialResults = false
-        request.contextualStrings = locale.language.languageCode == "zh" ? Self.context : Self.developerTerms
+        let request = Self.request(locale: locale, terms: terms, model: model)
         return try await withCheckedThrowingContinuation { continuation in
             self.continuation = continuation
             job = speech.recognitionTask(with: request) { [weak self] result, error in

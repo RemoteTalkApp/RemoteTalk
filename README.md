@@ -31,7 +31,7 @@ RemoteTalk is a Swift menu bar app. It receives audio directly from a compatible
 | Mac | Apple silicon, macOS 14 or later. The included Makefile targets arm64. |
 | Tested remotes | Xiaomi Bluetooth Remote 2 (RC001) and Chromecast Voice Remote (G9N9N). |
 | Terminal | Tested with Codex CLI and Claude Code in iTerm2. RemoteTalk also recognizes Terminal, Ghostty, kitty, Alacritty, WezTerm and Warp. Shortcuts can vary. |
-| Local speech | A language supported by on-device speech recognition on your Mac. You can also configure a speech-to-text service. |
+| Local speech | A language supported by on-device speech recognition on your Mac. |
 
 Other remotes must support Android TV Voice over Bluetooth (ATVV) 1.0, 16 kHz IMA ADPCM audio and hold-to-talk. Bluetooth pairing alone does not guarantee audio support. Generic remotes keep their native keys. Apple TV Siri Remote is unsupported.
 
@@ -78,20 +78,12 @@ Edit the current prompt directly in Basic. [Pro](https://remotetalkapp.com/#edit
 
 ## Where your audio goes
 
-- **Local Language** is selected at every launch. Recognition follows the Mac’s preferred language. Switching the interface between English and Chinese does not change it. If local recognition is unavailable, the app reports the problem without uploading audio. On-device recognition uses hints for developer terms such as GitHub, Codex and Claude Code.
-- **AI ASR** is optional. In **AI Settings**, enter your provider’s HTTPS transcription URL and key. Confirm the destination before enabling AI ASR. Each time you release the mic, your Mac sends the recording directly to that URL. RemoteTalk servers never relay your audio. Provider fees and data policies apply.
-- **Replay** keeps the last clip in memory. **History** is off by default. Turn on **Keep Audio** in History to replay or retry recent clips. An AI retry uploads that clip again. Quitting clears the session history and replay audio.
+- **Local Language** follows your Mac’s preferred language, independently of the interface language. Basic transcribes on your Mac and never uploads recordings. Install the relevant macOS dictation language pack if needed.
+- The **[built-in developer dictionary](Sources/DeveloperVocabulary.swift)** includes 340 English and Chinese pairs covering terms and common phrases such as pull request, connection pool and regression test. Basic prepares a custom Apple speech model on your Mac. While it builds or if unavailable, local recognition continues with common word hints. Vocabulary guides recognition without rewriting your draft.
+- **[Pro](https://remotetalkapp.com/#editions)** adds personal corrections, project dictionaries and iTerm2 session switching. Optional AI ASR, AI Cleanup and AI Suggestions require your own provider key and may incur fees. Older Basic builds may still offer cloud options.
+- **Replay** keeps the last clip in memory. **History** is off by default. Turn on **Keep Audio** in History to replay or retry recent clips. Quitting clears the session history and replay audio.
 
 The app collects no usage statistics. Direct insertion uses keyboard events and leaves your clipboard untouched. Anything you submit to a coding agent is subject to that service’s policies.
-
-<details>
-<summary>Configure a custom speech-to-text endpoint</summary>
-
-Use a transcription endpoint that accepts a multipart HTTPS POST with a WAV file in the `file` field, an optional `model` field and a Bearer token. Return JSON such as `{"text":"Run the tests"}`. Chat and text-to-speech endpoints are incompatible.
-
-Keys entered in the app are stored in macOS Keychain per endpoint. The built-in DeepSeek setting can also read `DS_APIKEY` from interactive zsh. Custom endpoints require their own key. Keep credentials out of the repository and issue reports.
-
-</details>
 
 ## Troubleshooting
 
@@ -104,7 +96,7 @@ Keys entered in the app are stored in macOS Keychain per endpoint. The built-in 
 
 ## Explore the code
 
-Follow a recording from [Bluetooth discovery](Sources/RemoteManager.swift) through [audio capture](Sources/RemoteAudio.swift) to [local recognition](Sources/OnDevice.swift) or [AI ASR](Sources/ASR.swift). The [session](App/RemoteTalk.swift) formats [spacing in mixed-language text](Sources/Corrections.swift) and checks the [terminal target](Sources/Terminal.swift) before typing.
+Follow a recording from [Bluetooth discovery](Sources/RemoteManager.swift) through [audio capture](Sources/RemoteAudio.swift) to [local recognition](Sources/OnDevice.swift). The [session](App/RemoteTalk.swift) formats [spacing in mixed-language text](Sources/Corrections.swift) and checks the [terminal target](Sources/Terminal.swift) before typing.
 
 To report a bug or a compatible remote, [open an issue](https://github.com/RemoteTalkApp/RemoteTalk/issues) with your macOS version, remote model, terminal and steps to reproduce. Please omit recordings, API keys, Bluetooth addresses and private terminal content.
 

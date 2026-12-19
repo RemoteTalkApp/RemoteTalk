@@ -4,13 +4,11 @@ import Foundation
 struct DictationHistory {
     struct Retry {
         let text: String
-        let usingAI: Bool
     }
 
     struct Entry: Identifiable {
         let id: UUID
         let date = Date()
-        let usingAI: Bool
         let transcript: String?
         let draft: String?
         var audio: Data?
@@ -36,20 +34,20 @@ struct DictationHistory {
         }
     }
 
-    mutating func add(id: UUID, transcript: String?, draft: String?, audio: Data, usingAI: Bool) {
+    mutating func add(id: UUID, transcript: String?, draft: String?, audio: Data) {
         guard limit > 0 else { return }
         let text = draft.flatMap(Draft.clean)
         let clip = keepAudio && !audio.isEmpty ? audio : nil
         guard text != nil || clip != nil else { return }
-        entries.insert(Entry(id: id, usingAI: usingAI, transcript: transcript.flatMap(Draft.clean),
+        entries.insert(Entry(id: id, transcript: transcript.flatMap(Draft.clean),
                              draft: text, audio: clip), at: 0)
         if entries.count > limit { entries.removeLast() }
     }
 
-    mutating func setRetry(_ result: String, usingAI: Bool, for id: UUID) {
+    mutating func setRetry(_ result: String, for id: UUID) {
         guard let index = entries.firstIndex(where: { $0.id == id }), entries[index].audio != nil,
               let text = Draft.clean(result) else { return }
-        entries[index].retry = Retry(text: text, usingAI: usingAI)
+        entries[index].retry = Retry(text: text)
     }
 
     mutating func clearAudio(for id: UUID) {

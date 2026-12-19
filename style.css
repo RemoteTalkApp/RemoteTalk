@@ -75,6 +75,7 @@ small{font-size:16px;display:block;margin-top:8px;color:var(--soft);line-height:
 .chapters button:hover,.chapters button[aria-current] :is(time,strong){color:var(--teal)}
 .chapters button[aria-current] time{font-weight:bold;text-decoration:underline;text-underline-offset:5px}
 #app{background:#e0efea}
+.edition-label{font:500 14px/1.5 var(--mono);color:var(--teal);margin-bottom:16px}
 .features{grid-template-columns:1fr 1fr;gap:9%}
 .features h2{max-width:510px;margin-bottom:44px}
 h3{font-size:22px;line-height:1.25;letter-spacing:-.024em;font-weight:600}
