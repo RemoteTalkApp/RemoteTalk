@@ -78,8 +78,8 @@ Edit the current prompt directly in Basic. [Pro](https://remotetalkapp.com/#edit
 
 ## Where your audio goes
 
-- **Local Language** follows your Mac’s preferred language, independently of the interface language. Basic transcribes on your Mac and never uploads recordings. Install the relevant macOS dictation language pack if needed.
-- The **[built-in developer dictionary](Sources/DeveloperVocabulary.swift)** includes 340 English and Chinese pairs covering terms and common phrases such as pull request, connection pool and regression test. Basic prepares a custom Apple speech model on your Mac. While it builds or if unavailable, local recognition continues with common word hints. Vocabulary guides recognition without rewriting your draft.
+- **On-Device Recognition** follows your Mac’s preferred language, independently of the interface language. Basic transcribes on your Mac and never uploads recordings. Install the relevant macOS dictation language pack if needed.
+- The **[built-in developer dictionary](Sources/DeveloperVocabulary.swift)** includes 340 English and Chinese pairs covering terms and common phrases such as pull request, connection pool and regression test. Basic prepares a custom Apple speech model on your Mac. While it builds or if unavailable, local recognition continues with common word hints. Apple supplies automatic punctuation. RemoteTalk can finish a longer clause-separated sentence with a period and correct a few common developer terms in context, such as “review this pool request” to “review this pull request”. History keeps the original transcript separate from the draft.
 - **[Pro](https://remotetalkapp.com/#editions)** adds personal corrections, project dictionaries and iTerm2 session switching. Optional AI ASR, AI Cleanup and AI Suggestions require your own provider key and may incur fees. Older Basic builds may still offer cloud options.
 - **Replay** keeps the last clip in memory. **History** is off by default. Turn on **Keep Audio** in History to replay or retry recent clips. Quitting clears the session history and replay audio.
 

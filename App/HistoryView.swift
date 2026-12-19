@@ -90,7 +90,7 @@ struct HistoryView: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Text(entry.date, format: .dateTime.hour().minute().second()).monospacedDigit()
-                    Text(language.text("本机", "Local"))
+                    Text(language.text("本地", "Local"))
                     Spacer()
                     if entry.audio != nil { Image(systemName: "waveform") }
                 }.font(.caption).foregroundStyle(.secondary)
@@ -114,7 +114,7 @@ struct HistoryView: View {
                         Label(replay.playing ? language.text("停止", "Stop") : language.text("回放", "Replay"),
                               systemImage: replay.playing ? "stop.fill" : "play.fill")
                     }
-                    Button(language.text("本机重新识别", "Transcribe Again on Device")) {
+                    Button(language.text("本地重新识别", "Transcribe Again on Device")) {
                         session.retryHistory(entry.id)
                     }
                     Text(String(format: "%.1f s", Double(audio.count) / 32000)).font(.caption).foregroundStyle(.secondary)
@@ -134,7 +134,7 @@ struct HistoryView: View {
                             .foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
                     }
                     if let result = entry.retry {
-                        let mode = language.text("本机", "On Device")
+                        let mode = language.text("本地", "On Device")
                         let same = entry.transcript == result.text ? language.text(" (与原文相同)", " (unchanged)") : ""
                         version(language.text("重新识别 · \(mode)", "Retry · \(mode)") + same, result.text)
                     }

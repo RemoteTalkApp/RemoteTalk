@@ -1,0 +1,46 @@
+import Foundation
+
+extension Draft {
+    // Apply only to displayed local drafts. Keep original transcripts available in History.
+    static func local(_ raw: String, correctTerms: Bool = true) -> String? {
+        guard let line = clean(raw) else { return nil }
+        // Leave commands, paths, snippets and quoted spellings alone.
+        guard !line.contains(where: { "/\\`$|<>=_@\"“”‘’".contains($0) }),
+              line.range(of: #"^(?:git|npm|pnpm|yarn|docker|kubectl|swift|python3?|curl|ssh|brew|make)\s"#,
+                         options: [.regularExpression, .caseInsensitive]) == nil else { return spaced(line) }
+
+        var text = line
+        if correctTerms {
+            for (pattern, replacement) in localSpellings {
+                text = text.replacingOccurrences(of: pattern, with: replacement,
+                                                options: [.regularExpression, .caseInsensitive])
+            }
+        }
+        text = spaced(text)
+        // Apple can supply clause breaks without a final stop. Avoid adding one to
+        // fragments, version numbers, filenames, or already punctuated sentences.
+        if text.contains("，"), text.last?.isIdeogram == true,
+           text.filter({ $0.isIdeogram }).count >= 10 {
+            text += "。"
+        } else if text.contains(", "), text.split(separator: " ").count >= 6,
+                  let last = text.split(separator: " ").last,
+                  last.allSatisfy({ $0.isASCII && $0.isLetter }) {
+            text += "."
+        }
+        return text
+    }
+
+    // Never rewrite ambiguous sounds in isolation. Require the neighboring words
+    // to identify the tool, and leave ambiguous names such as "Git 仓库" intact.
+    private static let localSpellings = [
+        (#"(检查|打开|查看|访问|克隆|更新|同步|推送到|提交到|来自)\s*给他(?=\s*(?:的\s*)?(?:仓库|代码库|拉取请求))"#, "$1GitHub"),
+        (#"(?<![很最更众许诸])多可(?=\s*(?:配置|镜像|容器|网络|Compose\b))"#, "Docker"),
+        (#"(?<![A-Za-z])poster\s+sql(?=\s*(?:连接池|数据库|查询|database\b|connection\b))"#, "PostgreSQL"),
+        (#"\bdoctor(?=\s+(?:compose|container|image|configuration)\b)"#, "Docker"),
+        (#"\b(review|merge|open|approve)\s+((?:(?:a|the|this|that|my)\s+)?)pool(?=\s+requests?\b)"#, "$1 $2pull")
+    ]
+}
+
+private extension Character {
+    var isIdeogram: Bool { unicodeScalars.first?.properties.isIdeographic == true }
+}

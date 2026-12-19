@@ -278,6 +278,23 @@ let testClip = Data(count: 32000)
 let testPlayer = try AVAudioPlayer(data: RemoteWAV.encode(testClip))
 check(testPlayer.numberOfChannels == 1 && abs(testPlayer.duration - 1) < 0.001,
       "system player decodes one second without recognition padding")
+let punctuationRequest = OnDevice.request(locale: Locale(identifier: "zh-CN"), terms: [], model: nil)
+check(punctuationRequest.requiresOnDeviceRecognition && punctuationRequest.addsPunctuation,
+      "request Apple punctuation without cloud recognition")
+check(Draft.local("请检查给他仓库的多可配置，看看连接池有没有内存泄漏，然后运行测试") ==
+      "请检查 GitHub 仓库的 Docker 配置，看看连接池有没有内存泄漏，然后运行测试。", "local terms and sentence ending")
+check(Draft.local("打开给他 仓库") == "打开 GitHub 仓库" &&
+      Draft.local("检查多可镜像") == "检查 Docker 镜像", "developer terms depend on adjacent context")
+check(Draft.local("帮我看看 Poster SQL 连接池") == "帮我看看 PostgreSQL 连接池" &&
+      Draft.local("Can you review this pool request?") == "Can you review this pull request?" &&
+      Draft.local("Check the doctor configuration, then rerun the tests") ==
+      "Check the Docker configuration, then rerun the tests.", "English speech variants in developer contexts")
+for phrase in ["给他打电话", "我给他仓库的钥匙", "给他仓库的钥匙", "最多可配置", "更多可配置选项", "doctor appointment",
+               "swimming pool request", "git status", "git commit -m 'fix, then test'", "/tmp/project/main.swift",
+               "v0.4.3", "请帮我检查配置文件，版本是 v1.2.3", "检查 GitHub 仓库，测试通过了吗？"] {
+    check(Draft.local(phrase) == phrase, "keep unrelated speech, commands, versions and punctuation intact")
+}
+check(Draft.formatted("检查给他仓库") == "检查给他仓库", "cloud formatting does not apply local speech rules")
 let englishVocabulary = DeveloperVocabulary.english
 let chineseVocabulary = DeveloperVocabulary.chinese
 for words in [englishVocabulary, chineseVocabulary] {

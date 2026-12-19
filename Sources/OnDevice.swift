@@ -63,6 +63,7 @@ final class OnDevice {
                                     model: SFSpeechLanguageModel.Configuration?) -> SFSpeechAudioBufferRecognitionRequest {
         let request = SFSpeechAudioBufferRecognitionRequest()
         request.requiresOnDeviceRecognition = true
+        request.addsPunctuation = true
         request.shouldReportPartialResults = false
         request.contextualStrings = hints(terms, chinese: locale.language.languageCode == "zh")
         request.customizedLanguageModel = model
@@ -81,7 +82,7 @@ final class OnDevice {
         }
         guard let locale = Self.localLocale, let speech = SFSpeechRecognizer(locale: locale),
               speech.supportsOnDeviceRecognition else {
-            throw VoiceError("当地语言识别不可用, 请检查听写语言包", "On-device recognition is unavailable. Check your dictation languages.")
+            throw VoiceError("本地识别不可用, 请检查听写语言包", "On-device recognition is unavailable. Check your dictation languages.")
         }
         let buffer = try Self.recognitionBuffer(data)
         recognizer = speech
@@ -92,14 +93,14 @@ final class OnDevice {
                 let text = result?.isFinal == true ? result?.bestTranscription.formattedString : nil
                 Task { @MainActor in
                     if let text { self?.finish(.success(text)) }
-                    else if error != nil { self?.finish(.failure(VoiceError("未识别到语音, 请检查当地语言的听写语言包", "No speech recognized. Check your dictation languages."))) }
+                    else if error != nil { self?.finish(.failure(VoiceError("未识别到语音, 请检查系统首选语言的听写语言包", "No speech recognized. Check your dictation languages."))) }
                 }
             }
             request.append(buffer)
             request.endAudio()
             timeout = Task { [weak self] in
                 do { try await Task.sleep(for: .seconds(20)) } catch { return }
-                self?.finish(.failure(VoiceError("本机识别超时", "On-device recognition timed out.")))
+                self?.finish(.failure(VoiceError("本地识别超时", "On-device recognition timed out.")))
             }
         }
     }

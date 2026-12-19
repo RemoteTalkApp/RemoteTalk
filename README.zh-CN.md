@@ -18,10 +18,10 @@
 
 请自备兼容的蓝牙语音遥控器. 按住语音键, 说 **"修复登录超时的问题, 再跑一遍测试."** 松手后, 文字出现在终端里. 用方向键移动光标, 检查或修改草稿, 确认后按 **OK** 发送.
 
-RemoteTalk 是一款用 Swift 编写的 Mac 菜单栏应用. 它直接通过蓝牙接收遥控器的声音, 无需另装输入法或虚拟麦克风, 也不用更改系统麦克风. 本机识别无需注册账号或提供 API 密钥.
+RemoteTalk 是一款用 Swift 编写的 Mac 菜单栏应用. 它直接通过蓝牙接收遥控器的声音, 无需另装输入法或虚拟麦克风, 也不用更改系统麦克风. 本地识别无需注册账号或提供 API 密钥.
 
 <p align="center">
-  <img src="assets/basic-zh.png" width="470" alt="RemoteTalk Basic 中文界面, 显示语音草稿、本机识别和遥控器按键设置">
+  <img src="assets/basic-zh.png" width="470" alt="RemoteTalk Basic 中文界面, 显示语音草稿、本地识别和遥控器按键设置">
 </p>
 
 ## 准备工作
@@ -31,7 +31,7 @@ RemoteTalk 是一款用 Swift 编写的 Mac 菜单栏应用. 它直接通过蓝�
 | Mac | Apple 芯片, macOS 14 或更高版本. 仓库的 Makefile 面向 arm64 构建. |
 | 实测遥控器 | 小米蓝牙遥控器 2 (RC001) 和 Chromecast 语音遥控器 (G9N9N). |
 | 终端 | 已在 iTerm2 中测试 Codex CLI 和 Claude Code. 应用也能识别 Terminal、Ghostty、kitty、Alacritty、WezTerm 和 Warp. 各终端的快捷键可能不同. |
-| 本机识别 | Mac 需支持所选语言的本机语音识别. |
+| 本地识别 | Mac 需支持所选语言的本机语音识别. |
 
 其他遥控器需支持 Android TV 蓝牙语音协议 (ATVV) 1.0、16 kHz IMA ADPCM 音频和按住说话模式. 蓝牙配对成功不代表语音可用. 通用遥控器保留原生按键功能. 暂不支持 Apple TV 的 Siri Remote.
 
@@ -78,8 +78,8 @@ Basic 支持在终端里直接改稿. [Pro](https://remotetalkapp.com/?lang=zh#e
 
 ## 录音和隐私
 
-- **当地语言** 在 Mac 上识别, 跟随系统首选语言. 切换应用界面语言不会切换听写语言. Basic 不上传录音. 如缺少本机听写语言包, 请先在 macOS 中安装.
-- **[内置开发词典](Sources/DeveloperVocabulary.swift)** 包含 340 组中英文术语和常用短语, 例如 pull request、拉取请求、连接池和回归测试. 应用在后台准备 Apple 本机语音模型. 模型准备中或不可用时仍使用本机识别和高频词提示. 词典不会强制替换草稿中的同音词.
+- **本地识别** 在 Mac 上识别, 跟随系统首选语言. 切换应用界面语言不会切换听写语言. Basic 不上传录音. 如缺少本机听写语言包, 请先在 macOS 中安装.
+- **[内置开发词典](Sources/DeveloperVocabulary.swift)** 包含 340 组中英文术语和常用短语, 例如 pull request、拉取请求、连接池和回归测试. 应用在后台准备 Apple 本机语音模型. 模型准备中或不可用时仍使用本地识别和高频词提示. 本地识别会请求 Apple 自动加标点. 对已有分句的长句, 应用还会尝试补上句号. 少量常见开发术语根据邻近词纠正, 例如把 "检查给他仓库" 改成 "检查 GitHub 仓库", 同时保留 "给他打电话". 开启历史记录后可以对照识别原文和草稿.
 - **[Pro](https://remotetalkapp.com/?lang=zh#editions)** 支持项目词库、个人纠错和 iTerm2 会话切换. 可选的 AI ASR、AI 整理和 AI 建议需要自备密钥, 服务商可能另行收费. 已发布的旧版 Basic 可能仍有云端选项.
 - **回放上一段** 只在内存中保留最近的录音. **历史** 默认关闭. 如需回放或重新识别多段录音, 请在历史中选择条数并开启 **保留录音**. 退出应用会清空本次历史和回放录音.
 
@@ -96,7 +96,7 @@ Basic 支持在终端里直接改稿. [Pro](https://remotetalkapp.com/?lang=zh#e
 
 ## 阅读代码和反馈
 
-从 [蓝牙发现](Sources/RemoteManager.swift) 和 [收音](Sources/RemoteAudio.swift) 开始, 跟踪录音如何交给 [本机识别](Sources/OnDevice.swift). [主会话](App/RemoteTalk.swift) 会整理[中英文间距](Sources/Corrections.swift), 再检查 [目标终端](Sources/Terminal.swift) 并输入文字.
+从 [蓝牙发现](Sources/RemoteManager.swift) 和 [收音](Sources/RemoteAudio.swift) 开始, 跟踪录音如何交给 [本地识别](Sources/OnDevice.swift). [主会话](App/RemoteTalk.swift) 会整理[中英文间距](Sources/Corrections.swift), 再检查 [目标终端](Sources/Terminal.swift) 并输入文字.
 
 欢迎 [提交问题或反馈兼容机型](https://github.com/RemoteTalkApp/RemoteTalk/issues). 请注明 macOS 版本、遥控器型号、终端和复现步骤, 不要附带录音、密钥、蓝牙地址或私人终端内容.
 

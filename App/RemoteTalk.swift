@@ -240,7 +240,7 @@ final class Session: ObservableObject {
             defer { busy = false }
             do {
                 let output = try await recognize(pcm)
-                guard let draft = Draft.formatted(output) else { throw VoiceError("没有识别出文字, 请再试一次", "No text recognized. Try again.") }
+                guard let draft = Draft.local(output) else { throw VoiceError("没有识别出文字, 请再试一次", "No text recognized. Try again.") }
                 lastDraft = draft
                 history.add(id: id, transcript: output, draft: draft, audio: pcm)
                 if destination?.typeDraft(draft) == true {
