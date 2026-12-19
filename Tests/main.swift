@@ -295,6 +295,19 @@ for phrase in ["给他打电话", "我给他仓库的钥匙", "给他仓库的�
     check(Draft.local(phrase) == phrase, "keep unrelated speech, commands, versions and punctuation intact")
 }
 check(Draft.formatted("检查给他仓库") == "检查给他仓库", "cloud formatting does not apply local speech rules")
+check(Draft.local("想把 session 切换功能也放到贝壳里面") == "想把 Session 切换功能也放到 Basic 里面" &&
+      Draft.local("按键设置加入贝壳版") == "按键设置加入 Basic 版" &&
+      Draft.local("在终端里切换下一个 Station") == "在终端里切换下一个 Session", "mixed-language navigation phrases")
+for phrase in ["我在海边捡到了贝壳", "把它放到贝壳里面", "切换 Python 版本", "切换 Station", "open Central Station",
+               "查看 sessionStorage", "把 Python 切换到虚拟环境", "session_id = '123'"] {
+    check(Draft.local(phrase) == phrase, "preserve ambiguous speech and code")
+}
+let mixedPhrases = DeveloperVocabulary.phrases(for: Locale(identifier: "zh-CN"), prioritizing: ["MyProject"])
+check(["Basic", "Pro", "Session", "切换 Session", "Session 切换", "Basic 版", "Python"].allSatisfy {
+    OnDevice.hints([], chinese: true).contains($0) && mixedPhrases.contains($0)
+}, "mixed speech phrases are available during preparation and in the local model")
+check(!DeveloperVocabulary.phrases(for: Locale(identifier: "en-US"), prioritizing: []).contains("切换 Session") &&
+      !OnDevice.hints([], chinese: false).contains("Basic 版"), "English dictation skips Mandarin prompts")
 let englishVocabulary = DeveloperVocabulary.english
 let chineseVocabulary = DeveloperVocabulary.chinese
 for words in [englishVocabulary, chineseVocabulary] {
@@ -548,3 +561,84 @@ check(replaced.mapping == existing, "preserve a user's later changes")
 check(OnDevice.developerTerms.contains("Claude Code") && OnDevice.developerTerms.contains("GitHub") &&
       OnDevice.context.starts(with: OnDevice.developerTerms), "developer hints in local recognition")
 check(OnDevice.context.contains("方向键") && OnDevice.context.contains("方向下键"), "remote terms in Chinese speech context")
+
+final class NavigationTestTarget: SessionTarget {
+    var focused = true
+    var taps: [Terminal.Edit] = []
+    var switches: [RemoteDirection] = []
+    func stillFocused() -> Bool { focused }
+    func send(_ edit: Terminal.Edit) { taps.append(edit) }
+    func navigate(_ direction: RemoteDirection) -> Bool {
+        switches.append(direction)
+        return true
+    }
+}
+
+do {
+    let iterm = "com.googlecode.iterm2"
+    check(SessionNavigation.delay(bundleID: iterm, preference: nil) == 600 &&
+          SessionNavigation.delay(bundleID: iterm + "-nightly", preference: 2000) == 2000 &&
+          SessionNavigation.delay(bundleID: iterm, preference: -1) == 600, "iTerm2 hold defaults and overrides")
+    check(SessionNavigation.delay(bundleID: iterm, preference: 600) == 600 &&
+          SessionNavigation.delay(bundleID: "com.apple.Terminal", preference: 600) == 0 &&
+          SessionNavigation.delay(bundleID: iterm, preference: 0) == 0, "both editions support iTerm2, other apps and Off keep native arrows")
+    let pads: [(RemoteProfile, [UInt64])] = [
+        (.xiaomi, [0x7_0000_0050, 0x7_0000_004F, 0x7_0000_0052, 0x7_0000_0051]),
+        (.chromecast, [0xC_0000_0044, 0xC_0000_0045, 0xC_0000_0042, 0xC_0000_0043])
+    ]
+    check(RemoteDirection.allCases.map(\.menuID) == ["Select Previous Tab", "Select Next Tab", "Previous Pane", "Next Pane"],
+          "direction pad navigates tabs horizontally and panes vertically")
+    for (profile, keys) in pads {
+        let pad = SessionNavigation.sources(profile: profile, current: [:], owned: [:])
+        check(keys.compactMap { pad[$0] } == [.left, .right, .up, .down], "physical direction codes for \(profile)")
+        let conflict = [keys[0]: UInt64(123)]
+        check(SessionNavigation.sources(profile: profile, current: conflict, owned: [:]).isEmpty &&
+              SessionNavigation.sources(profile: profile, current: conflict, owned: conflict) == pad,
+              "respect other apps' mappings and allow changes to our own")
+        let target = NavigationTestTarget()
+        let nav = SessionNavigation { target }
+        var draftTarget: NavigationTestTarget? = target
+        nav.onSwitch = { draftTarget = nil }
+        nav.configure(pad, delay: 600)
+        for key in keys {
+            nav.input(key, down: true)
+            nav.input(key, down: true)
+            nav.input(key, down: false)
+            nav.input(key, down: false)
+        }
+        check(target.taps == [.left, .right, .up, .down] && target.switches.isEmpty && draftTarget != nil,
+              "one cursor movement on release per tap")
+        target.taps = []
+        nav.input(keys[1], down: true)
+        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+        check(target.taps.isEmpty && target.switches.isEmpty, "no premature arrow or switch")
+        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.6))
+        check(target.switches == [.right] && draftTarget == nil, "hold switches before release and invalidates dictation destination")
+        nav.input(keys[1], down: true)
+        nav.input(keys[1], down: false)
+        check(target.taps.isEmpty && target.switches == [.right], "repeat and release after a hold do nothing")
+        nav.configure(pad, delay: 40)
+        nav.input(keys[0], down: true)
+        Thread.sleep(forTimeInterval: 0.06)
+        nav.input(keys[0], down: false)
+        check(target.switches == [.right, .left] && draftTarget == nil, "delayed timer and return to original pane keep draft local")
+        nav.input(keys[2], down: true)
+        nav.configure()
+        nav.input(keys[2], down: false)
+        nav.configure(pad, delay: 40)
+        nav.input(keys[3], down: true)
+        target.focused = false
+        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+        nav.input(keys[3], down: false)
+        check(target.switches == [.right, .left] && target.taps.isEmpty, "disconnect and lost focus cancel pending holds")
+        target.focused = true
+        let center: UInt64 = profile == .xiaomi ? 0x7_0000_0028 : 0xC_0000_0041
+        check(!nav.input(center, down: true) && !nav.input(center, down: false), "direction navigation leaves native OK alone")
+        for key in keys.suffix(2) {
+            nav.input(key, down: true)
+            Thread.sleep(forTimeInterval: 0.06)
+            nav.input(key, down: false)
+        }
+        check(target.switches == [.right, .left, .up, .down] && target.taps.isEmpty, "holds navigate both panes without cursor input")
+    }
+}

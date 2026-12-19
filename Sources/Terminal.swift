@@ -52,9 +52,13 @@ struct Terminal {
         up.postToPid(pid)
     }
 
+    func stillFocused() -> Bool {
+        guard let live = Self.focused() else { return false }
+        return pid == live.pid && CFEqual(window, live.window) && CFEqual(element, live.element)
+    }
+
     func typeDraft(_ text: String) -> Bool {
-        guard let live = Self.focused(), pid == live.pid, CFEqual(window, live.window),
-              CFEqual(element, live.element) else { return false }
+        guard stillFocused() else { return false }
         // Use Unicode keyboard events. No clipboard replacement or synthetic Return.
         for character in text {
             let units = Array(String(character).utf16)

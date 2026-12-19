@@ -38,6 +38,13 @@ final class VoiceKey {
     private let source = kIOHIDKeyboardModifierMappingSrcKey
     private let destination = kIOHIDKeyboardModifierMappingDstKey
     private let listener = EditListener()
+    var navigation: SessionNavigation { listener.navigation }
+    var navigationDelay = 0
+
+    func needsChromecastListener(_ buttons: ButtonSettings) -> Bool {
+        navigationDelay > 0 || buttons.chromecastNeedsListener
+    }
+
     private var changed: [(service: IOHIDServiceClient, owned: Mapping)] = []
     typealias Mapping = [UInt64: UInt64]
     private(set) var listening = false
@@ -100,16 +107,23 @@ final class VoiceKey {
         product == RemoteProfile.chromecastName && page == 0x0C && usage == 1
     }
 
-    private func apply(_ requested: Mapping, to service: IOHIDServiceClient) -> Mapping? {
+    private func apply(_ requested: Mapping, to service: IOHIDServiceClient, inTerminal: Bool) -> (actual: Mapping, ready: Bool)? {
         guard let current = mappings(service) else { return nil }
         let index = changed.firstIndex { CFEqual($0.service, service) }
         let owned = index.map { changed[$0].owned } ?? [:]
+        var requested = requested
+        let profile = activeProfile ?? .generic
+        let directions = inTerminal && listening && navigationDelay > 0
+            ? SessionNavigation.sources(profile: profile, current: current, owned: owned) : [:]
+        for key in directions.keys { requested[key] = Self.silent }
         let next = Self.merge(current: current, owned: owned, requested: requested)
         guard next.mapping == current || write(next.mapping, to: service) else { return nil }
         if let index { changed.remove(at: index) }
         if !next.owned.isEmpty { changed.append((service, next.owned)) }
         guard let actual = mappings(service), actual == next.mapping else { return nil }
-        return actual
+        navigation.configure(directions, delay: navigationDelay)
+        let ready = requested.allSatisfy { $0.key == Self.f5 || actual[$0.key] == $0.value }
+        return (actual, ready)
     }
 
     func prepare(profile: RemoteProfile, buttons: ButtonSettings, inTerminal: Bool, trusted: Bool) -> Bool {
@@ -136,11 +150,12 @@ final class VoiceKey {
                 restore()
                 return false
             }
-            let needsListener = buttons.chromecastNeedsListener
+            let needsListener = needsChromecastListener(buttons)
             if !needsListener { listener.stop() }
             listening = needsListener && listener.startChromecast()
             let requested = Self.chromecastKeys(buttons: buttons, listening: listening)
-            guard let actual = apply(requested, to: service), actual[0xC_0000_0041] == Self.silent | 0x28 else {
+            guard let (actual, ready) = apply(requested, to: service, inTerminal: inTerminal),
+                  actual[0xC_0000_0041] == Self.silent | 0x28 else {
                 restore()
                 return false
             }
@@ -150,7 +165,7 @@ final class VoiceKey {
             }
             listener.press.buttons = listening ? active : nil
             shortcutsReady = true
-            return (!needsListener || listening) && requested.allSatisfy { actual[$0.key] == $0.value }
+            return (!needsListener || listening) && ready
         }
         guard let keyboard = profile.keyboard else { return false }
         if !trusted { listener.stop() }
@@ -164,15 +179,18 @@ final class VoiceKey {
         for service in services {
             guard IOHIDServiceClientCopyProperty(service, kIOHIDVendorIDKey as CFString) as? Int == keyboard.vendor,
                   IOHIDServiceClientCopyProperty(service, kIOHIDProductIDKey as CFString) as? Int == keyboard.product,
-                  let actual = apply(requested, to: service) else { continue }
+                  let (actual, ready) = apply(requested, to: service, inTerminal: inTerminal) else { continue }
             verified = true
             if actual[Self.f5] == Self.silent { voiceReady = true }
-            if shortcuts.allSatisfy({ actual[$0.key] == $0.value }) { mapped = true }
+            if ready { mapped = true }
         }
         shortcutsReady = mapped && listening
         listener.press.buttons = inTerminal && shortcutsReady ? buttons : nil
         // A conflict with a user mapping is not a stale connection.
-        if !verified { client = nil }
+        if !verified {
+            navigation.configure()
+            client = nil
+        }
         return voiceReady
     }
 

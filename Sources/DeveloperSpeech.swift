@@ -25,7 +25,7 @@ final class PreparedSpeechModel {
     static func prepare(locale: Locale, terms: [String]) async throws -> PreparedSpeechModel {
         let output = try PreparedSpeechModel()
         let identifier = Bundle.main.bundleIdentifier ?? "RemoteTalk"
-        let priority = Set(terms + OnDevice.developerTerms)
+        let priority = Set(terms + OnDevice.developerTerms + OnDevice.mixedTerms)
         let data = SFCustomLanguageModelData(locale: locale, identifier: identifier, version: UUID().uuidString) {
             for term in DeveloperVocabulary.phrases(for: locale, prioritizing: terms) {
                 SFCustomLanguageModelData.PhraseCount(phrase: term, count: priority.contains(term) ? 20 : 2)

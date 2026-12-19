@@ -43,8 +43,21 @@ final class Session: ObservableObject {
     private var accepted = false
     var reveal: (() -> Void)?
 
+    var navigationDelay: Int {
+        let saved = UserDefaults.standard.object(forKey: SessionNavigation.preference) as? Int
+        return SessionNavigation.savedDelay(saved)
+    }
+
+    func saveNavigationDelay(_ delay: Int) {
+        guard delay != navigationDelay else { return }
+        UserDefaults.standard.set(delay, forKey: SessionNavigation.preference)
+        checkKeys()
+    }
+
     init() {
         developerModel.update(OnDevice.developerTerms)
+        // A draft stays local even if the user navigates away and back during recognition.
+        keys.navigation.onSwitch = { [weak self] in self?.target = nil }
         reloadButtons()
         remote.onStateChange = { [weak self] state in self?.update(state) }
         remote.onCandidates = { [weak self] names in self?.candidates = names }
@@ -134,17 +147,22 @@ final class Session: ObservableObject {
 
     private func applyKeys() {
         let inTerminal = Terminal.isFrontmost
+        keys.navigationDelay = SessionNavigation.delay(
+            bundleID: NSWorkspace.shared.frontmostApplication?.bundleIdentifier, preference: navigationDelay)
         keyReady = keys.prepare(profile: remote.profile, buttons: buttons,
                                 inTerminal: inTerminal, trusted: trusted)
         if isChromecast {
-            needsInputPermission = buttons.chromecastNeedsListener && VoiceKey.needsInputAccess(
+            needsInputPermission = keys.needsChromecastListener(buttons) && VoiceKey.needsInputAccess(
                 trusted: trusted, listening: keys.listening, access: IOHIDCheckAccess(kIOHIDRequestTypeListenEvent))
             shortcutError = trusted && inTerminal && !keyReady && !needsInputPermission
-            return
+        } else {
+            needsInputPermission = VoiceKey.needsInputAccess(trusted: trusted, listening: keys.listening,
+                access: IOHIDCheckAccess(kIOHIDRequestTypeListenEvent))
+            shortcutError = trusted && !needsInputPermission && (!keys.listening || (inTerminal && !keys.shortcutsReady))
         }
-        needsInputPermission = VoiceKey.needsInputAccess(trusted: trusted, listening: keys.listening,
-            access: IOHIDCheckAccess(kIOHIDRequestTypeListenEvent))
-        shortcutError = trusted && !needsInputPermission && (!keys.listening || (inTerminal && !keys.shortcutsReady))
+        if trusted && !needsInputPermission && keys.navigationDelay > 0 && !keys.navigation.isActive {
+            shortcutError = true
+        }
     }
 
     func finish() {
@@ -219,9 +237,8 @@ final class Session: ObservableObject {
     private func end(_ pcm: Data?, lateMs: Int) {
         guard accepted else { return }
         accepted = false
-        let destination = target
-        target = nil
         guard let pcm else {
+            target = nil
             message = InterfaceMessage("录音超过 60 秒, 请分段说话", "Recording exceeded 60 seconds. Try shorter segments.")
             return
         }
@@ -229,6 +246,7 @@ final class Session: ObservableObject {
         received = pcm.count / 32
         self.lateMs = lateMs
         guard received >= 100 else {
+            target = nil
             message = InterfaceMessage("录音过短, 请按住语音键再说", "Recording too short. Hold the button while speaking.")
             return
         }
@@ -237,13 +255,13 @@ final class Session: ObservableObject {
         busy = true
         message = InterfaceMessage("正在转成文字", "Transcribing")
         Task {
-            defer { busy = false }
+            defer { target = nil; busy = false }
             do {
                 let output = try await recognize(pcm)
                 guard let draft = Draft.local(output) else { throw VoiceError("没有识别出文字, 请再试一次", "No text recognized. Try again.") }
                 lastDraft = draft
                 history.add(id: id, transcript: output, draft: draft, audio: pcm)
-                if destination?.typeDraft(draft) == true {
+                if target?.typeDraft(draft) == true {
                     message = canSendWithOK
                         ? InterfaceMessage("请在终端检查文字, 按 OK 发送", "Review in the terminal, then press OK to send.")
                         : InterfaceMessage("请在终端检查文字, 按回车发送", "Review in the terminal, then press Return to send.")

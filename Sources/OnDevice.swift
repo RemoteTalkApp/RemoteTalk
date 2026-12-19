@@ -20,9 +20,16 @@ final class OnDevice {
                                                supported: SFSpeechRecognizer.supportedLocales())
     nonisolated static let developerTerms = [
         "GitHub", "GitLab", "Codex", "Claude Code", "API Key", "RemoteTalk",
-        "Swift", "Java", "PostgreSQL", "Docker", "Kubernetes"
+        "Swift", "Java", "PostgreSQL", "Docker", "Kubernetes",
+        "Session", "Basic", "Pro", "Python", "iTerm2"
     ]
-    nonisolated static let context = developerTerms + [
+    // Keep bilingual phrases out of other dictation languages.
+    nonisolated static let mixedTerms = [
+        "切换 Session", "Session 切换", "上一个 Session", "下一个 Session", "Session 列表",
+        "Basic 版", "Pro 版", "Basic 和 Pro", "放到 Basic", "放到 Pro", "切换到 iTerm2",
+        "Docker 配置", "GitHub 仓库"
+    ]
+    nonisolated static let context = developerTerms + mixedTerms + [
         "方向键", "方向上键", "方向下键", "向上键", "向下键",
         "音量加", "音量减", "光标上移", "光标下移", "Home 键", "换行键"
     ]

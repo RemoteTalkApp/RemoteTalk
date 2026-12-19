@@ -49,7 +49,7 @@ enum DeveloperVocabulary {
         // Core workflow
         ("terminal", "终端"),
         ("command line", "命令行"),
-        ("session", "会话"),
+        ("Session", "会话"),
         ("split pane", "分屏"),
         ("tab", "标签页"),
         ("working directory", "工作目录"),
@@ -368,7 +368,7 @@ enum DeveloperVocabulary {
 
     static func phrases(for locale: Locale, prioritizing terms: [String]) -> [String] {
         let language = locale.language.languageCode
-        let localized = language == "zh" ? chinese + english : (language == "en" ? english : [])
+        let localized = language == "zh" ? OnDevice.mixedTerms + chinese + english : (language == "en" ? english : [])
         // The 100-entry hint budget does not apply to the compiled language model.
         var seen = Set<String>()
         return (terms + OnDevice.developerTerms + localized).filter { seen.insert($0.lowercased()).inserted }

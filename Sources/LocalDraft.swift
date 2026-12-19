@@ -33,6 +33,10 @@ extension Draft {
     // Never rewrite ambiguous sounds in isolation. Require the neighboring words
     // to identify the tool, and leave ambiguous names such as "Git 仓库" intact.
     private static let localSpellings = [
+        (#"((?:iTerm2|终端|Codex|Claude Code)\s*(?:里|中)?\s*切换(?:到)?\s*(?:上一个|下一个)?\s*)station(?![A-Za-z0-9])"#, "$1Session"),
+        (#"((?:切换(?:到)?|上一个|下一个|这个)\s*)session(?![A-Za-z0-9])"#, "$1Session"),
+        (#"(?<![A-Za-z0-9])session(?=\s*(?:切换|列表|分屏|会话))"#, "Session"),
+        (#"((?:Session\s*切换|会话切换|分屏切换|项目词库|语音识别|按键设置)(?:功能)?\s*(?:也)?(?:放到|加到|加入|放进)\s*)贝壳(?=版|里|中|[，。？！,?!]|$)"#, "$1Basic"),
         (#"(检查|打开|查看|访问|克隆|更新|同步|推送到|提交到|来自)\s*给他(?=\s*(?:的\s*)?(?:仓库|代码库|拉取请求))"#, "$1GitHub"),
         (#"(?<![很最更众许诸])多可(?=\s*(?:配置|镜像|容器|网络|Compose\b))"#, "Docker"),
         (#"(?<![A-Za-z])poster\s+sql(?=\s*(?:连接池|数据库|查询|database\b|connection\b))"#, "PostgreSQL"),

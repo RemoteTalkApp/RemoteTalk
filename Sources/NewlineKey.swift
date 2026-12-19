@@ -60,6 +60,7 @@ final class EditListener {
     private var manager: IOHIDManager?
     private var castDevice: IOHIDDevice?
     var press = EditPress()
+    let navigation = SessionNavigation()
 
     func startChromecast() -> Bool {
         guard IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) == kIOHIDAccessTypeGranted else {
@@ -83,6 +84,8 @@ final class EditListener {
             let element = IOHIDValueGetElement(value)
             guard IOHIDElementGetUsagePage(element) == 0x0C else { return }
             let listener = Unmanaged<EditListener>.fromOpaque(context).takeUnretainedValue()
+            if listener.navigation.input(0xC_0000_0000 | UInt64(IOHIDElementGetUsage(element)),
+                                         down: IOHIDValueGetIntegerValue(value) != 0) { return }
             if let edit = listener.press.chromecast(usage: IOHIDElementGetUsage(element),
                                                     down: IOHIDValueGetIntegerValue(value) != 0) {
                 Terminal.focused()?.send(edit)
@@ -106,6 +109,7 @@ final class EditListener {
             let element = IOHIDValueGetElement(value)
             guard IOHIDElementGetUsagePage(element) == 0x07 else { return }
             let usage = IOHIDElementGetUsage(element)
+            if listener.navigation.input(VoiceKey.silent | UInt64(usage), down: IOHIDValueGetIntegerValue(value) != 0) { return }
             if let edit = listener.press.handle(usage: usage, down: IOHIDValueGetIntegerValue(value) != 0) {
                 Terminal.focused()?.send(edit)
             }
@@ -121,6 +125,7 @@ final class EditListener {
     }
 
     func stop() {
+        navigation.configure()
         press.buttons = nil
         if let device = castDevice {
             IOHIDDeviceUnscheduleFromRunLoop(device, CFRunLoopGetMain(), CFRunLoopMode.commonModes.rawValue)
