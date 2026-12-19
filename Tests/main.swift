@@ -69,8 +69,55 @@ check(discovery.observe([second], connected: true) == nil && discovery.candidate
 discovery.restartSearch()
 check(discovery.observe([rediscovered], connected: true) === rediscovered,
       "a fresh search after a failed connection retries the last working remote")
+var switching = ATVVDiscovery<TestRemote>(saved: first.identifier.uuidString)
+switching.requireSelection()
+switching.rejected(retry: first, now: 0)
+check(!switching.retryDue(at: 60), "do not schedule reconnection during manual selection")
+switching.restartSearch()
+check(switching.observe([first], connected: true) == nil,
+      "a failed manual switch must not grab the old remote on wake")
+var recovering = ATVVDiscovery<TestRemote>(saved: first.identifier.uuidString)
+recovering.rejected(retry: first, now: 0)
+check(!recovering.retryDue(at: 1) && recovering.observe([rediscovered], connected: true) == nil,
+      "avoid immediately reconnecting a stale paired peripheral")
+check(recovering.retryDue(at: 2), "retry a transient failure on the next search tick")
+recovering.restartSearch()
+check(!recovering.retryDue(at: 2) && recovering.observe([second], connected: true) == nil &&
+      recovering.observe([rediscovered], connected: false) === rediscovered,
+      "resume discovery only for the last ready remote")
+for delay in [4, 8, 16, 30, 30] {
+    recovering.rejected(retry: rediscovered, now: 100)
+    check(!recovering.retryDue(at: 100 + Double(delay) - 1) && recovering.retryDue(at: 100 + Double(delay)),
+          "back off repeated failures up to 30 seconds")
+    recovering.restartSearch()
+}
+recovering.confirmed(rediscovered)
+recovering.rejected(retry: first, now: 0)
+check(recovering.retryDue(at: 2), "a successful handshake resets the retry delay")
+recovering.requireSelection()
+check(!recovering.retryDue(at: 60), "switching remotes cancels delayed recovery")
+recovering.confirmed(first)
+recovering.rejected(retry: second, now: 0)
+check(!recovering.retryDue(at: 60), "a failure on a different remote cannot auto-select the old one")
+recovering.confirmed(first)
+recovering.rejected()
+check(!recovering.retryDue(at: .infinity), "incompatible voice profiles do not trigger retries")
 var multiple = ATVVDiscovery<TestRemote>()
 check(multiple.observe([first, second], connected: true) == nil, "do not pick an arbitrary paired remote")
+var timedOut = ATVVDiscovery<TestRemote>(saved: first.identifier.uuidString)
+check(!timedOut.retryTimeout(second), "a timeout on another remote must not switch back automatically")
+check(timedOut.retryTimeout(first), "retry a timed-out connection to the last working remote")
+timedOut.restartSearch()
+check(timedOut.observe([second, rediscovered], connected: true) === rediscovered,
+      "a fresh Bluetooth manager can recover the saved remote")
+check(!timedOut.retryTimeout(rediscovered), "only restart the Bluetooth manager once per outage")
+timedOut.rejected(retry: rediscovered, now: 0)
+check(timedOut.retryDue(at: 2), "a second timeout can recover without another immediate restart")
+timedOut.confirmed(rediscovered)
+check(timedOut.retryTimeout(rediscovered), "a successful handshake resets timeout recovery")
+timedOut.confirmed(first)
+timedOut.requireSelection()
+check(!timedOut.retryTimeout(first), "respect an explicit remote switch on timeout")
 
 for name in ["小米蓝牙语音遥控器", "Xiaomi Bluetooth Remote 2", "MI RC"] {
     check(RemoteProfile(name: name) == .xiaomi, "RC001 keeps its keyboard profile")

@@ -12,6 +12,9 @@ struct ATVVDiscovery<Device: ATVVDevice> {
     private(set) var candidates: [Device] = []
     private var preferred: UUID?
     private var mode = Mode.automatic
+    private var retriedTimeout = false
+    private var retryAt: TimeInterval?
+    private var retryDelay: TimeInterval = 2
 
     init(saved: String? = nil) {
         preferred = saved.flatMap(UUID.init(uuidString:))
@@ -35,24 +38,48 @@ struct ATVVDiscovery<Device: ATVVDevice> {
 
     mutating func confirmed(_ device: Device) {
         preferred = device.identifier
+        retriedTimeout = false
+        retryAt = nil
+        retryDelay = 2
         mode = .automatic
         candidates.removeAll()
     }
 
+    mutating func retryTimeout(_ device: Device) -> Bool {
+        guard mode == .automatic, device.identifier == preferred, !retriedTimeout else { return false }
+        retriedTimeout = true
+        return true
+    }
+
+    func retryDue(at now: TimeInterval) -> Bool {
+        guard let retryAt else { return false }
+        return now >= retryAt
+    }
+
     mutating func restartSearch() {
+        retryAt = nil
         candidates.removeAll()
         // A new search may retry a failed handshake, but respect an explicit switch.
         if mode == .failed { mode = .automatic }
     }
 
     mutating func requireSelection() {
+        retryAt = nil
         mode = .choosing
         candidates.removeAll()
     }
 
-    mutating func rejected() {
-        mode = .failed
+    // Only a transient failure of the last working remote is safe to retry.
+    @discardableResult
+    mutating func rejected(retry device: Device? = nil, now: TimeInterval = ProcessInfo.processInfo.systemUptime) -> Bool {
         candidates.removeAll()
+        retryAt = nil
+        guard mode != .choosing else { return false }
+        mode = .failed
+        guard let device, device.identifier == preferred else { return false }
+        retryAt = now + retryDelay
+        retryDelay = min(30, retryDelay * 2)
+        return true
     }
 }
 

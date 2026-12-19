@@ -65,10 +65,26 @@ public final class RemoteManager: NSObject {
         guard central.state == .poweredOn else { return }
         if peripheral?.state == .disconnected { reset() }
         guard peripheral == nil else { return }
+        if state == .incompatible(ATVV.Failure.timeout.rawValue) {
+            restartCentral()
+            return
+        }
         central.stopScan()
         discovery.restartSearch()
         onCandidates?([])
         connect()
+    }
+
+    // A new scan on the same central can keep returning a stalled peripheral.
+    // Drop only this app's session, leaving the system Bluetooth pairing intact.
+    private func restartCentral() {
+        stopReacquire()
+        central.stopScan()
+        central.delegate = nil
+        discovery.restartSearch()
+        onCandidates?([])
+        state = .searching
+        central = CBCentralManager(delegate: self, queue: .main)
     }
 
     private func search(state: State) {
@@ -130,6 +146,11 @@ public final class RemoteManager: NSObject {
             stopReacquire()
             return
         }
+        if discovery.retryDue(at: ProcessInfo.processInfo.systemUptime) {
+            // Restart the scan too. A sleeping remote may only advertise once.
+            resumeSearch()
+            return
+        }
         observe(central.retrieveConnectedPeripherals(withServices: [Self.serviceUUID]), connected: true)
     }
 
@@ -145,7 +166,7 @@ public final class RemoteManager: NSObject {
         state = .connecting
         central.connect(device)
         negotiationTimer = Timer.scheduledTimer(withTimeInterval: 10, repeats: false) { [weak self] _ in
-            self?.reject(.timeout)
+            self?.reject(.timeout, transient: true)
         }
     }
 
@@ -162,17 +183,22 @@ public final class RemoteManager: NSObject {
         recording.cancel()
     }
 
-    private func reject(_ reason: ATVV.Failure) {
+    private func reject(_ reason: ATVV.Failure, transient: Bool = false) {
         guard let previous = peripheral else { return }
         reset()
-        discovery.rejected()
-        central.cancelPeripheralConnection(previous)
-        search(state: .incompatible(reason.rawValue))
+        if previous.state != .disconnected { central.cancelPeripheralConnection(previous) }
+        if reason == .timeout && discovery.retryTimeout(previous) {
+            restartCentral()
+            return
+        }
+        let retrying = discovery.rejected(retry: transient ? previous : nil)
+        search(state: retrying ? .searching : .incompatible(reason.rawValue))
     }
 }
 
 extension RemoteManager: CBCentralManagerDelegate {
     public func centralManagerDidUpdateState(_ central: CBCentralManager) {
+        guard central === self.central else { return }
         if central.state == .poweredOn {
             connect()
         } else {
@@ -190,12 +216,13 @@ extension RemoteManager: CBCentralManagerDelegate {
         advertisementData: [String: Any],
         rssi RSSI: NSNumber
     ) {
+        guard central === self.central else { return }
         // scanForPeripherals already filters by the full ATVV service UUID.
         observe([peripheral], connected: false)
     }
 
     public func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
-        guard peripheral === self.peripheral else { return }
+        guard central === self.central, peripheral === self.peripheral else { return }
         state = .negotiating
         peripheral.discoverServices([Self.serviceUUID])
     }
@@ -205,8 +232,8 @@ extension RemoteManager: CBCentralManagerDelegate {
         didFailToConnect peripheral: CBPeripheral,
         error: Error?
     ) {
-        guard peripheral === self.peripheral else { return }
-        reject(.channels)
+        guard central === self.central, peripheral === self.peripheral else { return }
+        reject(.channels, transient: true)
     }
 
     public func centralManager(
@@ -214,7 +241,11 @@ extension RemoteManager: CBCentralManagerDelegate {
         didDisconnectPeripheral peripheral: CBPeripheral,
         error: Error?
     ) {
-        guard peripheral === self.peripheral else { return }
+        guard central === self.central, peripheral === self.peripheral else { return }
+        if state == .connecting || state == .negotiating {
+            reject(.channels, transient: true)
+            return
+        }
         reset()
         connect()
     }
@@ -224,7 +255,7 @@ extension RemoteManager: CBPeripheralDelegate {
     public func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
         guard peripheral === self.peripheral else { return }
         guard error == nil, let service = peripheral.services?.first(where: { $0.uuid == ATVV.service })
-        else { reject(.channels); return }
+        else { reject(.channels, transient: error != nil); return }
         peripheral.discoverCharacteristics([ATVV.transmit, ATVV.audio, ATVV.control], for: service)
     }
 
@@ -239,7 +270,7 @@ extension RemoteManager: CBPeripheralDelegate {
               !tx.properties.intersection([.write, .writeWithoutResponse]).isEmpty,
               let audio = channels.first(where: { $0.uuid == ATVV.audio }), audio.properties.contains(.notify),
               let control = channels.first(where: { $0.uuid == ATVV.control }), control.properties.contains(.notify)
-        else { reject(.channels); return }
+        else { reject(.channels, transient: error != nil); return }
         self.tx = tx
         self.audio = audio
         self.control = control
@@ -253,7 +284,7 @@ extension RemoteManager: CBPeripheralDelegate {
         error: Error?
     ) {
         guard peripheral === self.peripheral, characteristic === audio || characteristic === control else { return }
-        guard error == nil, characteristic.isNotifying else { reject(.channels); return }
+        guard error == nil, characteristic.isNotifying else { reject(.channels, transient: error != nil); return }
         guard audio?.isNotifying == true, control?.isNotifying == true, !capsRequested, let tx else { return }
         capsRequested = true
         let type: CBCharacteristicWriteType = tx.properties.contains(.write) ? .withResponse : .withoutResponse
@@ -261,7 +292,7 @@ extension RemoteManager: CBPeripheralDelegate {
     }
 
     public func peripheral(_ peripheral: CBPeripheral, didWriteValueFor characteristic: CBCharacteristic, error: Error?) {
-        if peripheral === self.peripheral, characteristic === tx, error != nil { reject(.channels) }
+        if peripheral === self.peripheral, characteristic === tx, error != nil { reject(.channels, transient: true) }
     }
 
     public func peripheral(
