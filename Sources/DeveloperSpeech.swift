@@ -47,6 +47,9 @@ final class LocalSpeechModel: ObservableObject {
     private(set) var terms: [String] = []
     private(set) var prepared: PreparedSpeechModel?
     private var preparation: Task<Void, Never>?
+    // Concurrent Apple builds for one client can lose a temporary file even
+    // with distinct output directories. Serialize preparation across dictionaries.
+    private static var lastPreparation: Task<Void, Never>?
 
     func modelForRequest() -> PreparedSpeechModel? {
         guard let prepared else { return nil }
@@ -70,7 +73,10 @@ final class LocalSpeechModel: ObservableObject {
             return
         }
         state = .preparing
+        let previous = Self.lastPreparation
         preparation = Task(priority: .utility) { [weak self] in
+            // Even a cancelled task must wait its turn before releasing the next one.
+            await previous?.value
             do {
                 try await Task.sleep(for: .milliseconds(250))
                 let model = try await PreparedSpeechModel.prepare(locale: locale, terms: next)
@@ -82,5 +88,6 @@ final class LocalSpeechModel: ObservableObject {
                 self?.state = .hintsOnly
             }
         }
+        Self.lastPreparation = preparation
     }
 }
