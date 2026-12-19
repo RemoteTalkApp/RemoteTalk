@@ -173,3 +173,28 @@ footer .wrap{flex-wrap:wrap}
 #pro-demo{margin-top:58px;border-top:1px solid var(--line);padding-top:54px}
 .pro-jump{display:inline-block;margin-top:18px}
 [data-film]{scroll-margin-top:24px}
+
+/* iTerm2 switcher preview */
+#sessions{display:grid;grid-template-columns: .9fr 1.1fr;gap:7%;align-items:center;border-bottom:1px solid var(--line)}
+#sessions h2{margin:14px 0 24px}
+#sessions p{color:var(--soft);line-height:1.58}
+#sessions .try-keys{margin-top:18px;color:var(--teal);font-weight:600}
+.switch-demo{background:var(--ink);color:var(--paper);border-radius:18px;padding:clamp(16px,2vw,32px);font-size:15px}
+.switch-demo header{display:flex;align-items:center;gap:9px;padding-bottom:18px}
+.switch-demo header small{margin-left:auto;color:var(--mint);font:13px var(--mono)}
+.switch-demo header img{border-radius:7px}
+.switch-demo .pane{display:grid;grid-template-columns:1fr 1.35fr 1fr;align-items:center;text-align:left;width:100%;padding:11px 12px;border-inline-start:3px solid transparent;color:#cedddb}
+.switch-demo .pane:hover{background:#11282b}
+.switch-demo .pane[aria-pressed=true]{background:#11352f;border-color:var(--mint);color:white}
+.pane .state{white-space:nowrap;color:#a8bdbc;text-align:right;font-size:13px}
+.pane .state[data-state=working]{color:#ffcb7c}
+.pane .state[data-state=done]{color:var(--mint)}
+.pane .state:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;vertical-align:middle;margin-right:6px}
+.switch-demo .keyrow{display:flex;gap:7px;border-top:1px solid #304445;padding-top:20px;margin-top:16px}
+.keyrow button{border:1px solid #405656;border-radius:7px;height:42px;flex:1;font-weight:600}
+.keyrow button:hover,.keyrow button:active{background:#20433e}
+.keyrow [data-key=Enter]{background:var(--mint);color:var(--ink);flex:1.4}
+.switch-demo output{display:block;margin-top:17px;color:var(--mint);font:14px var(--mono)}
+.switch-demo button:focus-visible{outline-color:var(--mint)}
+@media(max-width:910px){#sessions{grid-template-columns:1fr;gap:28px}}
+@media(max-width:500px){.switch-demo{font-size:13px}.switch-demo .pane{padding:10px 6px}.pane .state{font-size:12px}.keyrow button{min-width:0}.switch-demo .keyrow{gap:4px}.switch-demo output{font-size:12px}}

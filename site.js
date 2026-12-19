@@ -99,3 +99,47 @@ lang.addEventListener('click', () => {
   localize(locale);
 });
 localize(new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en');
+
+const switcher = document.querySelector('.switch-demo');
+if (switcher) {
+  const panes = [...switcher.querySelectorAll('.pane')];
+  const tabs = [...new Set(panes.map(pane => pane.dataset.tab))];
+  let selected = 1;
+  let active = 0;
+  function renderSwitch() {
+    panes.forEach((pane, index) => pane.setAttribute('aria-pressed', String(selected === index)));
+    const current = panes[active];
+    const label = document.documentElement.lang === 'en' ? 'Active' : '当前会话';
+    switcher.querySelector('output').textContent = label + '  ›  ' + current.dataset.tab + ' / ' + current.dataset.agent;
+  }
+  function navigate(key) {
+    const tab = panes[selected].dataset.tab;
+    const siblings = panes.filter(pane => pane.dataset.tab === tab);
+    if (key === 'Enter') active = selected;
+    else if (key === 'Escape') selected = active;
+    else if (key === 'ArrowDown' || key === 'ArrowUp') {
+      const next = (tabs.indexOf(tab) + (key === 'ArrowDown' ? 1 : -1) + tabs.length) % tabs.length;
+      selected = panes.findIndex(pane => pane.dataset.tab === tabs[next]);
+    } else if (key === 'ArrowLeft' || key === 'ArrowRight') {
+      const step = key === 'ArrowRight' ? 1 : -1;
+      selected = panes.indexOf(siblings[(siblings.indexOf(panes[selected]) + step + siblings.length) % siblings.length]);
+    }
+    renderSwitch();
+  }
+  panes.forEach((pane, index) => pane.addEventListener('click', () => {
+    selected = index;
+    renderSwitch();
+  }));
+  switcher.querySelectorAll('[data-key]').forEach(button => {
+    button.addEventListener('click', () => navigate(button.dataset.key));
+  });
+  switcher.addEventListener('keydown', event => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Escape'].includes(event.key) ||
+        (event.key === 'Enter' && event.target.matches('.pane'))) {
+      event.preventDefault();
+      navigate(event.key);
+    }
+  });
+  lang.addEventListener('click', renderSwitch);
+  renderSwitch();
+}

@@ -12,8 +12,8 @@
 <meta property="og:description" content="A Mac app for dictating, editing and sending prompts to Codex CLI and Claude Code. Bring your own compatible remote.">
 <meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=3da00498fc">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=5972e2c6c1">
-<script defer src="site.js?v=fd2f481d18"></script>
+<link rel="stylesheet" href="style.css?v=9f0040126e">
+<script defer src="site.js?v=14662befcb"></script>
 </head>
 <body>
 <header id="top">
@@ -97,6 +97,27 @@
    <figure><img id="app-view" loading="lazy" width="620" height="630" src="assets/basic-en.png?v=e882c527b1" alt="RemoteTalk Basic with a sample login timeout prompt"><figcaption data-zh="RemoteTalk Basic 普通版, 使用示例指令.">RemoteTalk Basic preview with a sample prompt.</figcaption></figure>
   </div>
  </section>
+ <section id="sessions" class="wrap section" aria-labelledby="switch-title">
+  <div>
+   <strong>RemoteTalk Pro</strong>
+   <h2 id="switch-title" data-zh="随时切换开发会话">Switch sessions in iTerm2</h2>
+   <p data-zh="Claude Code 还在写前端, Codex 已经跑完测试. 长按 OK 查看当前窗口的会话和状态. 上下选标签页, 左右选分屏, 按 OK 切换. 切换时不会发送指令.">While Claude Code works on the frontend, Codex finishes a test run. Hold OK to see sessions and their status in the current window. Move up or down for tabs, left or right for panes. Press OK to switch without sending a prompt.</p>
+   <p class="try-keys" data-zh="试一试. 在 API 行按 →, 再按 OK.">Try it here. On the API row, press → then OK.</p>
+  </div>
+  <div class="switch-demo" role="group" aria-labelledby="switch-label">
+   <header><img width="28" height="28" src="assets/logo.png" alt=""><strong id="switch-label" data-zh="会话切换器">Session Switcher</strong><small data-zh="交互示例">Demo</small></header>
+    <button class="pane" data-tab="Web" data-agent="Claude Code"><b>Web</b><span>Claude Code</span><span class="state" data-state="working" data-zh="工作中">Working</span></button>
+    <button class="pane" data-tab="API" data-agent="Codex CLI"><b>API</b><span>Codex CLI</span><span class="state" data-state="done" data-zh="已完成">Done</span></button>
+    <button class="pane" data-tab="API" data-agent="Claude Code"><b>API</b><span>Claude Code</span><span class="state" data-state="idle" data-zh="空闲">Idle</span></button>
+    <button class="pane" data-tab="Tests" data-agent="Codex CLI"><b>Tests</b><span>Codex CLI</span><span class="state" data-state="working" data-zh="工作中">Working</span></button>
+   <div class="keyrow">
+    <button data-key="ArrowUp" aria-label="Up / 上">↑</button><button data-key="ArrowDown" aria-label="Down / 下">↓</button>
+    <button data-key="ArrowLeft" aria-label="Left / 左">←</button><button data-key="ArrowRight" aria-label="Right / 右">→</button>
+    <button data-key="Enter">OK</button><button data-key="Escape" data-zh="返回">Back</button>
+   </div>
+   <output aria-live="polite"></output>
+  </div>
+ </section>
  <section id="editions" class="wrap section" aria-labelledby="compare-heading">
   <h2 id="compare-heading" data-zh="Basic 和 Pro 有什么区别?">Basic or Pro?</h2>
   <p data-zh="用遥控器口述、修改并发送指令, Basic 就够了. Pro 可以手动添加纠错规则, 为每个项目单独建词库, 也可以用 AI 整理口述.">Basic lets you dictate, edit and send prompts. Pro adds custom correction rules, project dictionaries and optional AI cleanup.</p>
@@ -112,6 +133,7 @@
     <tr><th scope="row" data-zh="按项目管理独立词库">Separate dictionaries for each project</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="根据语境纠错, 提出待确认的学习建议">Context-aware corrections and suggestions for review</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="AI 精简和编程模式, 可对比原稿">Concise and Coding modes with original draft comparison</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
+    <tr><th scope="row" data-zh="iTerm2 会话切换和状态预览">iTerm2 session switching and status</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
    </tbody>
   </table>
   <p class="terms" data-zh="Pro 仍在内测, 暂未开放购买. 早鸟价仅含软件授权, 不含遥控器. 一次买断, 可用于两台 Mac, 含一年更新. 已获授权的版本可永久使用. 第三方 AI 服务可能另行收费. Basic 已按 MIT 许可开源, 可自行编译.">Pro is in private testing and is not yet for sale. The early bird price covers the app only. No remote is included. Pay once for two Macs and one year of updates. You can keep using covered versions indefinitely. Third-party AI services may charge separately. Basic is available to build from source under the MIT License.</p>
@@ -161,6 +183,8 @@
     <details open><summary data-zh="支持哪些设备?">What hardware do I need?</summary><p data-zh="需要运行 macOS 14 或更高版本的 Apple 芯片 Mac. 已测试小米蓝牙遥控器 2 和 G9N9N 蓝牙遥控器. 其他蓝牙遥控器的语音和按键功能尚未验证. 遥控器需自备.">Use an Apple silicon Mac with macOS 14 or later. We’ve tested the Xiaomi Bluetooth Remote 2 and the G9N9N Bluetooth Remote. Voice and button support on other models is unverified. Bring your own remote.</p></details>
     <details><summary data-zh="支持哪些应用?">Where can I dictate?</summary><p data-zh="支持 Terminal, iTerm2, Ghostty, kitty, Alacritty, WezTerm 和 Warp. 换行等快捷键可能因终端而异. 其他应用可手动复制草稿.">RemoteTalk targets Terminal, iTerm2, Ghostty, kitty, Alacritty, WezTerm and Warp. Shortcuts can vary. For other apps, copy the draft manually.</p></details>
     <details><summary data-zh="需要更改系统麦克风吗?">Do I need to change my Mac’s microphone?</summary><p data-zh="不用, 也无需另装输入法. RemoteTalk 通过蓝牙直接接收遥控器音频. 耳机或内置麦克风可以照常使用. 首次设置时按提示允许蓝牙和辅助功能, 部分功能还需要输入监控和语音识别权限.">No. You can also keep your usual input method. RemoteTalk receives audio directly over Bluetooth. You can keep using your headset or built-in microphone. Allow Bluetooth and Accessibility during setup, plus Input Monitoring and Speech Recognition when prompted.</p></details>
+    <details><summary data-zh="可以免费试用 Pro 吗?">Can I try Pro for free?</summary><p data-zh="Pro 仍在内测. 受邀用户在应用内验证邮箱即可试用 7 天, 无需绑卡. 到期后自动回到 Basic, 词库和设置仍保留.">Pro is in private testing. Invited users can verify their email in the app for a seven-day trial. No card is required. When the trial ends, the app returns to Basic and keeps your dictionaries and settings.</p></details>
+    <details><summary data-zh="如何更新?">How do updates work?</summary><p data-zh="自行编译的 Basic 需要手动更新. 官网直装版计划通过 Sparkle 每天检查一次更新, 符合条件的新版会在退出时安装. 可在应用内关闭自动检查或下载.">Update a source build of Basic manually. The planned direct download uses Sparkle to check daily and install eligible updates when you quit. You can turn automatic checks or downloads off in the app.</p></details>
     <details><summary data-zh="如何安装 Basic?">How do I install Basic?</summary><p data-zh="可按 GitHub 上的步骤在 Mac 上编译 Basic. 暂未提供预编译安装包.">Follow the instructions on GitHub to build Basic on your Mac. A prebuilt installer is not yet available.</p><a class="underline" href="https://github.com/RemoteTalkApp/RemoteTalk" data-zh="查看 Basic 源码和编译说明 ↗">Get the source and build instructions ↗</a></details>
    </div>
  </section>
