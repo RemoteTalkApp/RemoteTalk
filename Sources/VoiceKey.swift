@@ -126,6 +126,47 @@ final class VoiceKey {
         return (actual, ready)
     }
 
+    private func matches(_ service: IOHIDServiceClient, profile: RemoteProfile) -> Bool {
+        func property(_ key: String) -> Any? { IOHIDServiceClientCopyProperty(service, key as CFString) }
+        if let keyboard = profile.keyboard {
+            return property(kIOHIDVendorIDKey) as? Int == keyboard.vendor &&
+                property(kIOHIDProductIDKey) as? Int == keyboard.product
+        }
+        return profile == .chromecast && Self.matchesChromecast(
+            product: property(kIOHIDProductKey) as? String,
+            page: property(kIOHIDPrimaryUsagePageKey) as? Int,
+            usage: property(kIOHIDPrimaryUsageKey) as? Int)
+    }
+
+    private func startListener(for profile: RemoteProfile) -> Bool {
+        if let keyboard = profile.keyboard { return listener.start(keyboard: keyboard) }
+        return profile == .chromecast && listener.startChromecast()
+    }
+
+    /// Enter test mode only after verifying that the entire mapped set is silent.
+    func startTest(profile: RemoteProfile, receive: @escaping (RemoteKey, Bool) -> Void) -> Bool {
+        restore()
+        guard profile != .generic,
+              IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) == kIOHIDAccessTypeGranted else { return false }
+        client = IOHIDEventSystemClientCreateSimpleClient(kCFAllocatorDefault)
+        activeProfile = profile
+        let services = (client.flatMap(copyServices) ?? []).filter { matches($0, profile: profile) }
+        let inputs = profile.testInputs
+        let silent = inputs.mapValues { _ in Self.silent }
+        guard services.count == 1, let service = services.first,
+              let current = mappings(service), current.keys.allSatisfy({ inputs[$0] == nil }),
+              startListener(for: profile),
+              let result = apply(silent, to: service, inTerminal: false),
+              silent.allSatisfy({ result.actual[$0.key] == $0.value }) else {
+            restore()
+            return false
+        }
+        listener.onTestInput = { source, down in
+            if let key = inputs[source] { receive(key, down) }
+        }
+        return true
+    }
+
     func prepare(profile: RemoteProfile, buttons: ButtonSettings, inTerminal: Bool, trusted: Bool) -> Bool {
         if profile == .generic || (profile == .chromecast && (!inTerminal || !trusted)) {
             restore()
@@ -140,13 +181,8 @@ final class VoiceKey {
         }
         let services = client.flatMap(copyServices) ?? []
         if profile == .chromecast {
-            let matches = services.filter { service in
-                Self.matchesChromecast(
-                    product: IOHIDServiceClientCopyProperty(service, kIOHIDProductKey as CFString) as? String,
-                    page: IOHIDServiceClientCopyProperty(service, kIOHIDPrimaryUsagePageKey as CFString) as? Int,
-                    usage: IOHIDServiceClientCopyProperty(service, kIOHIDPrimaryUsageKey as CFString) as? Int)
-            }
-            guard matches.count == 1, let service = matches.first else {
+            let devices = services.filter { matches($0, profile: profile) }
+            guard devices.count == 1, let service = devices.first else {
                 restore()
                 return false
             }
@@ -177,8 +213,7 @@ final class VoiceKey {
         var mapped = false
         var verified = false
         for service in services {
-            guard IOHIDServiceClientCopyProperty(service, kIOHIDVendorIDKey as CFString) as? Int == keyboard.vendor,
-                  IOHIDServiceClientCopyProperty(service, kIOHIDProductIDKey as CFString) as? Int == keyboard.product,
+            guard matches(service, profile: profile),
                   let (actual, ready) = apply(requested, to: service, inTerminal: inTerminal) else { continue }
             verified = true
             if actual[Self.f5] == Self.silent { voiceReady = true }

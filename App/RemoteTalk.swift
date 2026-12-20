@@ -43,6 +43,30 @@ final class Session: ObservableObject {
     private var accepted = false
     var reveal: (() -> Void)?
 
+    var buttonProfile: RemoteProfile? { ready ? remote.profile : nil }
+    @Published private(set) var testingButtons = false
+    @Published private(set) var testKey: RemoteKey?
+
+    func startButtonTest() -> Bool {
+        guard !busy, !recording, let profile = buttonProfile, AXIsProcessTrusted() else { return false }
+        retry?.cancel()
+        testingButtons = keys.startTest(profile: profile) { [weak self] key, down in
+            guard let self, self.testingButtons else { return }
+            if down { self.testKey = key }
+            else if self.testKey == key && (key != .voice || !self.recording) { self.testKey = nil }
+        }
+        if !testingButtons { checkKeys() }
+        return testingButtons
+    }
+
+    func stopButtonTest() {
+        guard testingButtons else { return }
+        testingButtons = false
+        testKey = nil
+        keys.restore()
+        checkKeys()
+    }
+
     var navigationDelay: Int {
         let saved = UserDefaults.standard.object(forKey: SessionNavigation.preference) as? Int
         return SessionNavigation.savedDelay(saved)
@@ -101,6 +125,7 @@ final class Session: ObservableObject {
         if ready && (!wasConnected || (state == .ready && (hasEditProfile || isChromecast) && (!keyReady || shortcutError))) {
             checkKeys()
         } else if !ready && wasConnected {
+            stopButtonTest()
             retry?.cancel()
             keys.restore()
             needsInputPermission = false
@@ -133,6 +158,7 @@ final class Session: ObservableObject {
     }
 
     func checkKeys() {
+        guard !testingButtons else { return }
         retry?.cancel()
         trusted = AXIsProcessTrusted()
         guard hasEditProfile || isChromecast else { return }
@@ -180,6 +206,11 @@ final class Session: ObservableObject {
     }
 
     private func begin() {
+        if testingButtons {
+            accepted = false
+            testKey = .voice
+            return
+        }
         replay.clear()
         replayID = nil
         historyReplay.clear()
@@ -240,6 +271,7 @@ final class Session: ObservableObject {
     }
 
     private func end(_ pcm: Data?, lateMs: Int) {
+        if testingButtons && testKey == .voice { testKey = nil }
         guard accepted else { return }
         accepted = false
         guard let pcm else {

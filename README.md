@@ -87,6 +87,10 @@ Click the RemoteTalk logo in the top left and choose **Copy version info** for t
 
 In iTerm2, each hold switches once. Set **Buttons > iTerm2 hold duration** (default 600 ms) to **Off** to restore repeating arrows. When you switch with the remote during recording or transcription, the draft stays in RemoteTalk even if you switch back. Detected focus changes from the keyboard or mouse also stop automatic insertion. Check the active pane before pressing OK.
 
+Open **Buttons** to see the connected remote or preview a model while disconnected. Select a key to inspect its tap and hold actions. Select a row to remap a button. Colors and labels update as you edit. Click **Save** to apply. Voice-only remotes show just the mic.
+
+**Test keys** requires Accessibility and Input Monitoring. Enable it and press a pictured key to highlight it. RemoteTalk pauses terminal input and transcription until you turn off testing or close the sheet. Unpictured system keys can still perform their usual actions.
+
 Open **Buttons** to change the mappings. Choose **Native** to keep a button’s original action. On Xiaomi, the volume buttons move the cursor up and down by default.
 
 ## Basic vs Pro

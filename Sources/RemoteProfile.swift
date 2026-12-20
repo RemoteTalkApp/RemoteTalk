@@ -1,7 +1,7 @@
 import Foundation
 
 /// The service filter defines discovery. A profile only adds device-specific behavior.
-enum RemoteProfile {
+enum RemoteProfile: CaseIterable {
     case generic, xiaomi, chromecast
     static let chromecastName = "Chromecast Remote"
 

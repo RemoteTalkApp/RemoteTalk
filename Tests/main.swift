@@ -131,6 +131,45 @@ for name in ["小米蓝牙语音遥控器", "Xiaomi Bluetooth Remote 2", "MI RC"
 for name: String? in [nil, "Chromecast Remote Plus", "Xiaomi TV", "Other ATVV"] {
     check(RemoteProfile(name: name) == .generic, "unverified remotes use voice only")
 }
+// The diagram, editing list and hardware test must agree for every supported model.
+do {
+    for profile in RemoteProfile.allCases {
+        let rows = profile.keyRows.flatMap { $0 }
+        let mapped = profile.testInputs.values.compactMap { key -> RemoteButton? in
+            if case .mapped(let button) = key { return button }
+            return nil
+        }
+        check(rows.count == Set(rows).count && rows.contains(.voice) &&
+              Set(mapped) == Set(profile.editableButtons), "diagram matches the editable inputs for \(profile)")
+        if let center = profile.centerKey {
+            check(profile.testInputs[center] == .center && RemoteDirection.allCases.allSatisfy {
+                guard let source = $0.source(profile) else { return false }
+                return profile.testInputs[source] == .direction($0)
+            }, "test mode covers all five D-pad inputs for \(profile)")
+        }
+    }
+    check(RemoteProfile.generic.testInputs.isEmpty && RemoteProfile.generic.keyRows == [[.voice]],
+          "unknown remotes never acquire guessed mappings")
+    check(Set(RemoteProfile.xiaomi.editableButtons) == Set(RemoteButton.allCases) &&
+          RemoteProfile.xiaomi.testInputs[VoiceKey.f5] == .voice, "all Xiaomi keys appear on the diagram")
+    check(RemoteProfile.chromecast.testInputs[0xC_0000_00E2] == .mapped(.menu) &&
+          RemoteProfile.chromecast.testInputs.count == 8, "Mute shares Menu while native Chromecast keys stay untouched")
+    var settings = ButtonSettings()
+    let home = RemoteKey.mapped(.home)
+    check(home.role(settings) == .editing, "newline uses editing color")
+    settings[.home] = .left
+    check(home.role(settings) == .navigation, "color follows an unsaved change to cursor movement")
+    settings[.home] = .native
+    check(home.role(settings) == .native, "restoring native behavior removes the action color")
+    let listener = EditListener()
+    var events: [Bool] = []
+    listener.onTestInput = { _, down in events.append(down) }
+    listener.handle(0x7_0000_0028, down: true)
+    listener.handle(0x7_0000_0028, down: false)
+    listener.stop()
+    check(events == [true,false] && listener.onTestInput == nil, "test captures press and release and stops on teardown")
+}
+
 let cast = RemoteProfile(name: "Chromecast Remote")
 check(cast == .chromecast && cast.keyboard == nil && !cast.allowsZeroFields,
       "Chromecast uses standard audio without the Xiaomi keyboard")

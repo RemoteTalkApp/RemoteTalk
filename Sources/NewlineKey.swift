@@ -61,6 +61,18 @@ final class EditListener {
     private var castDevice: IOHIDDevice?
     var press = EditPress()
     let navigation = SessionNavigation()
+    var onTestInput: ((UInt64, Bool) -> Void)?
+
+    // Consume even unrecognized inputs during a test. Never dispatch terminal actions.
+    func handle(_ source: UInt64, down: Bool) {
+        if let onTestInput { onTestInput(source, down); return }
+        if navigation.input(source, down: down) { return }
+        let usage = UInt32(truncatingIfNeeded: source)
+        let edit = source >> 32 == 0x0C
+            ? press.chromecast(usage: usage, down: down)
+            : press.handle(usage: usage, down: down)
+        if let edit { Terminal.focused()?.send(edit) }
+    }
 
     func startChromecast() -> Bool {
         guard IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) == kIOHIDAccessTypeGranted else {
@@ -84,12 +96,7 @@ final class EditListener {
             let element = IOHIDValueGetElement(value)
             guard IOHIDElementGetUsagePage(element) == 0x0C else { return }
             let listener = Unmanaged<EditListener>.fromOpaque(context).takeUnretainedValue()
-            if listener.navigation.input(0xC_0000_0000 | UInt64(IOHIDElementGetUsage(element)),
-                                         down: IOHIDValueGetIntegerValue(value) != 0) { return }
-            if let edit = listener.press.chromecast(usage: IOHIDElementGetUsage(element),
-                                                    down: IOHIDValueGetIntegerValue(value) != 0) {
-                Terminal.focused()?.send(edit)
-            }
+            listener.handle(0xC_0000_0000 | UInt64(IOHIDElementGetUsage(element)), down: IOHIDValueGetIntegerValue(value) != 0)
         }, Unmanaged.passUnretained(self).toOpaque())
         IOHIDDeviceScheduleWithRunLoop(device, CFRunLoopGetMain(), CFRunLoopMode.commonModes.rawValue)
         castDevice = device
@@ -109,10 +116,7 @@ final class EditListener {
             let element = IOHIDValueGetElement(value)
             guard IOHIDElementGetUsagePage(element) == 0x07 else { return }
             let usage = IOHIDElementGetUsage(element)
-            if listener.navigation.input(VoiceKey.silent | UInt64(usage), down: IOHIDValueGetIntegerValue(value) != 0) { return }
-            if let edit = listener.press.handle(usage: usage, down: IOHIDValueGetIntegerValue(value) != 0) {
-                Terminal.focused()?.send(edit)
-            }
+            listener.handle(VoiceKey.silent | UInt64(usage), down: IOHIDValueGetIntegerValue(value) != 0)
         }, context)
         IOHIDManagerScheduleWithRunLoop(hid, CFRunLoopGetMain(), CFRunLoopMode.commonModes.rawValue)
         guard IOHIDManagerOpen(hid, 0) == kIOReturnSuccess else {
@@ -125,6 +129,7 @@ final class EditListener {
     }
 
     func stop() {
+        onTestInput = nil
         navigation.configure()
         press.buttons = nil
         if let device = castDevice {
