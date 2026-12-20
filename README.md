@@ -135,8 +135,7 @@ Both editions used identical synthetic audio and Apple’s on-device recognition
 ## Where your audio goes
 
 - **Recognition stays on your Mac.** Basic follows your Mac’s preferred language independently of the app interface. Install the relevant dictation language pack if needed. While the custom speech model is being prepared or if it’s unavailable, recognition continues with common word hints.
-- **Fast transcription (experimental).** On macOS 26 or later, builds made with Xcode 26 or its command line tools show a menu in the lower-left recognition status when Apple’s SpeechTranscriber model for your language is already installed. Select Fast for this session to try lower latency. It uses hints and may miss technical names. Developer vocabulary remains the default. If Fast fails or returns no text, RemoteTalk retries locally with the default engine. It never downloads a model or sends audio to a provider for this option.
-- **Drafts can differ from transcripts.** Both local modes use [contextual corrections](Sources/LocalTerms.swift) for selected developer terms. For example, “Doker image” becomes “Docker image” while “DokerImage” stays intact. The Mac checks nearby words, pronunciation and spelling without calling an API. History keeps the original transcript separate from the draft.
+- **Drafts can differ from transcripts.** On-device recognition uses [contextual corrections](Sources/LocalTerms.swift) for selected developer terms. For example, “Doker image” becomes “Docker image” while “DokerImage” stays intact. The Mac checks nearby words, pronunciation and spelling without calling an API. History keeps the original transcript separate from the draft.
 - **Replay and History stay in memory.** Replay keeps the latest clip. History is off by default. Quitting clears both.
 
 Basic collects no usage statistics and types directly without changing your clipboard. Once you submit the text, the coding agent’s own policies apply.

@@ -77,7 +77,7 @@ final class OnDevice {
         return request
     }
 
-    func recognize(_ data: Data, engine: LocalEngine, onFallback: () -> Void, terms: [String] = [],
+    func recognize(_ data: Data, terms: [String] = [],
                    model: SFSpeechLanguageModel.Configuration? = nil) async throws -> String {
         guard data.contains(where: { $0 != 0 }) else {
             throw VoiceError("未收到语音, 请再试一次", "No speech received. Try again.")
@@ -89,16 +89,6 @@ final class OnDevice {
         }
         guard SFSpeechRecognizer.authorizationStatus() == .authorized else {
             throw VoiceError("请在系统设置中允许 RemoteTalk 使用语音识别", "Allow RemoteTalk to use Speech Recognition in System Settings.")
-        }
-        if engine == .fast, let locale = Self.localLocale {
-            do {
-                if let text = try await LocalEngine.transcript(data, locale: locale, terms: terms) { return text }
-            } catch {
-                try Task.checkCancellation()
-                NSLog("RemoteTalk could not complete fast transcription. Retrying with local vocabulary.")
-            }
-            try Task.checkCancellation()
-            onFallback()
         }
         guard let locale = Self.localLocale, let speech = SFSpeechRecognizer(locale: locale),
               speech.supportsOnDeviceRecognition else {
