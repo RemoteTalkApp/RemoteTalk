@@ -514,7 +514,7 @@ struct ControlPanel: View {
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
-    private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+    private let menuBar = MenuBar()
     private var panel: NSWindow!
     private var historyPanel: NSPanel?
     private var session: Session!
@@ -543,12 +543,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         panel.center()
         session.reveal = { [weak self] in self?.show() }
         session.showHistory = { [weak self] in self?.openHistory() }
-        let menuIcon = NSImage.remoteTalkLogo.copy() as? NSImage
-        menuIcon?.size = NSSize(width: 22, height: 22)
-        menuIcon?.accessibilityDescription = "RemoteTalk"
-        item.button?.image = menuIcon
-        item.button?.target = self
-        item.button?.action = #selector(show)
+        menuBar.observe(session)
+        menuBar.item.button?.target = self
+        menuBar.item.button?.action = #selector(show)
         show()
     }
 

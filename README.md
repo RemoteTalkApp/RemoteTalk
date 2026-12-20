@@ -70,6 +70,8 @@ Click the RemoteTalk logo in the top left and choose **Copy version info** for t
 4. Start `codex` or `claude` in a supported terminal. Focus the interactive prompt and hold the remote’s mic button while speaking. Keep each recording under 60 seconds.
 5. Release the button and check the draft. Move the cursor with the D-pad, make any edits, then press **OK** to submit.
 
+The menu bar dot is orange while waiting for a remote, green when connected, red while recording and blue during transcription or processing. Hover for a text description or click to open RemoteTalk.
+
 > **Check the active prompt before pressing OK.** The center button sends Return. In a shell, that can run a command immediately. Releasing the mic alone never submits a prompt.
 
 ## Edit from the remote
@@ -103,6 +105,7 @@ This repository contains **Basic**. [Watch the Basic demo (32s)](https://remotet
 | Remote editing, custom buttons, replay and optional history | Yes | Yes |
 | Hold arrows to switch iTerm2 tabs and panes | Yes | Yes |
 | Hold OK for an iTerm2 session list with per-pane status | — | Yes |
+| Optional iTerm2 agent counts in the menu bar | — | Yes |
 | Project dictionaries, custom corrections and local learning | — | Yes |
 | Learn from edits in Codex CLI and Claude Code | — | Opt-in |
 | AI ASR, AI Cleanup and AI Suggestions | — | Optional, bring your own key |
