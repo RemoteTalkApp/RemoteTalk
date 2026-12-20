@@ -12,8 +12,8 @@
 <meta property="og:description" content="Dictate prompts to Codex CLI and Claude Code on Mac. Switch iTerm2 tabs and panes with your own Bluetooth voice remote, even in free RemoteTalk Basic.">
 <meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=3da00498fc">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=09e43703a0">
-<script defer src="site.js?v=14662befcb"></script>
+<link rel="stylesheet" href="style.css?v=803560c703">
+<script defer src="site.js?v=cfc1c5262f"></script>
 </head>
 <body>
 <header id="top">
@@ -23,7 +23,7 @@
     <a href="#demo" data-zh="使用演示">Demo</a>
     <a href="#app" data-zh="功能">Features</a>
     <a href="#pro-demo" data-zh="Pro 演示">Pro demo</a>
-    <a href="#editions" data-zh="版本对比">Basic vs Pro</a>
+    <a href="#editions" data-zh="版本与价格">Editions &amp; pricing</a>
     <a href="#compatibility" data-zh="常见问题">FAQ</a>
    </div>
    <div class="actions">
@@ -179,7 +179,7 @@
   <h2 id="compare-heading" data-zh="Basic 和 Pro 有什么区别?">Basic or Pro?</h2>
   <p data-zh="Basic 免费提供本地识别, 开发词典和 iTerm2 方向键切换. Pro 增加项目词库和带状态的会话列表. 这些功能都无需 API 密钥.">Basic includes on-device dictation, a developer dictionary and iTerm2 navigation. Pro adds project dictionaries and a session list with status. All of these work without an API key.</p>
   <table aria-labelledby="compare-heading">
-   <thead><tr><th scope="col" data-zh="功能">Feature</th><th scope="col">Basic<small data-zh="免费开源">Free, open source</small></th><th scope="col">Pro<small data-zh="Mac 软件授权">Mac software license</small><small><span data-zh="早鸟价">Early bird</span> <b data-zh="¥29.90">US$9.90</b></small></th></tr></thead>
+   <thead><tr><th scope="col" data-zh="功能">Feature</th><th scope="col">Basic<small data-zh="免费开源 (MIT)">Free, open source (MIT)</small></th><th scope="col">Pro<small data-zh="内测中">Private testing</small><small><a href="#pricing" data-zh="早鸟价 ↓">Pricing ↓</a></small></th></tr></thead>
    <tbody>
     <tr><th scope="row" data-zh="本地识别和内置开发词典">On-device dictation and built-in developer vocabulary</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="用遥控器检查、编辑和发送指令">Review, edit and send from the remote</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
@@ -194,7 +194,24 @@
     <tr><th scope="row" data-zh="长按 OK 打开 iTerm2 会话列表和状态预览">Hold OK for the iTerm2 Session Switcher and status</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
    </tbody>
   </table>
-  <p class="terms" data-zh="Pro 仍在内测, 暂未开放购买. 早鸟价仅含软件授权, 不含遥控器. 一次买断, 可用于两台 Mac, 含一年更新. 已获授权的版本可永久使用. Pro 的云端功能需自备密钥, 服务商可能另行收费. Basic 已按 MIT 许可开源, 可自行编译.">Pro is in private testing and is not yet for sale. The early bird price covers the app only. No remote is included. Pay once for two Macs and one year of updates. You can keep using covered versions indefinitely. Cloud features require your own API key. Provider fees may apply. Basic is available to build from source under the MIT License.</p>
+  <div id="pricing">
+   <div>
+    <h3 data-zh="Pro 早鸟价">Pro early bird pricing</h3>
+    <p class="price"><b data-zh="¥29.90">US$9.90</b> <span data-zh="国内">International</span></p>
+    <p data-zh="海外 US$9.90">China ¥29.90</p>
+   </div>
+   <div>
+    <h3 data-zh="Pro 仍在内测, 暂未开放购买.">Pro is in private testing. Sales haven’t opened.</h3>
+    <p data-zh="受邀用户验证邮箱后可免费试用 7 天, 无需绑卡. 试用到期自动回到 Basic, 不会扣费.">Invited testers get 7 days free after email verification. No card is required. After the trial, the app returns to Basic at no charge.</p>
+    <p data-zh="一次买断, 可同时用于两台 Mac, 含一年更新, 不自动续费. 已获授权的版本可永久使用. 价格仅含软件, 需自备兼容的遥控器.">Pay once for two Macs and one year of updates. Keep using covered versions indefinitely. No automatic renewal. The price covers software only. Bring your own compatible remote.</p>
+    <p data-zh="开放购买后, Paddle 会在结账时显示适用税费和最终金额. 可选的云端功能需自备 API 密钥, 服务商可能另行收费.">When sales open, Paddle will show applicable taxes and the final price at checkout. Optional cloud features require your own API key and may incur provider fees.</p>
+    <div class="policies">
+     <a data-local href="terms/" data-zh="服务条款">Terms of Service</a>
+     <a data-local href="refund/" data-zh="退款政策">Refund Policy</a>
+     <a data-local href="privacy/" data-zh="隐私政策">Privacy Policy</a>
+    </div>
+   </div>
+  </div>
  </section>
  <section id="privacy" aria-labelledby="privacy-heading">
   <div class="wrap section faq">
@@ -227,12 +244,34 @@
 </main>
 <footer>
  <div class="wrap">
-  <a href="#top" class="brand"><img src="assets/logo.png" alt="" width="42" height="42">RemoteTalk</a>
-  <a data-local href="privacy/" data-zh="隐私政策">Privacy</a>
-  <a data-local href="terms/" data-zh="服务条款">Terms</a>
-  <a href="mailto:support@remotetalkapp.com" class="contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>support@remotetalkapp.com</a>
-  <a href="https://github.com/RemoteTalkApp/RemoteTalk/issues" data-zh="提供反馈 ↗">Send feedback ↗</a>
-  <a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a>
+  <div class="footer-links">
+   <div>
+    <a href="#top" data-local class="brand"><img src="assets/logo.png" alt="" width="42" height="42">RemoteTalk</a>
+    <a href="mailto:support@remotetalkapp.com">support@remotetalkapp.com</a>
+   </div>
+   <div>
+    <h3 data-zh="产品">Product</h3>
+    <a data-local href="#app" data-zh="功能">Features</a>
+    <a data-local href="#editions" data-zh="版本对比">Basic vs Pro</a>
+    <a data-local href="#pricing" data-zh="价格与授权">Pricing &amp; licensing</a>
+   </div>
+   <div>
+    <h3 data-zh="资源">Resources</h3>
+    <a id="guide" href="https://github.com/RemoteTalkApp/RemoteTalk/blob/main/README.md" data-zh="使用文档">Documentation</a>
+    <a href="https://github.com/RemoteTalkApp/RemoteTalk">GitHub ↗</a>
+    <a href="https://github.com/RemoteTalkApp/RemoteTalk/issues" data-zh="提供反馈 ↗">Send feedback ↗</a>
+   </div>
+   <div>
+    <h3 data-zh="政策与条款">Legal</h3>
+    <a data-local href="privacy/" data-zh="隐私政策">Privacy Policy</a>
+    <a data-local href="terms/" data-zh="服务条款">Terms of Service</a>
+    <a data-local href="refund/" data-zh="退款政策">Refund Policy</a>
+   </div>
+  </div>
+  <div class="copyright">
+   <span data-zh="© 2026 RemoteTalk. 保留所有权利.">© 2026 RemoteTalk. All rights reserved.</span>
+   <a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a>
+  </div>
  </div>
 </footer>
 </body>

@@ -78,6 +78,9 @@ function localize(locale) {
   for (const link of document.querySelectorAll('a[data-local]')) {
     link.search = zh ? '?lang=zh' : '';
   }
+  const guide = document.querySelector('#guide');
+  if (guide) guide.href = 'https://github.com/RemoteTalkApp/RemoteTalk/blob/main/' +
+    (zh ? 'README.zh-CN.md' : 'README.md');
   if (!players.length) return;
   document.querySelector('#build').href = 'https://github.com/RemoteTalkApp/RemoteTalk' +
     (zh ? '/blob/main/README.zh-CN.md#编译和运行' : '#build-and-run');
