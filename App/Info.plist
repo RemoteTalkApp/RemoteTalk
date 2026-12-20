@@ -6,8 +6,8 @@
 <key>CFBundleIconFile</key><string>RemoteTalk.icns</string>
 <key>CFBundleExecutable</key><string>RemoteTalk</string>
 <key>CFBundleDevelopmentRegion</key><string>en</string>
-<key>CFBundleVersion</key><string>37</string>
-<key>CFBundleShortVersionString</key><string>0.5.15</string>
+<key>CFBundleVersion</key><string>40</string>
+<key>CFBundleShortVersionString</key><string>0.5.16</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><true/>

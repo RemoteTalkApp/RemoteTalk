@@ -39,7 +39,7 @@ final class Session: ObservableObject {
     private var retry: Task<Void, Never>?
     private let keys = VoiceKey()
     private let remote = RemoteManager()
-    private var target: Terminal?
+    private var target: DraftTarget?
     private var accepted = false
     var reveal: (() -> Void)?
 
@@ -127,6 +127,11 @@ final class Session: ObservableObject {
         checkKeys()
     }
 
+    func frontAppChanged(to pid: pid_t?) {
+        if let target, target.terminal.pid != pid { self.target = nil }
+        checkKeys()
+    }
+
     func checkKeys() {
         retry?.cancel()
         trusted = AXIsProcessTrusted()
@@ -187,7 +192,7 @@ final class Session: ObservableObject {
             return
         }
         accepted = true
-        target = Terminal.focused()
+        target = Terminal.focused().map(DraftTarget.init)
         message = InterfaceMessage("松开语音键后开始识别", "Release the voice button to transcribe.")
     }
 
@@ -261,7 +266,7 @@ final class Session: ObservableObject {
                 guard let draft = Draft.local(output) else { throw VoiceError("没有识别出文字, 请再试一次", "No text recognized. Try again.") }
                 lastDraft = draft
                 history.add(id: id, transcript: output, draft: draft, audio: pcm)
-                if target?.typeDraft(draft) == true {
+                if target?.destination?.typeDraft(draft) == true {
                     message = canSendWithOK
                         ? InterfaceMessage("请在终端检查文字, 按 OK 发送", "Review in the terminal, then press OK to send.")
                         : InterfaceMessage("请在终端检查文字, 按回车发送", "Review in the terminal, then press Return to send.")
@@ -307,7 +312,7 @@ private struct ReplayControls: View {
     }
 }
 
-private extension NSImage {
+extension NSImage {
     // Load the artwork directly to avoid the system icon frame at menu-bar size.
     static let remoteTalkLogo: NSImage = Bundle.main.url(forResource: "RemoteTalk", withExtension: "icns")
         .flatMap { NSImage(contentsOf: $0) } ?? NSApp.applicationIconImage
@@ -327,10 +332,7 @@ struct ControlPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 10) {
-                // The macOS icon canvas includes a transparent margin around the mark.
-                Image(nsImage: NSImage.remoteTalkLogo)
-                    .resizable().frame(width: 52, height: 52).padding(-5)
-                    .accessibilityHidden(true)
+                BuildInfoButton(language: language)
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 8) {
                         Text("RemoteTalk").font(.title2.weight(.semibold)).fixedSize()
@@ -503,7 +505,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         panel.level = .floating
         panel.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
         panel.isReleasedWhenClosed = false
-        panel.title = "RemoteTalk"
+        panel.title = BuildInfo.current.title
         panel.center()
         session.reveal = { [weak self] in self?.show() }
         session.showHistory = { [weak self] in self?.openHistory() }
@@ -545,7 +547,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     @objc private func frontAppChanged(_ notification: Notification) {
-        session.checkKeys()
+        let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+        session.frontAppChanged(to: app?.processIdentifier)
     }
 
     @objc private func didWake(_ notification: Notification) {

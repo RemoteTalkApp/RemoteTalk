@@ -60,6 +60,8 @@ open .build/RemoteTalk.app
 
 The tests use simulated inputs and need no remote or API key. For everyday use, quit RemoteTalk and copy the app to your Applications folder before granting permissions. Run only one copy at a time.
 
+Click the RemoteTalk logo in the top left and choose **Copy version info** for the version, build number and Git revision. You can also run `.build/RemoteTalk.app/Contents/MacOS/RemoteTalk --version`. A `-modified` suffix indicates local changes at build time. Builds without Git metadata show `unknown`.
+
 ## Your first prompt
 
 1. Pair the remote in **System Settings > Bluetooth**. For the RC001, hold **Home + Menu** and look for `MI RC`.
@@ -83,7 +85,7 @@ The tests use simulated inputs and need no remote or API key. For everyday use, 
 | Space | Menu | Mute |
 | Submit (Return) | OK | Center |
 
-In iTerm2, each hold switches once. Set **Buttons > iTerm2 hold duration** (default 600 ms) to **Off** to restore repeating arrows. When you switch with the remote during recording or transcription, the draft stays in RemoteTalk even if you switch back.
+In iTerm2, each hold switches once. Set **Buttons > iTerm2 hold duration** (default 600 ms) to **Off** to restore repeating arrows. When you switch with the remote during recording or transcription, the draft stays in RemoteTalk even if you switch back. Detected focus changes from the keyboard or mouse also stop automatic insertion. Check the active pane before pressing OK.
 
 Open **Buttons** to change the mappings. Choose **Native** to keep a button’s original action. On Xiaomi, the volume buttons move the cursor up and down by default.
 
@@ -107,7 +109,14 @@ This repository contains **Basic**. [Watch the Basic demo (32s)](https://remotet
 
 Suppose the draft says `Open Cloud Code before lunch`. Change `Cloud Code` to `Claude Code` in iTerm2 and submit. With **Learn**, **CLI edits** and the CLI’s submit hook enabled, Pro can suggest that pair for review. Choose **Remember** or **Ignore**.
 
-The hook is a local command the CLI runs when you submit a prompt. After inserting a draft, Pro checks only the next submission from the same pane and stops waiting after three minutes. It keeps short word pairs and context cues locally. This comparison sends no edits to an AI service. Basic requires no hooks.
+The hook is a local command the CLI runs when you submit a prompt. After inserting a draft, Pro checks only the next submission from the same pane and stops waiting after three minutes. It keeps short word pairs and context cues locally. This comparison sends no edits to an AI service. Turn off **CLI edits** to pause comparisons. Remove the hook from the CLI configuration to stop running the command. Basic requires no hooks.
+
+### Moving from a source build to the Pro pilot
+
+1. The source build has no trial or automatic updater. Once invited, note your button mappings and release delay, then **Quit** Basic. Keep the old build as a backup. Run only one copy at a time.
+2. Install the official app following the invitation. In Basic, check the language, remote and buttons. Grant permissions again if macOS asks. Dictate a short prompt and confirm that releasing the mic only inserts a draft.
+3. Choose **Upgrade to Pro** > **Free trial by email**. Request and enter the six-digit code. The seven days begin on verification. No card or API key is needed. Try a frequently misheard project name in Dictionary and hold OK in iTerm2 to see the session list.
+4. The same app returns to Basic at expiry. Project dictionaries remain saved and Pro rules pause. [Email support](mailto:support@remotetalkapp.com) with the build, macOS version, remote model, terminal, steps and expected vs. actual results. Omit prompts, recordings, keys, Bluetooth addresses and personal paths.
 
 ### How often did the project name come out right?
 

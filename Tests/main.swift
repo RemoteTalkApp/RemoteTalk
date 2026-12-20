@@ -9,6 +9,12 @@ func check(_ condition: @autoclosure () throws -> Bool, _ label: String) rethrow
     print("PASS", label)
 }
 
+let buildInfo = BuildInfo(["CFBundleShortVersionString": "1.2.3", "CFBundleVersion": "42",
+                           "RemoteTalkRevision": "aabbccddee-modified", "Path": "private"])
+check(buildInfo.description == "\(BuildInfo.edition) 1.2.3 (42) · Git aabbccddee-modified",
+      "support text identifies modified builds without including other metadata")
+check(BuildInfo([:]).revision == "unknown", "builds without Git metadata do not invent a revision")
+
 check(InterfaceLanguage.resolve(nil) == .english &&
       InterfaceLanguage.resolve("invalid") == .english,
       "default the interface to English without a valid saved language")
@@ -619,6 +625,25 @@ final class NavigationTestTarget: SessionTarget {
         switches.append(direction)
         return true
     }
+}
+
+do {
+    let pane = NavigationTestTarget()
+    let draft = DraftFocus(pid: nil, stillFocused: pane.stillFocused)
+    draft.checkFocus()
+    check(draft.valid, "keep the draft bound while focus is unchanged")
+    pane.focused = false
+    let deadline = Date(timeIntervalSinceNow: 1)
+    while draft.valid && Date() < deadline {
+        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02))
+    }
+    pane.focused = true
+    draft.checkFocus()
+    check(!draft.valid, "returning to a pane cannot rearm a pending draft")
+    let next = DraftFocus(pid: nil, stillFocused: pane.stillFocused)
+    check(next.valid, "the next recording gets its own destination")
+    next.invalidate()
+    check(!next.valid, "a focus event cancels insertion even between focus checks")
 }
 
 do {

@@ -60,7 +60,9 @@ struct Terminal {
     func typeDraft(_ text: String) -> Bool {
         guard stillFocused() else { return false }
         // Use Unicode keyboard events. No clipboard replacement or synthetic Return.
-        for character in text {
+        for (index, character) in text.enumerated() {
+            // A long draft may outlast a tab or pane change inside this process.
+            if index > 0 && index.isMultiple(of: 16) && !stillFocused() { return false }
             let units = Array(String(character).utf16)
             guard units.count <= 20, NSWorkspace.shared.frontmostApplication?.processIdentifier == pid,
                   let down = CGEvent(keyboardEventSource: nil, virtualKey: 0, keyDown: true),
