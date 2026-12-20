@@ -110,7 +110,9 @@ final class SessionNavigation {
         holds[source] = DirectionHold(milliseconds: delay) { [weak self] long in
             guard let self, target.stillFocused() else { return }
             if long {
-                if target.navigate(direction) { self.onSwitch?() }
+                // An AX timeout does not prove that the tab or pane stayed put.
+                self.onSwitch?()
+                _ = target.navigate(direction)
             } else {
                 target.send(direction.edit)
             }

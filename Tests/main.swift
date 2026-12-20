@@ -705,12 +705,26 @@ check(OnDevice.context.contains("方向键") && OnDevice.context.contains("方�
 final class NavigationTestTarget: SessionTarget {
     var focused = true
     var taps: [Terminal.Edit] = []
+    var navigationSucceeded = true
     var switches: [RemoteDirection] = []
     func stillFocused() -> Bool { focused }
     func send(_ edit: Terminal.Edit) { taps.append(edit) }
     func navigate(_ direction: RemoteDirection) -> Bool {
         switches.append(direction)
-        return true
+        return navigationSucceeded
+    }
+}
+
+do {
+    for limit in [0, 1, 3, 16, 17, 20] {
+        let draft = "编译🧑‍💻abcdefghijklmnopq"
+        var typed = ""
+        let delivered = Terminal.deliverDraft(draft, stillFocused: { typed.count < limit }) {
+            typed.append($0)
+            return true
+        }
+        check(typed == String(draft.prefix(limit)) && delivered == (limit >= draft.count),
+              "stop before the next character when a same-process pane changes after \(limit) characters")
     }
 }
 
@@ -799,5 +813,13 @@ do {
             nav.input(key, down: false)
         }
         check(target.switches == [.right, .left, .up, .down] && target.taps.isEmpty, "holds navigate both panes without cursor input")
+        draftTarget = target
+        target.navigationSucceeded = false
+        nav.input(keys[3], down: true)
+        Thread.sleep(forTimeInterval: 0.06)
+        nav.input(keys[3], down: false)
+        check(draftTarget == nil && target.switches.count == 5,
+              "a navigation request with an uncertain result keeps the draft local")
+        target.navigationSucceeded = true
     }
 }

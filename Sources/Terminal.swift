@@ -58,11 +58,7 @@ struct Terminal {
     }
 
     func typeDraft(_ text: String) -> Bool {
-        guard stillFocused() else { return false }
-        // Use Unicode keyboard events. No clipboard replacement or synthetic Return.
-        for (index, character) in text.enumerated() {
-            // A long draft may outlast a tab or pane change inside this process.
-            if index > 0 && index.isMultiple(of: 16) && !stillFocused() { return false }
+        Self.deliverDraft(text, stillFocused: stillFocused) { character in
             let units = Array(String(character).utf16)
             guard units.count <= 20, NSWorkspace.shared.frontmostApplication?.processIdentifier == pid,
                   let down = CGEvent(keyboardEventSource: nil, virtualKey: 0, keyDown: true),
@@ -73,6 +69,14 @@ struct Terminal {
             up.keyboardSetUnicodeString(stringLength: units.count, unicodeString: units)
             down.postToPid(pid)
             up.postToPid(pid)
+            return true
+        }
+    }
+
+    static func deliverDraft(_ text: String, stillFocused: () -> Bool, emit: (Character) -> Bool) -> Bool {
+        // Tabs and panes share a PID. Check the original AX destination for every character.
+        for character in text {
+            guard stillFocused(), emit(character) else { return false }
         }
         return true
     }
