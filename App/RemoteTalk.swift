@@ -437,7 +437,9 @@ struct ControlPanel: View {
                 Spacer()
                 Button(language.text("按键设置", "Buttons")) { showButtons = true }
                     .disabled(session.busy || session.recording)
-                    .sheet(isPresented: $showButtons) { ButtonSettingsEditor(session: session) }
+                    .sheet(isPresented: $showButtons, onDismiss: session.stopButtonTest) {
+                        ButtonSettingsEditor(session: session)
+                    }
             }
             VStack(alignment: .leading, spacing: 10) {
                 HStack {

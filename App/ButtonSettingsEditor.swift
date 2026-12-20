@@ -162,6 +162,12 @@ struct ButtonSettingsEditor: View {
         }.padding(.vertical, 4)
     }
 
+    private func close() {
+        // macOS can defer sheet disappearance while the terminal has focus.
+        session.stopButtonTest()
+        dismiss()
+    }
+
     private var footer: some View {
         HStack {
             Button {
@@ -179,12 +185,12 @@ struct ButtonSettingsEditor: View {
                 for button in profile.editableButtons { draft[button] = defaults[button] }
                 holdDelay = SessionNavigation.defaultDelay
             }.disabled(profile == .generic)
-            Button(language.text("取消", "Cancel")) { dismiss() }.keyboardShortcut(.cancelAction)
+            Button(language.text("取消", "Cancel")) { close() }.keyboardShortcut(.cancelAction)
             Button(language.text("保存", "Save")) {
                 do {
                     try session.saveButtons(draft)
                     session.saveNavigationDelay(holdDelay)
-                    dismiss()
+                    close()
                 } catch { saveError = InterfaceMessage(error: error) }
             }.keyboardShortcut(.defaultAction).disabled(session.buttonError != nil || profile == .generic)
         }
@@ -216,7 +222,6 @@ struct ButtonSettingsEditor: View {
             testFailed = false
         }
         .onReceive(session.$testKey) { key in if let key { selected = key } }
-        .onDisappear { session.stopButtonTest() }
         .alert(language.text("无法启动按键测试", "Cannot start key test"), isPresented: $testFailed) {
             Button("OK") {}
         } message: {
