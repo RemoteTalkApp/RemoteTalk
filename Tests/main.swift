@@ -331,6 +331,11 @@ let testClip = Data(count: 32000)
 let testPlayer = try AVAudioPlayer(data: RemoteWAV.encode(testClip))
 check(testPlayer.numberOfChannels == 1 && abs(testPlayer.duration - 1) < 0.001,
       "system player decodes one second without recognition padding")
+check(LocalEngine.finishedText("上一个 Session ，然后执行 swift test 。", timedOut: false) ==
+      "上一个 Session，然后执行 swift test。", "fast speech fixes spacing before Chinese punctuation only")
+check(LocalEngine.finishedText("   ", timedOut: false) == nil &&
+      LocalEngine.finishedText("remove the tests", timedOut: true) == nil,
+      "empty or timed out fast speech cannot become a partial command")
 let punctuationRequest = OnDevice.request(locale: Locale(identifier: "zh-CN"), terms: [], model: nil)
 check(punctuationRequest.requiresOnDeviceRecognition && punctuationRequest.addsPunctuation,
       "request Apple punctuation without cloud recognition")

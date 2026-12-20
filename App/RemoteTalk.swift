@@ -15,6 +15,7 @@ final class Session: ObservableObject {
     var frameBytes: Int? { remote.capabilities?.frameBytes }
     @Published var message = InterfaceMessage("按住语音键说话, 松开后查看文字", "Hold the voice button to speak. Release to see the draft.")
     let developerModel = LocalSpeechModel()
+    @Published var localEngine = LocalEngine.vocabulary
     @Published var lastDraft = ""
     @Published var recording = false
     @Published var busy = false
@@ -216,7 +217,8 @@ final class Session: ObservableObject {
     private func recognize(_ pcm: Data) async throws -> String {
         let model = developerModel.modelForRequest()
         defer { withExtendedLifetime(model) {} }
-        return try await OnDevice().recognize(pcm, model: model?.configuration)
+        return try await OnDevice().recognize(pcm, engine: localEngine, onFallback: { self.localEngine = .fallback },
+                                              model: model?.configuration)
     }
 
     // A retry only creates a comparison. It never types into the terminal.
@@ -464,8 +466,9 @@ struct ControlPanel: View {
             }
             HStack {
                 let speechName = language.speechName(OnDevice.localLocale)
-                LocalSpeechStatus(model: session.developerModel, language: language, speechName: speechName)
+                LocalSpeechStatus(engine: $session.localEngine, model: session.developerModel, language: language, speechName: speechName)
                     .font(.caption).foregroundStyle(.secondary)
+                    .disabled(session.recording || session.busy)
                 Spacer()
                 Button(language.text("退出", "Quit")) { NSApp.terminate(nil) }
             }
