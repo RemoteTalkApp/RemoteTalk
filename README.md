@@ -6,23 +6,32 @@
 
 <p align="center">
   <strong>Talk to your terminal</strong><br>
-  An open-source Mac app for dictating prompts to Codex CLI and Claude Code
+  Free, open-source voice input for Codex CLI and Claude Code on macOS
 </p>
 
 <p align="center">
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="https://remotetalkapp.com/">Website</a> ·
-  <a href="https://remotetalkapp.com/#demo">Watch the 32-second Basic demo</a> ·
-  <a href="#build-and-run">Build and run</a> · <a href="LICENSE">MIT</a>
+  <a href="#build-and-run">Build and run</a> ·
+  <a href="https://remotetalkapp.com/#demo">Watch Basic (32s)</a> ·
+  <a href="#basic-vs-pro">Basic vs Pro</a> ·
+  <a href="https://remotetalkapp.com/">Website</a> · <a href="LICENSE">MIT</a>
 </p>
 
-Bring your own compatible Bluetooth voice remote. Hold the mic button and say **“Fix the login timeout and rerun the tests.”** Release the button. Your words appear in the terminal, ready to edit. Press **OK** when you want to send them.
+Hold the mic button on your Bluetooth remote and say **“Fix the login timeout and rerun the tests.”** Release to see the draft in your terminal. Edit it there, then press **OK** to send.
 
-RemoteTalk is a Swift menu bar app. It receives audio directly from a compatible remote, so you can keep your usual input method and microphone. On-device dictation works without a RemoteTalk account, API key or virtual audio driver.
+While Codex runs the tests, hold **Right** to switch to the next iTerm2 tab or **Down** to switch to the next pane in the current tab. Both shortcuts are free in Basic.
 
 <p align="center">
-  <img src="assets/basic-en.png" width="500" alt="RemoteTalk Basic showing a draft, local speech recognition and remote button controls">
+  <a href="https://remotetalkapp.com/#demo"><img src="assets/basic-en.png" width="500" alt="RemoteTalk Basic on macOS with a draft ready for review. Watch the Basic demo."></a>
 </p>
+
+RemoteTalk is a Mac menu bar app. Bring your own [compatible voice remote](#what-you-need). You can keep your usual input method and microphone. Basic runs on your Mac without a RemoteTalk account, API key or virtual audio driver.
+
+## What you get in Basic
+
+- **Dictate technical prompts.** Apple’s on-device recognition uses a [built-in vocabulary](Sources/DeveloperVocabulary.swift) of 340 English–Chinese term pairs, including *pull request* and *connection pool*. Basic requests automatic punctuation and adjusts spacing in mixed Chinese and English text.
+- **Edit and switch sessions.** Tap the D-pad to move the cursor. Hold it to switch tabs or panes in iTerm2. You can [remap the buttons](#edit-from-the-remote) to suit your workflow.
+- **Check a missed word.** Replay the last recording. With optional History and Keep Audio enabled, you can transcribe an earlier clip again and compare drafts.
 
 ## What you need
 
@@ -78,25 +87,58 @@ In iTerm2, each hold switches once. Set **Buttons > iTerm2 hold duration** (defa
 
 Open **Buttons** to change the mappings. Choose **Native** to keep a button’s original action. On Xiaomi, the volume buttons move the cursor up and down by default.
 
-Edit the current prompt directly in Basic. [Pro](https://remotetalkapp.com/#editions) lets you add dictionary rules to correct recurring mistakes automatically. Returning to Basic pauses corrections and keeps your rules on this Mac.
+## Basic vs Pro
+
+This repository contains **Basic**. [Watch the Basic demo (32s)](https://remotetalkapp.com/#demo) or [see Pro in action (43s)](https://remotetalkapp.com/#pro-demo).
+
+| Feature | Basic | Pro |
+| --- | :---: | :---: |
+| On-device dictation and 340 bilingual term pairs | Yes | Yes |
+| Remote editing, custom buttons, replay and optional history | Yes | Yes |
+| Hold arrows to switch iTerm2 tabs and panes | Yes | Yes |
+| Hold OK for an iTerm2 session list with per-pane status | — | Yes |
+| Project dictionaries, custom corrections and local learning | — | Yes |
+| Learn from edits in Codex CLI and Claude Code | — | Opt-in |
+| AI ASR, AI Cleanup and AI Suggestions | — | Optional, bring your own key |
+
+**Pro is in private testing.** Its project dictionaries and local learning work without an API key. Optional cloud features may incur provider fees. [Compare editions](https://remotetalkapp.com/#editions).
+
+### Learning from an edit in Pro
+
+Suppose the draft says `Open Cloud Code before lunch`. Change `Cloud Code` to `Claude Code` in iTerm2 and submit. With **Learn**, **CLI edits** and the CLI’s submit hook enabled, Pro can suggest that pair for review. Choose **Remember** or **Ignore**.
+
+The hook is a local command the CLI runs when you submit a prompt. After inserting a draft, Pro checks only the next submission from the same pane and stops waiting after three minutes. It keeps short word pairs and context cues locally. This comparison sends no edits to an AI service. Basic requires no hooks.
+
+### How often did the project name come out right?
+
+In one test prompt, Basic wrote `Run the test for pixel Forge`. With the project name and correction rules configured in advance, Pro wrote `Run the test for PixelForge`.
+
+| Exact project name in the final draft | Basic | Configured Pro |
+| --- | ---: | ---: |
+| English | 7 / 30 | 29 / 30 |
+| Mandarin | 16 / 30 | 26 / 30 |
+| **Total** | **23 / 60 (38.3%)** | **55 / 60 (91.7%)** |
+
+Both editions used identical synthetic audio and Apple’s on-device recognition. The test used no remote, cloud ASR or AI cleanup. We excluded 20 setup prompts and tested three new sentences for each of the same 20 names. We scored only exact names, including case and spacing. The test did not measure live dictation, full sentences, unseen names or unintended corrections.
+
+[Method and examples](https://remotetalkapp.com/#accuracy) · [All 80 prompts and results (CSV)](assets/project-names.csv)
 
 ## Where your audio goes
 
-- **On-Device Recognition** follows your Mac’s preferred language, independently of the interface language. Basic transcribes on your Mac and never uploads recordings. Install the relevant macOS dictation language pack if needed.
-- The **[built-in developer dictionary](Sources/DeveloperVocabulary.swift)** includes 340 English and Chinese pairs covering terms and common phrases such as pull request, connection pool and regression test. Basic prepares a custom Apple speech model on your Mac. While it builds or if unavailable, local recognition continues with common word hints. Apple supplies automatic punctuation. RemoteTalk can finish a longer clause-separated sentence with a period and correct a few common developer terms in context, such as “review this pool request” to “review this pull request”. History keeps the original transcript separate from the draft.
-- **[Pro](https://remotetalkapp.com/#editions)** adds personal corrections, project dictionaries and a visual iTerm2 Session Switcher with per-pane status. Hold OK in Pro to open it. Optional AI ASR, AI Cleanup and AI Suggestions require your own provider key and may incur fees. Older Basic builds may still offer cloud options.
-- **Replay** keeps the last clip in memory. **History** is off by default. Turn on **Keep Audio** in History to replay or retry recent clips. Quitting clears the session history and replay audio.
+- **Recognition stays on your Mac.** Basic follows your Mac’s preferred language independently of the app interface. Install the relevant dictation language pack if needed. While the custom speech model is being prepared or if it’s unavailable, recognition continues with common word hints.
+- **Drafts can differ from transcripts.** Basic uses nearby words to fix a few common developer terms, such as “review this pool request” → “review this pull request”. History lets you compare the original transcript with the draft.
+- **Replay and History stay in memory.** Replay keeps the latest clip. History is off by default. Quitting clears both.
 
-The app collects no usage statistics. Direct insertion uses keyboard events and leaves your clipboard untouched. Anything you submit to a coding agent is subject to that service’s policies.
+Basic collects no usage statistics and types directly without changing your clipboard. Once you submit the text, the coding agent’s own policies apply.
 
 ## Troubleshooting
 
 | Symptom | Try this |
 | --- | --- |
-| The remote is paired but stays disconnected | Wake it with an arrow key and click **Check Connection**. Use **Switch Remote** if the app is waiting for a different device. |
+| The remote is paired but stays disconnected | Basic retries temporary connection failures with the last working remote. Press an arrow to wake it, then click **Check Connection**. If you clicked **Switch Remote**, select a device manually. Check the batteries if it won’t wake. |
 | The draft appears only in RemoteTalk | Check Accessibility and keep the same terminal window focused through transcription. **Copy Draft** is available if focus changes. |
 | The last word is missing | Use **Replay** to check the recording. If the audio ends early, pause briefly before releasing the mic and try increasing **Wait after release**. |
-| Permissions stop working after a rebuild | Quit older copies and recheck macOS permissions. Local builds use ad hoc signing by default. To sign consistently, pass an identity from your keychain with `make SIGN_IDENTITY="Apple Development: Your Certificate Name"`. |
+| Permissions stop working after a rebuild | Quit older copies. If an enabled permission still fails, remove the old RemoteTalk entry from that permission list, add the copy you run, then reopen it. Local builds use ad hoc signing by default. To sign consistently, pass an identity from your keychain with `make SIGN_IDENTITY="Apple Development: Your Certificate Name"`. |
 
 ## Explore the code
 
