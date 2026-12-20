@@ -360,6 +360,54 @@ for phrase in ["我在海边捡到了贝壳", "把它放到贝壳里面", "切�
                "查看 sessionStorage", "把 Python 切换到虚拟环境", "session_id = '123'"] {
     check(Draft.local(phrase) == phrase, "preserve ambiguous speech and code")
 }
+// Mixed dictation. Preserve the words outside a high-confidence term.
+let developerDrafts = [
+    ("帮我检查给 tab 仓库的 Docker 配置", "帮我检查 GitHub 仓库的 Docker 配置"),
+    ("看一下 PostgreSQL 的连接池有没有内存泄漏", "看一下 PostgreSQL 的连接池有没有内存泄漏"),
+    ("把塞省切换功能放到 Basic 和 por 里面", "把 Session 切换功能放到 Basic 和 Pro 里面"),
+    ("用 Clack code 的检查一下，code 是刚才提交代码。", "用 Claude Code 的检查一下，code 是刚才提交代码。"),
+    ("检查 PPT 是否过期，然后重启了地址服务。", "检查 PPT 是否过期，然后重启了地址服务。"),
+    ("帮我检查 get up 仓库的 do 可配置。", "帮我检查 GitHub 仓库的 Docker 配置。"),
+    ("看一下 Postgressircle 的连接尺有没有内存泄露。", "看一下 PostgreSQL 的连接池有没有内存泄露。"),
+    ("把 Seshon 切换功能放到 bashic 和 Paul 里面。", "把 Session 切换功能放到 Basic 和 Pro 里面。"),
+    ("用 clocod 检查一下 codex 刚才提交的代码。", "用 Claude Code 检查一下 Codex 刚才提交的代码。"),
+    ("检查 APIK 是否过期，然后重启 retit 服务。", "检查 API Key 是否过期，然后重启 Redis 服务。")
+]
+for (heard, expected) in developerDrafts {
+    check(Draft.local(heard) == expected, "repair mixed dictation: \(heard)")
+    check(Draft.local(expected) == expected, "repeated local formatting is stable")
+}
+for (heard, expected) in [
+    ("检查 Gathop 仓库", "检查 GitHub 仓库"),
+    ("在 gidlap 创建项目", "在 GitLab 创建项目"),
+    ("交给 cloccode 修复", "交给 Claude Code 修复"),
+    ("同步 Githbu 代码库", "同步 GitHub 代码库"),
+    ("查看 Gitlba 仓库", "查看 GitLab 仓库"),
+    ("请切换到下一个 Sesion", "请切换到下一个 Session"),
+    ("赛声切换功能", "Session 切换功能"),
+    ("检查多克容器", "检查 Docker 容器"),
+    ("Inspect the Doker image.", "Inspect the Docker image."),
+    ("Rotate the API kee before it expires.", "Rotate the API Key before it expires."),
+    ("检查 PostgresQL 的连接池", "检查 PostgreSQL 的连接池"),
+    ("重启 Redsi 服务", "重启 Redis 服务")
+] {
+    check(Draft.local(heard) == expected, "recover a technical name with a nearby cue: \(heard)")
+}
+for phrase in [
+    "给 tab 换个颜色", "get up early", "Git 仓库", "检查 Git 仓库", "检查 GitHubEnterprise 仓库",
+    "打开 GithbuRepo", "检查 GitLub 仓库", "重启 RedsiService", "APIKexpires",
+    "查看 Dockers 容器", "重启 Redist 服务", "用 Cloud Code 检查代码", "用 codec 检查代码",
+    "这是 Seshon 切换, 不是 Session 切换", "设置 DokerImage 标签", "给 Paul 打电话", "我和 Paul 里面只有他懂编程", "把照片放到 Basic 和 Paul 里面",
+    "Session 切换完成后通知 Paul", "这个人叫 Seshon", "APIK 是项目名", "检查 API 是否过期",
+    "检查 PPT 是否过期", "重启地址服务", "重启 Reddit 服务", "检查 code 刚才提交的代码",
+    "请保留 APIK 的拼写", "我说的是 Seshon 切换, 不是 Session 切换", "检查 'get up 仓库' 的拼写",
+    "git commit -m '检查 get up 仓库'", "查看 /var/getup 仓库", "检查 get-up 仓库",
+    "重启 retit.service", "检查 APIK.json 是否过期", "Restart the editor service.",
+    "Open a Git repository.", "Switch to the next section.", "检查很多可配置选项"
+] {
+    check(Draft.local(phrase) == phrase, "do not guess ambiguous names or edit code: \(phrase)")
+}
+check(Draft.formatted("检查 get up 仓库") == "检查 get up 仓库", "keep cloud ASR independent of local repairs")
 let mixedPhrases = DeveloperVocabulary.phrases(for: Locale(identifier: "zh-CN"), prioritizing: ["MyProject"])
 check(["Basic", "Pro", "Session", "切换 Session", "Session 切换", "Basic 版", "Python"].allSatisfy {
     OnDevice.hints([], chinese: true).contains($0) && mixedPhrases.contains($0)
