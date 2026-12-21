@@ -1,0 +1,48 @@
+.guide-hero{overflow:clip;background:radial-gradient(ellipse at 80% 52%,#103932,transparent 52%),var(--ink);color:var(--paper)}
+.guide-hero .split{padding-block:clamp(40px,5.5vw,80px) clamp(52px,7vw,100px);grid-template-columns:1.12fr 1fr;gap:6%}
+.guide-hero h1{font-size:clamp(44px,5vw,70px);line-height:1.02;letter-spacing:-.05em;text-wrap:balance}
+.guide-hero p{font-size:clamp(18px,1.5vw,21px);color:#c0d6d6;max-width:49ch;margin:22px 0 28px;line-height:1.5}
+.guide-hero .workflow{aspect-ratio:auto}
+.guide-hero .terminal{width:100%;font-size:3.6cqw}
+.guide-hero .screen{padding:6cqw}
+.guide-hero .titlebar{font-size:3cqw}
+.guide-hero .reason{font-size:3.2cqw;margin-top:2cqw}
+.guide-hero .with-phone{aspect-ratio:1.22}
+.guide-hero .with-phone .terminal{width:86%}
+.guide-hero .with-phone .handset{width:52%}
+.guide-hero .with-phone .screen{padding-bottom:13cqw}
+.guide-hero .with-phone .prompt{width:50%}
+.guide-hero figure{width:100%}
+.guide-hero figcaption{color:#adc4c4;text-align:center}
+.guide-hero video{border-radius:15px;background:var(--ink)}
+.guide-body{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:9%;align-items:start}
+.guide-body h2{font-size:clamp(30px,3.3vw,42px)}
+.guide-body section+section{margin-top:40px;border-top:1px solid var(--line);padding-top:40px}
+.guide-body p{color:var(--soft);line-height:1.65;text-wrap:pretty}
+.guide-body p+p{margin-top:18px}
+.guide-body strong{color:var(--ink)}
+.guide-body a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.guide-body a:hover{color:var(--ink)}
+.guide-body aside h2{font-size:23px;margin-bottom:12px}
+.guide-body aside a{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500;padding-block:15px}
+.guide-body aside a:after{content:"→"}
+.guide-body code{font: .93em var(--mono)}
+.guide-body table{margin:0 0 22px;table-layout:auto}
+.guide-body th:first-child{width:31%}
+.guide-body thead th{font-size:1em}
+.guide-body tr>:last-child{background:transparent}
+.guide-body th,.guide-body td{padding:12px 6px;text-align:left;border-bottom:1px solid var(--line)}
+@media(max-width:910px){
+ .guide-hero .split,.guide-body{grid-template-columns:minmax(0,1fr);gap:40px;max-width:640px}
+ .guide-hero .workflow,.guide-hero figure{width:100%;max-width:470px;margin:0 auto}
+}
+@media(max-width:480px){
+ .guide-hero h1{font-size:clamp(36px,10vw,44px)}
+ .guide-hero p{font-size:17px}
+ .guide-hero .platform{font-size:13px}
+ .guide-body .steps h3{font-size:20px}
+ .guide-body table{font-size:14px}
+ .guide-body td,.guide-body th{padding:10px 3px;overflow-wrap:anywhere}
+}
+.guide-hero .primary{display:inline-flex;gap:14px}
+.guide-body section>p a{font-weight:500}

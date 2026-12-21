@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bluetooth voice remotes for coding on Mac | RemoteTalk</title>
+<meta name="description" content="Set up a Xiaomi RC001 or Chromecast G9N9N Bluetooth voice remote on macOS for push-to-talk dictation, cursor control and iTerm2 navigation.">
+<link rel="canonical" href="https://remotetalkapp.com/bluetooth-voice-remote/">
+<meta property="og:url" content="https://remotetalkapp.com/bluetooth-voice-remote/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bluetooth voice remotes for coding on Mac">
+<meta property="og:description" content="Set up a Xiaomi RC001 or Chromecast G9N9N Bluetooth voice remote on macOS for push-to-talk dictation, cursor control and iTerm2 navigation.">
+<meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=cde23df5fc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#030e13">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../style.css?v=ec37db7f3b">
+<link rel="stylesheet" href="../assets/guides.css?v=28f7dc488e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Code with a TV remote",
+  "description": "Set up a Xiaomi RC001 or Chromecast G9N9N Bluetooth voice remote on macOS for push-to-talk dictation, cursor control and iTerm2 navigation.",
+  "url": "https://remotetalkapp.com/bluetooth-voice-remote/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://remotetalkapp.com/#website",
+    "name": "RemoteTalk",
+    "url": "https://remotetalkapp.com/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "RemoteTalk",
+    "url": "https://remotetalkapp.com/"
+  }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header id="top">
+ <nav class="wrap">
+  <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="44" height="44">RemoteTalk</a>
+  <a href="../#guides">All guides</a>
+ </nav>
+</header>
+<main id="main">
+ <div class="guide-hero">
+  <div class="wrap split">
+   <div>
+    <div class="platform">macOS 14+ · Apple silicon</div>
+    <h1>Code with a <span>TV remote</span></h1>
+    <p>Hold the mic to dictate to Claude Code or Codex CLI. Use the D-pad to edit the draft, then press the center button to send. We tested the Xiaomi Bluetooth Remote 2 and Chromecast Voice Remote.</p>
+    <a class="primary" href="https://github.com/RemoteTalkApp/RemoteTalk/releases/latest">Get RemoteTalk Basic <span aria-hidden="true">↗</span></a>
+   </div>
+   <figure>
+    <video aria-label="RemoteTalk Basic demo using a Bluetooth voice remote" controls playsinline preload="none" poster="../assets/poster-en.jpg" src="../assets/demo-en.mp4"></video>
+    <figcaption>RemoteTalk Basic · Bluetooth remote demo · 32 seconds</figcaption>
+   </figure>
+  </div>
+ </div>
+ <div class="wrap section guide-body">
+  <article>
+   <section>
+    <h2>Connect a remote to your Mac</h2>
+    <ol class="steps">
+     <li><h3>Check the model</h3><p>Look for <strong>RC001</strong> on the Xiaomi Bluetooth Remote 2 or <strong>G9N9N</strong> on the Chromecast Voice Remote. A working D-pad alone doesn’t establish microphone compatibility. You can also <a href="../phone-remote/">start with your phone</a>.</p></li>
+     <li><h3>Pair over Bluetooth</h3><p>Open System Settings → Bluetooth. On the RC001, hold Home and Menu together and select <code>MI RC</code>. For the Chromecast remote, put it in pairing mode and select it on the Mac.</p></li>
+     <li><h3>Check the menu bar</h3><p>Open RemoteTalk, allow Bluetooth and select the remote. Wait for <strong>Ready for push-to-talk</strong>. Grant Accessibility for typing, Speech Recognition for local dictation and Input Monitoring for editing and navigation shortcuts.</p></li>
+     <li><h3>Try the mic</h3><p>Focus an interactive coding prompt in iTerm2. Hold the mic, speak for under 60 seconds and release. Review your draft before pressing the center button. In a shell, that button can run a command.</p></li>
+    </ol>
+   </section>
+   <section>
+    <h2>Default button mappings</h2>
+    <table aria-label="Default remote controls">
+     <thead><tr><th scope="col">Action</th><th scope="col">Xiaomi RC001</th><th scope="col">Chromecast G9N9N</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Move cursor</th><td>Tap D-pad</td><td>Tap D-pad</td></tr>
+      <tr><th scope="row">Delete</th><td>Back</td><td>Back</td></tr>
+      <tr><th scope="row">New line</th><td>Home</td><td>Home</td></tr>
+      <tr><th scope="row">Space</th><td>Menu</td><td>Mute</td></tr>
+      <tr><th scope="row">Submit</th><td>OK</td><td>Center</td></tr>
+     </tbody>
+    </table>
+    <p>Open <strong>Buttons</strong> in RemoteTalk to inspect or remap keys. Use <strong>Test keys</strong> to see which button registers, then turn it off to resume terminal input.</p>
+   </section>
+  </article>
+  <aside>
+   <h2>More guides</h2>
+   <a href="../claude-code-voice-input/">Claude Code voice input</a>
+   <a href="../codex-voice-input/">Codex CLI voice input</a>
+   <a href="../phone-remote/">Phone setup</a>
+   <a href="../hands-free-coding/">Switching iTerm2 sessions</a>
+   <a href="../#editions">Compare Basic and Pro</a>
+  </aside>
+ </div>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="copyright">
+   <a href="../">RemoteTalk</a>
+   <a href="../privacy/">Privacy</a>
+   <a href="https://github.com/RemoteTalkApp/RemoteTalk/issues">Send feedback ↗</a>
+  </div>
+ </div>
+</footer>
+</body>
+</html>

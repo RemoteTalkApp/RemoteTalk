@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to use voice input in Claude Code on Mac | RemoteTalk</title>
+<meta name="description" content="Dictate a code review request to Claude Code on macOS, correct filenames on your phone and review the full prompt before sending it.">
+<link rel="canonical" href="https://remotetalkapp.com/claude-code-voice-input/">
+<meta property="og:url" content="https://remotetalkapp.com/claude-code-voice-input/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to use voice input in Claude Code on Mac">
+<meta property="og:description" content="Dictate a code review request to Claude Code on macOS, correct filenames on your phone and review the full prompt before sending it.">
+<meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=cde23df5fc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#030e13">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../style.css?v=ec37db7f3b">
+<link rel="stylesheet" href="../assets/guides.css?v=28f7dc488e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Voice input for Claude Code",
+  "description": "Dictate a code review request to Claude Code on macOS, correct filenames on your phone and review the full prompt before sending it.",
+  "url": "https://remotetalkapp.com/claude-code-voice-input/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://remotetalkapp.com/#website",
+    "name": "RemoteTalk",
+    "url": "https://remotetalkapp.com/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "RemoteTalk",
+    "url": "https://remotetalkapp.com/"
+  }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header id="top">
+ <nav class="wrap">
+  <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="44" height="44">RemoteTalk</a>
+  <a href="../#guides">All guides</a>
+ </nav>
+</header>
+<main id="main">
+ <div class="guide-hero">
+  <div class="wrap split">
+   <div>
+    <div class="platform">macOS 14+ · Apple silicon</div>
+    <h1>Voice input for <span>Claude Code</span></h1>
+    <p>Ask Claude Code to review a diff while you read it. With free RemoteTalk Basic, you can dictate the question on your phone and check the filenames before you send it.</p>
+    <a class="primary" href="https://github.com/RemoteTalkApp/RemoteTalk/releases/latest">Get RemoteTalk Basic <span aria-hidden="true">↗</span></a>
+   </div>
+   <div class="workflow" aria-hidden="true">
+    <div class="terminal">
+     <div class="titlebar"><b></b>Claude Code · Example</div>
+     <div class="screen">
+      <div><span>$</span> claude</div>
+      <div class="reason">Draft · Review before sending</div>
+      <div class="prompt"><span>Review the changes in auth.ts.<br>Flag any missing tests.<br>Leave the files untouched.</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap section guide-body">
+  <article>
+   <section>
+    <h2>Ask for a review of one file</h2>
+    <ol class="steps">
+     <li><h3>Open Claude Code in your project</h3><p>Unzip RemoteTalk on your Mac, drag it to Applications and open it. In iTerm2, go to your repository and run <code>claude</code>. Wait for the interactive prompt.</p></li>
+     <li><h3>Pair your phone</h3><p>Choose <strong>Connect Phone</strong> on your Mac and follow the <a href="../phone-remote/">pairing guide</a>. Allow Accessibility for terminal input and Speech Recognition for local dictation. Click back into the Claude Code prompt.</p></li>
+     <li><h3>Dictate the request in two parts</h3><p>Hold the mic and say “Review the changes in auth.ts.” Release, then hold again to add “Flag any missing tests. Leave the files untouched.” Read the combined draft.</p></li>
+     <li><h3>Check the filename and the scope</h3><p>Tap the draft on your phone, correct the path if necessary and tap <strong>Done</strong>. Confirm that the intended Claude Code session is active, then press <strong>OK</strong> to send.</p></li>
+    </ol>
+   </section>
+   <section>
+    <h2>What leaves the Mac?</h2>
+    <p>Basic transcribes your voice on the Mac. RemoteTalk needs no API key for local dictation. Once you send the prompt, Claude Code handles it under your Claude account and settings. See <a href="../privacy/#phone-remote">how phone audio reaches your Mac</a>.</p>
+   </section>
+   <section>
+    <h2>Working across repositories?</h2>
+    <p>Send your review request first. Then hold Right to switch to the next iTerm2 tab. If you switch mid-dictation, check the draft in RemoteTalk before continuing in the new tab.</p>
+   </section>
+  </article>
+  <aside>
+   <h2>More guides</h2>
+   <a href="../codex-voice-input/">Codex CLI voice input</a>
+   <a href="../phone-remote/">Phone setup</a>
+   <a href="../bluetooth-voice-remote/">Bluetooth remote setup</a>
+   <a href="../hands-free-coding/">Switching iTerm2 sessions</a>
+   <a href="../#editions">Compare Basic and Pro</a>
+  </aside>
+ </div>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="copyright">
+   <a href="../">RemoteTalk</a>
+   <a href="../privacy/">Privacy</a>
+   <a href="https://github.com/RemoteTalkApp/RemoteTalk/issues">Send feedback ↗</a>
+  </div>
+ </div>
+</footer>
+</body>
+</html>

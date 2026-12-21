@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to dictate prompts to Codex CLI on Mac | RemoteTalk</title>
+<meta name="description" content="Turn a failing test into a multi-line Codex CLI prompt using your phone or a Bluetooth remote. Review the draft before pressing OK in iTerm2.">
+<link rel="canonical" href="https://remotetalkapp.com/codex-voice-input/">
+<meta property="og:url" content="https://remotetalkapp.com/codex-voice-input/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to dictate prompts to Codex CLI on Mac">
+<meta property="og:description" content="Turn a failing test into a multi-line Codex CLI prompt using your phone or a Bluetooth remote. Review the draft before pressing OK in iTerm2.">
+<meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=cde23df5fc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#030e13">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../style.css?v=ec37db7f3b">
+<link rel="stylesheet" href="../assets/guides.css?v=28f7dc488e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Voice input for Codex CLI",
+  "description": "Turn a failing test into a multi-line Codex CLI prompt using your phone or a Bluetooth remote. Review the draft before pressing OK in iTerm2.",
+  "url": "https://remotetalkapp.com/codex-voice-input/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://remotetalkapp.com/#website",
+    "name": "RemoteTalk",
+    "url": "https://remotetalkapp.com/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "RemoteTalk",
+    "url": "https://remotetalkapp.com/"
+  }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header id="top">
+ <nav class="wrap">
+  <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="44" height="44">RemoteTalk</a>
+  <a href="../#guides">All guides</a>
+ </nav>
+</header>
+<main id="main">
+ <div class="guide-hero">
+  <div class="wrap split">
+   <div>
+    <div class="platform">macOS 14+ · Apple silicon</div>
+    <h1>Voice input for <span>Codex CLI</span></h1>
+    <p>Read a failing test, describe the fix and add a second line for the checks you want Codex to run. RemoteTalk Basic lets you review both lines before sending.</p>
+    <a class="primary" href="https://github.com/RemoteTalkApp/RemoteTalk/releases/latest">Get RemoteTalk Basic <span aria-hidden="true">↗</span></a>
+   </div>
+   <div class="workflow" aria-hidden="true">
+    <div class="terminal">
+     <div class="titlebar"><b></b>Codex CLI · Example</div>
+     <div class="screen">
+      <div><span>$</span> npm test</div>
+      <div class="reason">FAIL &nbsp; login.test.ts</div>
+      <div class="prompt"><span>Fix the login timeout.<br>Rerun only login.test.ts.</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap section guide-body">
+  <article>
+   <section>
+    <h2>From a failed test to a two-line prompt</h2>
+    <ol class="steps">
+     <li><h3>Start an interactive session</h3><p>Install the RemoteTalk ZIP by moving the unzipped app to Applications. Open the app and connect a <a href="../phone-remote/">phone</a> or <a href="../bluetooth-voice-remote/">Bluetooth voice remote</a>. In iTerm2, run <code>codex</code> in your project.</p></li>
+     <li><h3>Describe the failure</h3><p>Focus the Codex prompt. Hold the mic button, say “Fix the login timeout” and release. Allow Speech Recognition and Accessibility if prompted. Releasing the button starts transcription.</p></li>
+     <li><h3>Add a test instruction</h3><p>Tap <strong>Line</strong> in the phone draft or press <strong>Home</strong> on a supported remote to add a line break. Hold the mic again and say “Rerun only login.test.ts.” Check the exact test name.</p></li>
+     <li><h3>Submit once</h3><p>Confirm that the two lines are in the right session and press <strong>OK</strong>. A normal shell can execute text when it receives Return, so always check that Codex is waiting for input.</p></li>
+    </ol>
+   </section>
+   <section>
+    <h2>Why is my draft still in RemoteTalk?</h2>
+    <p>If RemoteTalk detects a focus change during transcription, it stops automatic insertion. Check the active pane and the text already in Codex before copying any missing draft. Also check Accessibility under System Settings → Privacy &amp; Security.</p>
+   </section>
+   <section>
+    <h2>Can I do this without a speech API?</h2>
+    <p>Yes. Basic uses Apple’s on-device recognition for supported languages. Codex CLI still uses its own sign-in and service. The <a href="../#demo">32-second demo</a> shows the remote workflow.</p>
+   </section>
+  </article>
+  <aside>
+   <h2>More guides</h2>
+   <a href="../claude-code-voice-input/">Claude Code voice input</a>
+   <a href="../phone-remote/">Phone setup</a>
+   <a href="../bluetooth-voice-remote/">Bluetooth remote setup</a>
+   <a href="../hands-free-coding/">Switching iTerm2 sessions</a>
+   <a href="../#editions">Compare Basic and Pro</a>
+  </aside>
+ </div>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="copyright">
+   <a href="../">RemoteTalk</a>
+   <a href="../privacy/">Privacy</a>
+   <a href="https://github.com/RemoteTalkApp/RemoteTalk/issues">Send feedback ↗</a>
+  </div>
+ </div>
+</footer>
+</body>
+</html>

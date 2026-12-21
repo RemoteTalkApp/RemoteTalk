@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use your iPhone as a voice remote for Codex CLI and Claude Code | RemoteTalk</title>
+<meta name="description" content="Pair an iPhone browser with RemoteTalk on Mac. Dictate and edit prompts, switch iTerm2 sessions and reconnect after a short screen lock.">
+<link rel="canonical" href="https://remotetalkapp.com/phone-remote/">
+<meta property="og:url" content="https://remotetalkapp.com/phone-remote/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Use your iPhone as a voice remote for Codex CLI and Claude Code">
+<meta property="og:description" content="Pair an iPhone browser with RemoteTalk on Mac. Dictate and edit prompts, switch iTerm2 sessions and reconnect after a short screen lock.">
+<meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=cde23df5fc">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#030e13">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../style.css?v=ec37db7f3b">
+<link rel="stylesheet" href="../assets/guides.css?v=28f7dc488e">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Turn your phone into a voice remote",
+  "description": "Pair an iPhone browser with RemoteTalk on Mac. Dictate and edit prompts, switch iTerm2 sessions and reconnect after a short screen lock.",
+  "url": "https://remotetalkapp.com/phone-remote/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://remotetalkapp.com/#website",
+    "name": "RemoteTalk",
+    "url": "https://remotetalkapp.com/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "RemoteTalk",
+    "url": "https://remotetalkapp.com/"
+  }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header id="top">
+ <nav class="wrap">
+  <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="44" height="44">RemoteTalk</a>
+  <a href="../#guides">All guides</a>
+ </nav>
+</header>
+<main id="main">
+ <div class="guide-hero">
+  <div class="wrap split">
+   <div>
+    <div class="platform">macOS 14+ · Apple silicon</div>
+    <h1>Turn your phone into a <span>voice remote</span></h1>
+    <p>Scan a QR code on your Mac, then dictate, edit and send prompts from your phone’s browser. RemoteTalk Basic works without a mobile app or a Bluetooth remote.</p>
+    <a class="primary" href="https://github.com/RemoteTalkApp/RemoteTalk/releases/latest">Get RemoteTalk Basic <span aria-hidden="true">↗</span></a>
+   </div>
+   <div class="workflow with-phone" aria-hidden="true">
+    <div class="terminal">
+     <div class="titlebar"><b></b>Mac · Example</div>
+     <div class="screen">
+      <div><span>$</span> codex</div>
+      <div class="reason">Ready for input</div>
+      <div class="prompt"><span></span></div>
+     </div>
+    </div>
+    <div class="handset">
+     <div class="phone-title"><img src="../assets/logo.png" width="26" height="26" alt="">RemoteTalk</div>
+     <div class="draft"><div>Phone draft · Review</div><span>List only the changed files.</span></div>
+     <div class="send">OK</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap section guide-body">
+  <article>
+   <section>
+    <h2>Pair your iPhone with your Mac</h2>
+    <ol class="steps">
+     <li><h3>Start on the same trusted Wi-Fi</h3><p>Open RemoteTalk on your Mac and choose <strong>Connect Phone</strong>. Both devices need internet access for pairing. Keep the pairing window open and scan its QR code with your phone.</p></li>
+     <li><h3>Compare the six digits</h3><p>Allow microphone access in the browser. Approve the phone on your Mac only when both codes match. Keep the QR code and pairing link private.</p></li>
+     <li><h3>Try a short request</h3><p>On the Mac, allow Accessibility and Speech Recognition. Focus a Codex CLI or Claude Code prompt in iTerm2. Hold the talk button on your phone, say “List only the changed files” and release.</p></li>
+     <li><h3>Edit before sending</h3><p>Tap the draft, correct any words and tap <strong>Done</strong>. Use <strong>Line</strong> to add a line break or dictate another sentence. Press <strong>OK</strong> to send. Tap <strong>Disconnect</strong> when finished.</p></li>
+    </ol>
+   </section>
+   <section>
+    <h2>What happens after a screen lock?</h2>
+    <p>An approved browser can try to reconnect for 60 seconds after switching apps, refreshing or closing the page. Wait for “Connected to Mac” before recording again. If the key expires, scan a fresh code.</p>
+    <p>If pairing stalls, check that both devices can reach each other over the local network. A guest network or VPN may isolate them. Microphone permission alone does not complete pairing.</p>
+   </section>
+   <section>
+    <h2>Where does the audio go?</h2>
+    <p>Audio, drafts and edits travel directly between phone and Mac over encrypted WebRTC. Cloudflare serves the page and relays encrypted pairing details. Basic transcribes speech on your Mac. Read the <a href="../privacy/#phone-remote">phone privacy details</a>.</p>
+    <p>We tested on iPhone. Android users can try Chrome, but we haven’t verified it on an Android device.</p>
+   </section>
+  </article>
+  <aside>
+   <h2>More guides</h2>
+   <a href="../claude-code-voice-input/">Claude Code voice input</a>
+   <a href="../codex-voice-input/">Codex CLI voice input</a>
+   <a href="../bluetooth-voice-remote/">Bluetooth remote setup</a>
+   <a href="../hands-free-coding/">Switching iTerm2 sessions</a>
+   <a href="../#editions">Compare Basic and Pro</a>
+  </aside>
+ </div>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="copyright">
+   <a href="../">RemoteTalk</a>
+   <a href="../privacy/">Privacy</a>
+   <a href="https://github.com/RemoteTalkApp/RemoteTalk/issues">Send feedback ↗</a>
+  </div>
+ </div>
+</footer>
+</body>
+</html>
