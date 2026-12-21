@@ -38,6 +38,7 @@ final class Session: ObservableObject {
     @Published var shortcutError = false
     private var retry: Task<Void, Never>?
     private let keys = VoiceKey()
+    let phone = PhoneRemote()
     private let remote = RemoteManager()
     private var target: DraftTarget?
     private var accepted = false
@@ -81,12 +82,44 @@ final class Session: ObservableObject {
     init() {
         developerModel.update(OnDevice.developerTerms)
         // A draft stays local even if the user navigates away and back during recognition.
-        keys.navigation.onSwitch = { [weak self] in self?.target = nil }
+        keys.navigation.onSwitch = { [weak self] in
+            self?.phone.invalidateTarget()
+            self?.target = nil
+        }
         reloadButtons()
         remote.onStateChange = { [weak self] state in self?.update(state) }
         remote.onCandidates = { [weak self] names in self?.candidates = names }
-        remote.onRecordingStart = { [weak self] in self?.begin() }
-        remote.onRecordingFinish = { [weak self] data, lateMs in self?.end(data, lateMs: lateMs) }
+        phone.begin = { [weak self] in
+            guard let self, !busy, !recording, !testingButtons else { return false }
+            begin()
+            recording = accepted
+            return accepted
+        }
+        phone.abort = { [weak self] in
+            guard let self else { return }
+            accepted = false
+            recording = false
+            target = nil
+            message = InterfaceMessage("手机录音已取消", "Phone recording cancelled.")
+        }
+        phone.end = { [weak self] data, id in
+            self?.recording = false
+            self?.end(data, lateMs: 0, phoneID: id)
+        }
+        phone.updateDraft = { [weak self] text in self?.lastDraft = text }
+        phone.sent = { [weak self] success in
+            self?.message = success ? InterfaceMessage("已发送", "Sent.") :
+                InterfaceMessage("目标已改变或输入中断, 请核对终端", "Focus changed or typing stopped. Check the terminal.")
+        }
+        remote.onRecordingStart = { [weak self] in
+            guard let self, !phone.recording else { return }
+            if !busy && phone.state == .connected { phone.cancel() }
+            begin()
+        }
+        remote.onRecordingFinish = { [weak self] data, lateMs in
+            guard let self, !phone.recording else { return }
+            end(data, lateMs: lateMs)
+        }
         remote.onDiscardedAudio = { [weak self] ms in
             self?.discardedMs = ms
         }
@@ -111,8 +144,8 @@ final class Session: ObservableObject {
 
     func update(_ state: RemoteManager.State) {
         let wasConnected = ready
-        recording = state == .recording
-        ready = recording || state == .ready
+        recording = phone.recording || state == .recording
+        ready = state == .recording || state == .ready
         switch state {
         case .bluetoothUnavailable: connection = InterfaceMessage("请检查蓝牙开关和授权", "Check Bluetooth and its permissions")
         case .searching: connection = InterfaceMessage("正在寻找遥控器, 按方向键唤醒", "Press an arrow key to wake the remote")
@@ -131,7 +164,7 @@ final class Session: ObservableObject {
             needsInputPermission = false
             shortcutError = false
             keyReady = false
-            if accepted {
+            if accepted && !phone.recording {
                 accepted = false
                 message = InterfaceMessage("蓝牙连接中断, 请重新说一遍", "Bluetooth disconnected. Please try again.")
                 target = nil
@@ -153,6 +186,7 @@ final class Session: ObservableObject {
     }
 
     func frontAppChanged(to pid: pid_t?) {
+        phone.invalidateTarget()
         if let target, target.terminal.pid != pid { self.target = nil }
         checkKeys()
     }
@@ -197,6 +231,7 @@ final class Session: ObservableObject {
     }
 
     func finish() {
+        phone.disconnect()
         developerModel.update([])
         replay.clear()
         historyReplay.clear()
@@ -270,7 +305,7 @@ final class Session: ObservableObject {
         }
     }
 
-    private func end(_ pcm: Data?, lateMs: Int) {
+    private func end(_ pcm: Data?, lateMs: Int, phoneID: UUID? = nil) {
         if testingButtons && testKey == .voice { testKey = nil }
         guard accepted else { return }
         accepted = false
@@ -292,12 +327,24 @@ final class Session: ObservableObject {
         busy = true
         message = InterfaceMessage("正在转成文字", "Transcribing")
         Task {
-            defer { target = nil; busy = false }
+            defer {
+                if let phoneID { phone.failRecognition(phoneID) }
+                target = nil
+                busy = false
+            }
             do {
                 let output = try await recognize(pcm)
                 guard let draft = Draft.local(output) else { throw VoiceError("没有识别出文字, 请再试一次", "No text recognized. Try again.") }
                 lastDraft = draft
                 history.add(id: id, transcript: output, draft: draft, audio: pcm)
+                if let phoneID {
+                    if phone.finishRecognition(phoneID, draft: draft, target: target) {
+                        message = InterfaceMessage("草稿已保留, 请在手机上核对", "Draft saved. Review on your phone.")
+                    } else {
+                        message = InterfaceMessage("草稿已保留在 Mac 上", "Draft saved on your Mac.")
+                    }
+                    return
+                }
                 if target?.destination?.typeDraft(draft) == true {
                     message = canSendWithOK
                         ? InterfaceMessage("请在终端检查文字, 按 OK 发送", "Review in the terminal, then press OK to send.")
@@ -384,20 +431,26 @@ struct ControlPanel: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Button(language.text("检查连接", "Check Connection")) { session.checkConnection() }
             }
-            if let size = session.frameBytes {
+            if PhoneRemote.available || session.frameBytes != nil || !session.candidates.isEmpty {
                 HStack {
-                    Text(language.text("ATVV 1.0 · 16 kHz · \(size) 字节/帧", "ATVV 1.0 · 16 kHz · \(size) bytes/frame"))
-                        .font(.callout).foregroundStyle(.secondary)
-                    Spacer()
-                    Button(language.text("更换遥控器", "Switch Remote")) { session.chooseAnother() }
-                        .disabled(session.recording || session.busy)
-                }
-            } else if !session.candidates.isEmpty {
-                Menu(language.text("选择遥控器", "Choose Remote")) {
-                    ForEach(Array(session.candidates.enumerated()), id: \.offset) { index, name in
-                        let title = name == "ATVV 遥控器" ? language.text(name, "ATVV remote") : name
-                        Button("\(index + 1). \(title)") { session.selectRemote(index) }
+                    if let size = session.frameBytes {
+                        Text(language.text("ATVV 1.0 · 16 kHz · \(size) 字节/帧", "ATVV 1.0 · 16 kHz · \(size) bytes/frame"))
+                            .font(.callout).foregroundStyle(.secondary)
+                        Spacer()
+                        Button(language.text("更换遥控器", "Switch Remote")) { session.chooseAnother() }
+                            .disabled(session.recording || session.busy)
+                    } else {
+                        if !session.candidates.isEmpty {
+                            Menu(language.text("选择遥控器", "Choose Remote")) {
+                                ForEach(Array(session.candidates.enumerated()), id: \.offset) { index, name in
+                                    let title = name == "ATVV 遥控器" ? language.text(name, "ATVV remote") : name
+                                    Button("\(index + 1). \(title)") { session.selectRemote(index) }
+                                }
+                            }
+                        }
+                        Spacer()
                     }
+                    if PhoneRemote.available { PhoneButton(phone: session.phone, language: language) }
                 }
             }
             HStack {

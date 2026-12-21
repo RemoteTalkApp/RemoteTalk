@@ -1,2 +1,3 @@
 "NSBluetoothAlwaysUsageDescription" = "连接支持 ATVV 的蓝牙遥控器, 按住语音键时接收声音.";
 "NSSpeechRecognitionUsageDescription" = "使用本地识别在 Mac 上将遥控器语音转为可编辑文字.";
+"NSLocalNetworkUsageDescription" = "通过局域网接收已配对手机的语音和遥控按键.";

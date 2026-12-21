@@ -823,3 +823,31 @@ do {
         target.navigationSucceeded = true
     }
 }
+
+// Phone input must stay inert before Mac approval and after cancellation.
+do {
+    var link = PhoneInput()
+    let audio = Data(repeating: 1, count: 3200)
+    check(!link.start() && !link.append(audio) && link.takeDraft() == nil, "unpaired phone cannot dictate or send")
+    link.approve()
+    check(link.start() && !link.start(), "accept exactly one phone recording")
+    check(link.append(audio), "receive 16 kHz PCM")
+    let capture = link.finish()
+    check(capture?.pcm == audio && link.finish() == nil && !link.start(), "release submits one recognition job")
+    link.disconnect()
+    link.approve()
+    check(!link.review("old", id: capture!.id) && link.takeDraft() == nil, "a replacement phone never sees a late draft")
+    check(link.start() && !link.append(Data([1])) && link.finish() == nil, "reject partial PCM samples")
+    check(link.start() && !link.append(Data(count: 60 * 32000 + 2)) && link.finish() == nil, "cap phone recordings at one minute")
+    check(link.start() && link.append(audio), "retry after a rejected frame")
+    let second = link.finish()!
+    check(link.review("修复🐞", id: second.id) && !link.review("replayed", id: second.id), "bind draft to its original recording")
+    link.edit("left")
+    link.edit("delete")
+    link.edit("space")
+    check(link.text == "修 🐞" && link.cursor == 2, "edit by grapheme without arbitrary text injection")
+    check(link.takeDraft() == "修 🐞" && link.takeDraft() == nil, "OK consumes exactly one reviewed phone draft")
+    check(link.start() && link.append(audio), "start a new phone draft")
+    link.cancel()
+    check(link.finish() == nil && link.takeDraft() == nil, "a cancelled hold never submits audio or text")
+}

@@ -1,0 +1,241 @@
+import SwiftUI
+import WebKit
+import CoreImage.CIFilterBuiltins
+
+@MainActor
+final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKNavigationDelegate {
+    enum State: Equatable { case off, opening, scan, approve(String), connected, failed }
+    @Published private(set) var state = State.off
+    private(set) var code: NSImage?
+    private var page: WKWebView?
+    private var timeout: Task<Void, Never>?
+    private var watchdog: Task<Void, Never>?
+    private var input = PhoneInput()
+    private var destination: DraftTarget?
+    var recording: Bool { input.recording }
+    var begin: (() -> Bool)?
+    var end: ((Data, UUID) -> Void)?
+    var abort: (() -> Void)?
+    var updateDraft: ((String) -> Void)?
+    var sent: ((Bool) -> Void)?
+    private let origin: URL
+
+    // Keep the unfinished preview out of normal launches. Loopback is for same-Mac tests.
+    static let preview = ProcessInfo.processInfo.environment["REMOTETALK_PHONE_PREVIEW"]
+    static var available: Bool { preview == "1" || preview == "local" }
+
+    init(origin: URL? = nil) {
+        self.origin = origin ?? URL(string: Self.preview == "local" ? "http://127.0.0.1:8787" :
+                                     "https://remotetalk-phone.remotetalkapp.workers.dev")!
+        super.init()
+        for event in [NSWorkspace.willSleepNotification, NSWorkspace.sessionDidResignActiveNotification] {
+            NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(suspend), name: event, object: nil)
+        }
+    }
+
+    @objc private func suspend() { disconnect() }
+
+    func pair() {
+        disconnect()
+        guard let script = Bundle.main.url(forResource: "PhonePeer", withExtension: "js"),
+              let peer = try? String(contentsOf: script, encoding: .utf8) else { state = .failed; return }
+        let token = (UUID().uuidString + UUID().uuidString).replacingOccurrences(of: "-", with: "").lowercased()
+        let qr = CIFilter.qrCodeGenerator()
+        qr.message = Data((origin.absoluteString + "/#" + token).utf8)
+        qr.correctionLevel = "M"
+        guard let pixels = qr.outputImage?.transformed(by: CGAffineTransform(scaleX: 6, y: 6)),
+              let image = CIContext().createCGImage(pixels, from: pixels.extent) else { state = .failed; return }
+        code = NSImage(cgImage: image, size: .zero)
+        state = .opening
+        // Run only bundled code. The hosted mobile UI never gets a native script handler.
+        let config = WKWebViewConfiguration()
+        config.websiteDataStore = .nonPersistent()
+        config.preferences.inactiveSchedulingPolicy = .none
+        let socket = origin.absoluteString.replacingOccurrences(of: "^http", with: "ws", options: .regularExpression)
+        let host = """
+        const post = s => window.webkit.messageHandlers.remote.postMessage(s)
+        let channel
+        window.reply = value => { if (channel?.readyState === "open") channel.send(JSON.stringify(value)) }
+        PhonePeer.connect("\(socket)", "\(token)", true, {
+            ready() {post("ready")},
+            open(dc) {channel = dc},
+            close() {post("closed")},
+            message(data) {
+                if (typeof data === "string" && data.length <= 32) post(data === "ready" ? "invalid" : data)
+                else if (data instanceof ArrayBuffer && data.byteLength <= 8192)
+                    post("pcm:" + btoa(String.fromCharCode(...new Uint8Array(data))))
+                else post("closed")
+            }
+        }).then(link => window.drop = link.close).catch(() => post("closed"))
+        """
+        config.userContentController.addUserScript(WKUserScript(source: peer + "\n" + host,
+                                                                injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        config.userContentController.add(self, name: "remote")
+        let web = WKWebView(frame: .zero, configuration: config)
+        page = web
+        web.navigationDelegate = self
+        web.loadHTMLString("<!doctype html><title>RemoteTalk</title>", baseURL: origin)
+        timeout = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(90))
+            if !Task.isCancelled { self?.disconnect(failed: true) }
+        }
+    }
+
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        if webView === page { disconnect(failed: true) }
+    }
+
+    func approve() {
+        guard case .approve = state else { return }
+        timeout?.cancel()
+        input.approve()
+        state = .connected
+        reply("connected")
+    }
+
+    func disconnect(failed: Bool = false) {
+        timeout?.cancel()
+        watchdog?.cancel()
+        if input.recording { abort?() }
+        input.disconnect()
+        destination = nil
+        page?.configuration.userContentController.removeScriptMessageHandler(forName: "remote")
+        page?.evaluateJavaScript("window.drop?.()")
+        page = nil
+        code = nil
+        state = failed ? .failed : .off
+    }
+
+    func invalidateTarget() { destination = nil }
+
+    func cancel(_ reason: String = "cancelled") {
+        watchdog?.cancel()
+        if input.recording { abort?() }
+        input.cancel()
+        destination = nil
+        reply(reason)
+    }
+
+    func failRecognition(_ id: UUID) {
+        if input.pending == id { cancel("failed") }
+    }
+
+    @discardableResult
+    func finishRecognition(_ id: UUID, draft: String, target: DraftTarget?) -> Bool {
+        guard input.review(draft, id: id) else { return false }
+        destination = target
+        reply("draft")
+        return true
+    }
+
+    private func reply(_ kind: String) {
+        guard input.approved else { return }
+        let split = input.text.index(input.text.startIndex, offsetBy: input.cursor)
+        let data = ["kind": kind, "left": String(input.text[..<split]), "right": String(input.text[split...])]
+        page?.callAsyncJavaScript("window.reply(data)", arguments: ["data": data], in: nil, in: .page)
+    }
+
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard let page, message.webView === page, message.frameInfo.isMainFrame,
+              let key = message.body as? String else { return }
+        if key == "closed" { disconnect(failed: true); return }
+        if state == .opening, key == "ready" { state = .scan; return }
+        if state == .scan, key.range(of: #"^pair:[0-9]{6}$"#, options: .regularExpression) != nil {
+            state = .approve(String(key.suffix(6)))
+            code = nil
+            return
+        }
+        guard input.approved else { return }
+        if key.hasPrefix("pcm:") {
+            guard input.recording else { return }
+            guard let chunk = Data(base64Encoded: String(key.dropFirst(4))), input.append(chunk) else {
+                abort?()
+                cancel("failed")
+                return
+            }
+        } else if key == "start" {
+            guard !input.recording, input.pending == nil else { return }
+            guard begin?() == true else { reply("busy"); return }
+            destination = nil
+            _ = input.start()
+            watchdog = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(65))
+                if !Task.isCancelled { self?.cancel("failed") }
+            }
+            reply("recording")
+        } else if key == "cancel" {
+            cancel()
+        } else if key == "finish", input.recording {
+            watchdog?.cancel()
+            guard let capture = input.finish() else { abort?(); cancel("short"); return }
+            reply("processing")
+            end?(capture.pcm, capture.id)
+        } else if key.hasPrefix("hold:"), !input.recording, input.pending == nil {
+            guard let direction = ["left": RemoteDirection.left, "right": .right, "up": .up, "down": .down][String(key.dropFirst(5))],
+                  SessionNavigation.isITerm(NSWorkspace.shared.frontmostApplication?.bundleIdentifier ?? ""),
+                  let terminal = Terminal.focused() else { cancel("focus"); return }
+            cancel(terminal.navigate(direction) ? "switched" : "focus")
+        } else if key == "send", let draft = input.takeDraft() {
+            defer { destination = nil }
+            guard let terminal = destination?.destination, terminal.stillFocused() else {
+                sent?(false)
+                reply("focus")
+                return
+            }
+            let ok = terminal.sendPhoneDraft(draft)
+            sent?(ok)
+            reply(ok ? "sent" : "focus")
+        } else if input.reviewing {
+            input.edit(key)
+            updateDraft?(input.text)
+            reply("draft")
+        }
+    }
+}
+
+struct PhoneButton: View {
+    @ObservedObject var phone: PhoneRemote
+    let language: InterfaceLanguage
+    @State private var visible = false
+
+    var body: some View {
+        Button {
+            if phone.state != .connected { phone.pair() }
+            visible = true
+        } label: {
+            Label(phone.state == .connected ? language.text("手机已连接", "Phone connected") :
+                  language.text("连接手机", "Connect Phone"), systemImage: "iphone")
+        }
+        .popover(isPresented: $visible) {
+            VStack(spacing: 14) {
+                Text(language.text("手机遥控器", "Phone Remote")).font(.headline)
+                switch phone.state {
+                case .opening: ProgressView()
+                case .scan:
+                    if let code = phone.code {
+                        Image(nsImage: code).interpolation(.none).resizable().frame(width: 208, height: 208)
+                            .padding(16).background(.white)
+                    }
+                    Text(language.text("同一局域网内用手机相机扫码. 二维码 90 秒内有效.",
+                                       "Scan with your camera on the same network. The code expires in 90 seconds."))
+                case .approve(let digits):
+                    Text(digits).font(.system(size: 32, weight: .medium, design: .monospaced))
+                    Text(language.text("核对手机上的数字后再允许. 手机可使用 Mac 当前的语音服务, 切换 iTerm2 会话和发送终端指令.",
+                                       "Match this number on your phone. Approval allows dictation with your Mac’s selected service, iTerm2 switching and sending terminal commands."))
+                    Button(language.text("数字一致, 允许", "Numbers match, allow")) { phone.approve(); visible = false }
+                case .connected:
+                    Text(language.text("保持手机网页在前台, 在 Mac 上选中目标终端.", "Keep the page visible and focus a terminal on your Mac."))
+                case .off, .failed:
+                    Text(language.text("连接已结束. 请检查局域网权限及网络.", "Connection ended. Check local network access and Wi-Fi."))
+                    Button(language.text("重新配对", "Pair again")) { phone.pair() }
+                }
+                Button(phone.state == .connected ? language.text("断开", "Disconnect") : language.text("取消", "Cancel")) {
+                    phone.disconnect()
+                    visible = false
+                }
+            }
+            .multilineTextAlignment(.center).frame(width: 274).padding(20)
+            .onDisappear { if phone.state != .connected { phone.disconnect() } }
+        }
+    }
+}

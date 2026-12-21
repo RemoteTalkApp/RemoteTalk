@@ -33,6 +33,7 @@ struct Terminal {
     }
 
     enum Edit: CGKeyCode {
+        case submit = 36
         case newline = 38 // Codex uses Ctrl-J. Plain Return submits.
         case space = 49
         case backspace = 51
@@ -45,16 +46,31 @@ struct Terminal {
         }
     }
 
-    func send(_ edit: Edit) {
+    func send(_ edit: Edit) { _ = postEdit(edit) }
+
+    private func postEdit(_ edit: Edit) -> Bool {
         guard let down = edit.event(down: true), let up = edit.event(down: false),
-              NSWorkspace.shared.frontmostApplication?.processIdentifier == pid else { return }
+              NSWorkspace.shared.frontmostApplication?.processIdentifier == pid else { return false }
         down.postToPid(pid)
         up.postToPid(pid)
+        return true
     }
 
     func stillFocused() -> Bool {
         guard let live = Self.focused() else { return false }
         return pid == live.pid && CFEqual(window, live.window) && CFEqual(element, live.element)
+    }
+
+    // Only a confirmed phone draft may submit. Insert line breaks as Ctrl-J, never Return.
+    func sendPhoneDraft(_ draft: String) -> Bool {
+        let lines = draft.components(separatedBy: "\n")
+        for (index, line) in lines.enumerated() {
+            if index > 0 {
+                guard stillFocused(), postEdit(.newline) else { return false }
+            }
+            guard typeDraft(line) else { return false }
+        }
+        return stillFocused() && postEdit(.submit)
     }
 
     func typeDraft(_ text: String) -> Bool {

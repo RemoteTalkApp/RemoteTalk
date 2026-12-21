@@ -11,6 +11,7 @@
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><true/>
+<key>NSLocalNetworkUsageDescription</key><string>Connect to your paired phone for voice and remote controls on the local network.</string>
 <key>NSBluetoothAlwaysUsageDescription</key><string>连接支持 ATVV 的蓝牙遥控器, 按住语音键时接收声音.</string>
 <key>NSSpeechRecognitionUsageDescription</key><string>使用本地识别在 Mac 上将遥控器语音转为可编辑文字.</string>
 </dict></plist>
