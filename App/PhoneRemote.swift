@@ -11,6 +11,7 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
     private var page: WKWebView?
     private var timeout: Task<Void, Never>?
     private var watchdog: Task<Void, Never>?
+    private var submission: Task<Void, Never>?
     private var input = PhoneInput()
     private var destination: DraftTarget?
     var recording: Bool { input.recording }
@@ -97,6 +98,8 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
 
     func disconnect(failed: Bool = false) {
         timeout?.cancel()
+        submission?.cancel()
+        submission = nil
         watchdog?.cancel()
         if input.recording { abort?() }
         input.disconnect()
@@ -111,6 +114,8 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
     func invalidateTarget() { destination = nil }
 
     func cancel(_ reason: String = "cancelled") {
+        submission?.cancel()
+        submission = nil
         watchdog?.cancel()
         if input.recording { abort?() }
         input.cancel()
@@ -161,6 +166,7 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
             }
         } else if key == "start" {
             guard !input.recording, input.pending == nil else { return }
+            guard submission == nil else { reply("busy"); return }
             guard begin?() == true else { reply("busy"); return }
             destination = nil
             _ = input.start()
@@ -182,15 +188,17 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
                   let terminal = Terminal.focused() else { cancel("focus"); return }
             cancel(terminal.navigate(direction) ? "switched" : "focus")
         } else if key == "send", let draft = input.takeDraft() {
-            defer { destination = nil }
-            guard let terminal = destination?.destination, terminal.stillFocused() else {
-                sent?(false)
-                reply("focus")
-                return
+            submission = Task { [weak self] in
+                guard let self, !Task.isCancelled else { return }
+                let ok = await destination?.destination?.sendPhoneDraft(draft) {
+                    self.destination?.destination != nil
+                } ?? false
+                guard !Task.isCancelled else { return }
+                submission = nil
+                destination = nil
+                sent?(ok)
+                reply(ok ? "sent" : "focus")
             }
-            let ok = terminal.sendPhoneDraft(draft)
-            sent?(ok)
-            reply(ok ? "sent" : "focus")
         } else if input.reviewing {
             input.edit(key)
             updateDraft?(input.text)

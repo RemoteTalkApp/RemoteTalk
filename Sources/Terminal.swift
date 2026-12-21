@@ -62,15 +62,28 @@ struct Terminal {
     }
 
     // Only a confirmed phone draft may submit. Insert line breaks as Ctrl-J, never Return.
-    func sendPhoneDraft(_ draft: String) -> Bool {
+    @MainActor
+    func sendPhoneDraft(_ draft: String, valid: () -> Bool) async -> Bool {
+        await Self.deliverPhoneDraft(draft, stillFocused: { valid() && stillFocused() },
+                                     typeLine: typeDraft, post: postEdit)
+    }
+
+    @MainActor
+    static func deliverPhoneDraft(_ draft: String, stillFocused: () -> Bool,
+                                  typeLine: (String) -> Bool, post: (Edit) -> Bool) async -> Bool {
+        guard !Task.isCancelled, stillFocused() else { return false }
         let lines = draft.components(separatedBy: "\n")
         for (index, line) in lines.enumerated() {
             if index > 0 {
-                guard stillFocused(), postEdit(.newline) else { return false }
+                guard stillFocused(), post(.newline) else { return false }
             }
-            guard typeDraft(line) else { return false }
+            guard typeLine(line) else { return false }
         }
-        return stillFocused() && postEdit(.submit)
+        // Codex treats Return immediately after a burst of characters as pasted text.
+        // Keep the main actor available for disconnects and focus changes during the gap.
+        do { try await Task.sleep(for: .milliseconds(250)) }
+        catch { return false }
+        return !Task.isCancelled && stillFocused() && post(.submit)
     }
 
     func typeDraft(_ text: String) -> Bool {

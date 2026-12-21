@@ -729,6 +729,40 @@ do {
 }
 
 do {
+    for scenario in ["send", "focus", "cancel", "interrupted"] {
+        var typed = [String]()
+        var keys = [Terminal.Edit]()
+        var focused = true
+        var result: Bool?
+        let start = ProcessInfo.processInfo.systemUptime
+        let work = Task { @MainActor in
+            result = await Terminal.deliverPhoneDraft("检查 GitHub\n再编译", stillFocused: { focused }, typeLine: {
+                typed.append($0)
+                return scenario != "interrupted"
+            }, post: {
+                keys.append($0)
+                return true
+            })
+        }
+        while typed.isEmpty && ProcessInfo.processInfo.systemUptime - start < 1 {
+            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+        }
+        check(!typed.isEmpty && !keys.contains(.submit), "phone OK separates typing from Return (\(scenario))")
+        if scenario == "focus" { focused = false }
+        if scenario == "cancel" { work.cancel() }
+        while result == nil && ProcessInfo.processInfo.systemUptime - start < 2 {
+            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+        }
+        if scenario == "send" {
+            check(result == true && typed == ["检查 GitHub", "再编译"] && keys == [.newline, .submit] &&
+                  ProcessInfo.processInfo.systemUptime - start >= 0.2, "phone OK submits once after the paste window")
+        } else {
+            check(result == false && !keys.contains(.submit), "suppress pending Return on \(scenario)")
+        }
+    }
+}
+
+do {
     let pane = NavigationTestTarget()
     let draft = DraftFocus(pid: nil, stillFocused: pane.stillFocused)
     draft.checkFocus()
