@@ -32,18 +32,45 @@ globalThis.PhonePeer = (() => {
     const host = fields[4]
     if (!/^a=candidate:/.test(line) || fields[2]?.toLowerCase() !== "udp" ||
         fields[6] !== "typ" || fields[7] !== "host") return false
-    if (/^[a-z0-9-]+\.local\.?$/i.test(host)) return true
+    return /^[a-z0-9-]+\.local\.?$/i.test(host) || privateIPv4(host)
+  }
+
+  function privateIPv4(host) {
     if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return false
     const ip = host.split(".").map(Number)
     return ip.every(n => n < 256) && (ip[0] === 10 || ip[0] === 192 && ip[1] === 168 ||
         ip[0] === 172 && ip[1] >= 16 && ip[1] <= 31)
   }
 
-  function direct(sdp) {
+  function withLAN(sdp, addresses = []) {
+    const lines = sdp.split("\r\n")
+    const seen = new Set(lines)
+    return lines.flatMap(line => {
+      if (!local(line)) return [line]
+      const fields = line.trim().split(/\s+/)
+      if (privateIPv4(fields[4])) return [line]
+      const result = [line]
+      for (const address of addresses.filter(privateIPv4)) {
+        fields[4] = address
+        const alias = fields.join(" ")
+        if (!seen.has(alias)) result.push(alias)
+        seen.add(alias)
+      }
+      return result
+    }).join("\r\n")
+  }
+
+  function direct(sdp, allowEmpty = false) {
     const lines = sdp.split(/\r?\n/).filter(l => !l.startsWith("a=candidate:") || local(l))
-    if (!lines.some(local) || lines.filter(l => l.startsWith("m=")).length !== 1 ||
+    if (lines.filter(l => l.startsWith("m=")).length !== 1 ||
         !lines.some(l => l.startsWith("m=application "))) throw Error("no LAN candidate")
-    return lines.join("\r\n")
+    if (lines.some(local)) return lines.join("\r\n")
+    if (!allowEmpty) throw Error("no LAN candidate")
+    // A phone with hidden addresses can still initiate ICE checks to the Mac.
+    // Leave discovery open and never forward the VPN's default address or port.
+    return lines.filter(l => l !== "a=end-of-candidates")
+      .map(l => l.startsWith("c=") ? "c=IN IP4 0.0.0.0" : l.replace(/^m=application \d+ /, "m=application 9 "))
+      .join("\r\n")
   }
 
   // WebKit may publish mDNS candidates after the final ICE event, especially
@@ -62,8 +89,10 @@ globalThis.PhonePeer = (() => {
         sdp = lines.join("\r\n") + "\r\n"
       }
       const complete = pc.iceGatheringState === "complete"
-      if (elapsed >= timeout || ((complete || elapsed >= 3500) && sdp.split(/\r?\n/).some(local))) {
-        return direct(sdp)
+      const answer = pc.localDescription?.type === "answer"
+      if (elapsed >= timeout || (answer && elapsed >= 3500) ||
+          ((complete || elapsed >= 3500) && sdp.split(/\r?\n/).some(local))) {
+        return direct(sdp, answer)
       }
       await new Promise(resolve => setTimeout(resolve, Math.min(100, timeout - elapsed)))
     }
@@ -255,8 +284,8 @@ globalThis.PhonePeer = (() => {
       pc.onicecandidate = null
       events.gathered?.()
       stage = "send"
-      socket.send(await pair.seal(type, sdp))
-      stage = mac ? "answer" : "direct"
+      socket.send(await pair.seal(type, mac ? withLAN(sdp, events.lanAddresses) : sdp))
+      stage = mac ? "answer" : /^a=candidate:/m.test(sdp) ? "direct" : "lan"
     }
     socket.onopen = () => {
       stage = mac ? "join" : "offer"
@@ -274,11 +303,12 @@ globalThis.PhonePeer = (() => {
           stage = "phone-" + body.split(":")[1]
           return close()
         }
-        const sdp = direct(body)
+        const hidden = mac && !/^a=candidate:/m.test(body)
+        const sdp = direct(body, hidden)
         stage = "remote"
         await pc.setRemoteDescription({type, sdp})
         if (!mac) await description("answer")
-        if (mac) stage = "direct"
+        if (mac) stage = hidden ? "lan" : "direct"
       } catch {
         // Reuse the encrypted answer slot. Never send an exception, address or device ID.
         if (!mac && !closed && socket.readyState === 1 && failureStages.includes(stage)) {
@@ -292,5 +322,5 @@ globalThis.PhonePeer = (() => {
     socket.onclose = () => { if (!received) close() }
     return {close, background}
   }
-  return {local, room, gather, connect}
+  return {local, withLAN, room, gather, connect}
 })()

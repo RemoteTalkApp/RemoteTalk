@@ -1,6 +1,7 @@
 import SwiftUI
 import WebKit
 import CoreImage.CIFilterBuiltins
+import Darwin
 
 @MainActor
 final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKNavigationDelegate {
@@ -43,6 +44,28 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
 
     @objc private func suspend() { disconnect() }
 
+    // Supply Wi-Fi/Ethernet alternatives for WebKit's mDNS names. Never enumerate
+    // tunnel addresses into the offer. The QR itself contains only the secret.
+    private static func lanAddresses() -> [String] {
+        var head: UnsafeMutablePointer<ifaddrs>?
+        guard getifaddrs(&head) == 0, let first = head else { return [] }
+        defer { freeifaddrs(first) }
+        var addresses = Set<String>()
+        var cursor = head
+        let active = UInt32(IFF_UP | IFF_RUNNING)
+        while let entry = cursor?.pointee {
+            cursor = entry.ifa_next
+            guard entry.ifa_flags & active == active, let address = entry.ifa_addr,
+                  Int32(address.pointee.sa_family) == AF_INET,
+                  String(cString: entry.ifa_name).hasPrefix("en") else { continue }
+            let ip = UnsafeRawPointer(address).assumingMemoryBound(to: sockaddr_in.self).pointee.sin_addr.s_addr.bigEndian
+            let a = ip >> 24, b = ip >> 16 & 255
+            guard a == 10 || (a == 192 && b == 168) || (a == 172 && (16...31).contains(b)) else { continue }
+            addresses.insert("\(a).\(b).\(ip >> 8 & 255).\(ip & 255)")
+        }
+        return Array(addresses.sorted().prefix(4))
+    }
+
     func pair() {
         disconnect()
         failureStage = nil
@@ -70,6 +93,7 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
             if (channel?.readyState === "open") channel.send(latest)
         }
         PhonePeer.connect("\(socket)", "\(token)", true, {
+            lanAddresses: \(Self.lanAddresses()),
             ready() {post("ready")},
             canResume() {return approved},
             open(dc) {
