@@ -147,6 +147,7 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
         let split = input.text.index(input.text.startIndex, offsetBy: input.cursor)
         var data = ["kind": kind, "left": String(input.text[..<split]), "right": String(input.text[split...])]
         data["draftID"] = input.reviewID?.uuidString
+        if input.reviewing, destination?.destination == nil { data["target"] = "missing" }
         page?.callAsyncJavaScript("window.reply(data)", arguments: ["data": data], in: nil, in: .page)
     }
 
@@ -204,7 +205,20 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
             // Keep the original DraftTarget, even if the Mac changed panes during editing.
             updateDraft?(input.text)
             reply("edited")
-        } else if key == "send", let draft = input.takeDraft() {
+        } else if key == "target", input.reviewing, destination?.destination == nil {
+            // Explicitly selecting a new target never submits the retained draft.
+            guard let terminal = Terminal.focused() else { reply("noTerminal"); return }
+            destination = DraftTarget(terminal)
+            reply("draft")
+        } else if key == "send", input.reviewing {
+            // A failed preflight is safe to retry. Once typing starts, never replay partial input.
+            guard let terminal = destination?.destination, terminal.stillFocused() else {
+                destination = nil
+                sent?(false)
+                reply("draft")
+                return
+            }
+            guard let draft = input.takeDraft() else { reply("draft"); return }
             submission = Task { [weak self] in
                 guard let self, !Task.isCancelled else { return }
                 let ok = await destination?.destination?.sendPhoneDraft(draft) {

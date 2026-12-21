@@ -77,6 +77,15 @@ globalThis.PhonePeer = (() => {
     const pc = new RTCPeerConnection({iceServers:[]})
     const socket = new WebSocket(base + "/pair/" + pair.id + (mac ? "/mac" : "/phone"))
     let channel, closed = false, received = false, ping, last = Date.now()
+    let pausedUntil = 0
+    function background(hidden) {
+      if (mac || closed || channel?.readyState !== "open") return close()
+      if (pausedUntil && Date.now() >= pausedUntil) return close()
+      if (hidden === !!pausedUntil) return
+      last = Date.now()
+      pausedUntil = hidden ? last + 60000 : 0
+      channel.send(hidden ? "pause" : "resume")
+    }
     let stage = "signal"
     const deadline = setTimeout(close, 90000)
     function close() {
@@ -98,14 +107,30 @@ globalThis.PhonePeer = (() => {
         clearTimeout(deadline)
         last = Date.now()
         ping = setInterval(() => {
-          if (Date.now() - last > 12000 || dc.readyState !== "open") return close()
+          if (dc.readyState !== "open") return close()
+          if (pausedUntil) {
+            if (Date.now() >= pausedUntil) close()
+            return
+          }
+          if (Date.now() - last > 12000) return close()
           dc.send("ping")
         }, 3000)
         events.open(dc)
       }
       dc.onmessage = e => {
         if (closed) return
+        if (pausedUntil && Date.now() >= pausedUntil) return close()
         last = Date.now()
+        if (mac && e.data === "pause") {
+          if (!pausedUntil) pausedUntil = last + 60000
+          return
+        }
+        if (mac && e.data === "resume") {
+          pausedUntil = 0
+          dc.send("ping")
+          return
+        }
+        if (mac && pausedUntil) return
         if (e.data !== "ping") events.message(e.data)
       }
       dc.onerror = dc.onclose = close
@@ -113,6 +138,8 @@ globalThis.PhonePeer = (() => {
     if (mac) wire(pc.createDataChannel("remote"))
     else pc.ondatachannel = e => wire(e.channel)
     pc.onconnectionstatechange = () => {
+      // A suspended phone may briefly lose ICE connectivity. The watchdog still bounds it.
+      if (pc.connectionState === "disconnected" && pausedUntil) return
       if (["failed", "closed", "disconnected"].includes(pc.connectionState)) close()
     }
     async function description(type) {
@@ -163,7 +190,7 @@ globalThis.PhonePeer = (() => {
     }
     socket.onerror = close
     socket.onclose = () => { if (!received) close() }
-    return {close}
+    return {close, background}
   }
   return {local, room, gather, connect}
 })()
