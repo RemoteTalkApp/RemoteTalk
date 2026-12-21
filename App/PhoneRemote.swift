@@ -27,7 +27,7 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
 
     init(origin: URL? = nil) {
         self.origin = origin ?? URL(string: Self.preview == "local" ? "http://127.0.0.1:8787" :
-                                     "https://remotetalk-phone.remotetalkapp.workers.dev")!
+                                     "https://phone.remotetalkapp.com")!
         super.init()
         for event in [NSWorkspace.willSleepNotification, NSWorkspace.sessionDidResignActiveNotification] {
             NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(suspend), name: event, object: nil)
