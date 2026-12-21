@@ -48,11 +48,19 @@ globalThis.PhonePeer = (() => {
 
   // WebKit may publish mDNS candidates after the final ICE event, especially
   // while a local-network permission dialog is open. Re-read the live SDP.
-  async function gather(pc, timeout = 15000) {
+  async function gather(pc, timeout = 15000, candidates = new Set()) {
     const start = performance.now()
     while (pc.signalingState !== "closed") {
       const elapsed = performance.now() - start
-      const sdp = pc.localDescription?.sdp || ""
+      let sdp = pc.localDescription?.sdp || ""
+      // Some engines surface a host candidate in the event before reflecting
+      // it in the SDP. This peer has a single data-channel media section.
+      if (sdp && candidates.size && !sdp.split(/\r?\n/).some(local)) {
+        const lines = sdp.trimEnd().split(/\r?\n/)
+        const end = lines.indexOf("a=end-of-candidates")
+        lines.splice(end < 0 ? lines.length : end, 0, ...candidates)
+        sdp = lines.join("\r\n") + "\r\n"
+      }
       const complete = pc.iceGatheringState === "complete"
       if (elapsed >= timeout || ((complete || elapsed >= 3500) && sdp.split(/\r?\n/).some(local))) {
         return direct(sdp)
@@ -109,9 +117,16 @@ globalThis.PhonePeer = (() => {
     }
     async function description(type) {
       stage = "description"
+      const candidates = new Set()
+      pc.onicecandidate = ({candidate}) => {
+        const line = "a=" + candidate?.candidate
+        if (!/[\r\n]/.test(line) && local(line)) candidates.add(line)
+      }
       await pc.setLocalDescription(type === "offer" ? await pc.createOffer() : await pc.createAnswer())
       stage = "address"
-      const sdp = await gather(pc)
+      const sdp = await gather(pc, undefined, candidates)
+      pc.onicecandidate = null
+      events.gathered?.()
       stage = "send"
       socket.send(await pair.seal(type, sdp))
       stage = mac ? "answer" : "direct"
