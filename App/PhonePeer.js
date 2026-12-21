@@ -72,19 +72,110 @@ globalThis.PhonePeer = (() => {
 
   const failureStages = ["read", "remote", "description", "address", "send"]
 
+  // Only a previously approved channel can convey a one-use key for this background trip.
+  // The original QR secret never authorizes a replacement connection.
   async function connect(base, secret, mac, events) {
+    let active, pending, closed = false
+    function clearPending() {
+      const old = pending
+      pending = null
+      if (!old) return
+      old.key = null
+      clearTimeout(old.expiry)
+      clearTimeout(old.probe)
+      if (old !== active) old.link?.close()
+    }
+    function close(stage) {
+      if (closed) return
+      closed = true
+      clearPending()
+      active?.link.close()
+      events.close(stage)
+    }
+    function arm(key) {
+      pending = {key, until:Date.now()+60000, expiry:setTimeout(() => close("connected"),60000)}
+      if (mac) replace(pending)
+    }
+    function resumed() {
+      if (!pending) return
+      if (Date.now() >= pending.until) return close("connected")
+      clearPending()
+      events.resumed?.()
+    }
+    async function replace(attempt) {
+      if (pending !== attempt || attempt.started) return
+      attempt.started = true
+      try {
+        const next = await dial(base, attempt.key, mac, callbacks(attempt))
+        if (attempt !== pending) return next.close()
+        attempt.link = next
+      } catch {
+        if (pending === attempt && (!mac || !active)) close("connected")
+      }
+    }
+    function callbacks(attempt) {
+      return {
+        ...events,
+        ready() { if (attempt === active) events.ready?.() },
+        ended() { if (attempt === active) close("connected") },
+        paused(key) { if (mac && !pending && events.canResume?.()) arm(key) },
+        resumed,
+        open(dc) {
+          if (attempt === active) return events.open(dc)
+          if (attempt !== pending || Date.now() >= attempt.until) return dc.close()
+          const previous = active
+          active = attempt
+          previous?.link.close()
+          events.open(dc)
+          resumed()
+        },
+        close(stage) {
+          if (closed) return
+          if (attempt === pending && (!mac || !active)) return close(stage)
+          if (attempt !== active) return
+          active = null
+          if (!pending) return close(stage)
+          if (!mac && pending.returning) replace(pending)
+        }
+      }
+    }
+    active = {}
+    active.link = await dial(base, secret, mac, callbacks(active))
+    return {
+      close,
+      background(hidden) {
+        if (closed) return
+        if (!events.canResume?.()) return active?.link.background(hidden)
+        if (hidden) {
+          if (pending) return
+          arm(Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2,"0")).join(""))
+          active.link.background(true, pending.key)
+        } else if (pending && !pending.returning) {
+          if (Date.now() >= pending.until) return close("connected")
+          const attempt = pending
+          attempt.returning = true
+          if (!active) return replace(attempt)
+          attempt.probe = setTimeout(() => replace(attempt), 1500)
+          active.link.background(false)
+        } else if (!pending) events.resumed?.()
+      }
+    }
+  }
+
+  async function dial(base, secret, mac, events) {
     const pair = await room(secret)
     const pc = new RTCPeerConnection({iceServers:[]})
     const socket = new WebSocket(base + "/pair/" + pair.id + (mac ? "/mac" : "/phone"))
     let channel, closed = false, received = false, ping, last = Date.now()
-    let pausedUntil = 0
-    function background(hidden) {
+    let pausedUntil = 0, acknowledge = false
+    function background(hidden, key) {
       if (mac || closed || channel?.readyState !== "open") return close()
       if (pausedUntil && Date.now() >= pausedUntil) return close()
       if (hidden === !!pausedUntil) return
       last = Date.now()
       pausedUntil = hidden ? last + 60000 : 0
-      channel.send(hidden ? "pause" : "resume")
+      try { channel.send(hidden ? (key ? "pause:" + key : "pause") : "resume") }
+      catch { close() }
     }
     let stage = "signal"
     const deadline = setTimeout(close, 90000)
@@ -103,6 +194,7 @@ globalThis.PhonePeer = (() => {
       channel = dc
       dc.binaryType = "arraybuffer"
       dc.onopen = () => {
+        if (closed) return dc.close()
         stage = "connected"
         clearTimeout(deadline)
         last = Date.now()
@@ -121,15 +213,22 @@ globalThis.PhonePeer = (() => {
         if (closed) return
         if (pausedUntil && Date.now() >= pausedUntil) return close()
         last = Date.now()
-        if (mac && e.data === "pause") {
-          if (!pausedUntil) pausedUntil = last + 60000
+        if (mac && e.data === "bye") return events.ended()
+        if (mac && (e.data === "pause" || (typeof e.data === "string" && /^pause:[a-f0-9]{64}$/.test(e.data)))) {
+          if (!pausedUntil) {
+            pausedUntil = last + 60000
+            acknowledge = e.data !== "pause"
+            if (acknowledge) events.paused(e.data.slice(6))
+          }
           return
         }
         if (mac && e.data === "resume") {
           pausedUntil = 0
-          dc.send("ping")
+          events.resumed()
+          dc.send(acknowledge ? "resumed" : "ping")
           return
         }
+        if (!mac && e.data === "resumed") return events.resumed()
         if (mac && pausedUntil) return
         if (e.data !== "ping") events.message(e.data)
       }

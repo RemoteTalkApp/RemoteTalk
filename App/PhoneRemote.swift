@@ -63,11 +63,19 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
         let socket = origin.absoluteString.replacingOccurrences(of: "^http", with: "ws", options: .regularExpression)
         let host = """
         const post = s => window.webkit.messageHandlers.remote.postMessage(s)
-        let channel
-        window.reply = value => { if (channel?.readyState === "open") channel.send(JSON.stringify(value)) }
+        let channel, latest, approved = false
+        window.reply = value => {
+            if (value.kind === "connected") approved = true
+            latest = JSON.stringify({...value, reconnect: approved})
+            if (channel?.readyState === "open") channel.send(latest)
+        }
         PhonePeer.connect("\(socket)", "\(token)", true, {
             ready() {post("ready")},
-            open(dc) {channel = dc},
+            canResume() {return approved},
+            open(dc) {
+                channel = dc
+                if (approved) dc.send(latest)
+            },
             close(stage) {post("closed:" + stage)},
             message(data) {
                 if (typeof data === "string" && data.startsWith("edit:") && data.length <= 16512) post(data)
