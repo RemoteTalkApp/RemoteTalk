@@ -9,7 +9,7 @@ struct PhoneInput {
     private(set) var text = ""
     private(set) var cursor = 0
     private(set) var reviewID: UUID?
-    var reviewing: Bool { reviewID != nil }
+    var reviewing: Bool { reviewID != nil && !recording && pending == nil }
 
     mutating func approve() { approved = true }
     mutating func disconnect() { self = PhoneInput() }
@@ -20,9 +20,15 @@ struct PhoneInput {
         approved = wasApproved
     }
 
+    // Abort only the current hold. The unsent draft and its insertion point survive.
+    mutating func cancelCapture() {
+        recording = false
+        pending = nil
+        pcm = Data()
+    }
+
     mutating func start() -> Bool {
         guard approved, !recording, pending == nil else { return false }
-        cancel()
         recording = true
         return true
     }
@@ -30,7 +36,7 @@ struct PhoneInput {
     mutating func append(_ chunk: Data) -> Bool {
         guard recording else { return false }
         guard !chunk.isEmpty, chunk.count.isMultiple(of: 2), chunk.count <= 60 * 32_000 - pcm.count else {
-            cancel()
+            cancelCapture()
             return false
         }
         pcm.append(chunk)
@@ -48,17 +54,19 @@ struct PhoneInput {
     }
 
     mutating func review(_ draft: String, id: UUID) -> Bool {
-        guard pending == id, let line = Draft.clean(draft), line.utf8.count <= 8192 else { return false }
+        guard pending == id, let line = Draft.clean(draft),
+              text.utf8.count + line.utf8.count <= 8192 else { return false }
+        let prefix = String(text.prefix(cursor)) + line
+        text = prefix + String(text.dropFirst(cursor))
+        cursor = min(prefix.count, text.count)
         pending = nil
         reviewID = id
-        text = line
-        cursor = line.count
         return true
     }
 
     // Textarea selection offsets use UTF-16. Remote buttons operate on whole characters.
     mutating func replaceDraft(_ value: String, cursorUTF16: Int, id: UUID) -> Bool {
-        guard approved, reviewID == id, value.utf8.count <= 8192,
+        guard approved, reviewing, reviewID == id, value.utf8.count <= 8192,
               value.unicodeScalars.allSatisfy({ scalar in
                   switch scalar.value {
                   case 0...9, 11...31, 127...159, 0x2028, 0x2029: return false

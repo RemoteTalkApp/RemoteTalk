@@ -138,14 +138,25 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
         reply(reason)
     }
 
+    private func cancelCapture(_ reason: String) {
+        watchdog?.cancel()
+        if input.recording { abort?() }
+        input.cancelCapture()
+        if input.reviewing { updateDraft?(input.text) }
+        reply(reason)
+    }
+
     func failRecognition(_ id: UUID) {
-        if input.pending == id { cancel("failed") }
+        if input.pending == id { cancelCapture("failed") }
     }
 
     @discardableResult
     func finishRecognition(_ id: UUID, draft: String, target: DraftTarget?) -> Bool {
+        let continuing = input.reviewID != nil
         guard input.review(draft, id: id) else { return false }
-        destination = target
+        // A later hold cannot silently redirect an earlier unsent instruction.
+        if !continuing { destination = target }
+        updateDraft?(input.text)
         reply("draft")
         return true
     }
@@ -178,25 +189,24 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
             guard input.recording else { return }
             guard let chunk = Data(base64Encoded: String(key.dropFirst(4))), input.append(chunk) else {
                 abort?()
-                cancel("failed")
+                cancelCapture("failed")
                 return
             }
         } else if key == "start" {
             guard !input.recording, input.pending == nil else { return }
             guard submission == nil else { reply("busy"); return }
             guard begin?() == true else { reply("busy"); return }
-            destination = nil
             _ = input.start()
             watchdog = Task { [weak self] in
                 try? await Task.sleep(for: .seconds(65))
-                if !Task.isCancelled { self?.cancel("failed") }
+                if !Task.isCancelled { self?.cancelCapture("failed") }
             }
             reply("recording")
-        } else if key == "cancel" {
-            cancel()
+        } else if key == "cancel", input.recording {
+            cancelCapture("cancelled")
         } else if key == "finish", input.recording {
             watchdog?.cancel()
-            guard let capture = input.finish() else { abort?(); cancel("short"); return }
+            guard let capture = input.finish() else { abort?(); cancelCapture("short"); return }
             reply("processing")
             end?(capture.pcm, capture.id)
         } else if key.hasPrefix("hold:"), !input.recording, input.pending == nil {

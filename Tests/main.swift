@@ -860,6 +860,37 @@ do {
 
 do {
     var link = PhoneInput()
+    link.approve()
+    let pcm = Data(repeating: 1, count: 3200)
+    func hold() -> UUID {
+        precondition(link.start() && link.append(pcm))
+        return link.finish()!.id
+    }
+    let first = hold()
+    check(link.review("A🐞B", id: first), "dictate the first part of a phone draft")
+    link.edit("left")
+    link.edit("newline")
+    let cancelled = hold()
+    check(!link.reviewing && link.takeDraft() == nil &&
+          !link.replaceDraft("stale", cursorUTF16: 0, id: first), "lock unsent text during recognition")
+    link.cancelCapture()
+    check(link.reviewing && link.text == "A🐞\nB" && link.cursor == 3 &&
+          !link.review("late", id: cancelled), "cancel only this hold, including late results")
+    let oversized = hold()
+    check(!link.review(String(repeating: "x", count: 8192), id: oversized), "limit the combined draft")
+    link.cancelCapture()
+    let next = hold()
+    check(link.review("继续", id: next) && link.cursor == 5 &&
+          !link.replaceDraft("old", cursorUTF16: 0, id: first), "insert at the saved cursor and retire stale edits")
+    let third = hold()
+    check(link.review("测试", id: third) && link.takeDraft() == "A🐞\n继续测试B" &&
+          link.takeDraft() == nil, "OK consumes all dictated segments once")
+    let fresh = hold()
+    check(link.review("new", id: fresh) && link.text == "new", "start fresh after submission")
+}
+
+do {
+    var link = PhoneInput()
     let audio = Data(repeating: 1, count: 3200)
     check(!link.replaceDraft("x", cursorUTF16: 1, id: UUID()), "ignore unpaired keyboard input")
     link.approve()
