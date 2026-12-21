@@ -46,6 +46,7 @@ nav a,nav button{display:flex;align-items:center;min-height:44px}
 .prompt{border-top:1px solid #294147;margin-top:4.4cqw;padding:4.1cqw 0 0 5cqw;position:relative;min-height:14cqw}
 .prompt:before{content:"›";position:absolute;left:0;color:var(--mint);font:600 5cqw/4.3cqw sans-serif}
 .prompt span:after{display:inline-block;content:"";width:1.5cqw;height:3.35cqw;background:var(--mint);margin-left:.8cqw;vertical-align:-.45cqw}
+.voice-remote{position:absolute;width:43%;left:5%;bottom:-3%;filter:drop-shadow(0 2cqw 2cqw #000a)}
 .handset{position:absolute;bottom:0;right:0;background:#eaf4f0;color:var(--ink);width:46%;border:1cqw solid #3c5e5f;border-radius:6cqw;padding:3cqw;box-shadow:0 3cqw 8cqw #0007,inset 0 0 0 .25cqw #fff}
 .phone-title{display:flex;align-items:center;gap:1.4cqw;font-weight:650;font-size:3.25cqw;letter-spacing:-.03em}
 .phone-title img{width:5cqw;height:5cqw;border-radius:1cqw}
@@ -171,9 +172,10 @@ figcaption{margin-top:30px}
 .plans li:before{content:"✓";color:var(--teal);position:absolute;left:0}
 .plans li+li{margin-top:9px}
 .plans small{font-size:16px;margin-top:auto}
-.offer{margin:20px 0 14px}
-.price{color:var(--teal);font-size:23px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 20px;font-variant-numeric:tabular-nums}
-.price span{white-space:nowrap}
+.offer{margin:20px 0 14px;align-items:center}
+.price{color:var(--teal);font-size:23px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.buy-pro{display:inline-flex;align-items:center;gap:14px;min-height:46px;border-radius:32px;padding:10px 22px;background:var(--teal);color:white;font-weight:600}
+.buy-pro:hover{background:#004b3c}
 #comparison{margin-top:12px}
 table{margin-top:40px;border-collapse:collapse;width:100%;table-layout:fixed}
 th,td{border-bottom:1px solid var(--line);padding:15px 10px}
@@ -292,10 +294,9 @@ footer .brand{color:var(--paper)}
  #pricing .offer{grid-row:3;margin:18px 0 0}
  #pricing h2{margin-bottom:6px}
  .plans small{font-size:14px;margin-top:9px;text-wrap:pretty}
- .offer{gap:6px 12px}
- .offer h3{font-size:18px}
- .offer b{font-size:15px;color:var(--soft);font-weight:500}
- .price{font-size:clamp(16px,4.5vw,18px);column-gap:12px}
+ .offer{display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+ .offer h3{font-size:16px}
+ .buy-pro{grid-area:1/2/3/3;font-size:16px;padding:10px 16px;gap:8px}
  #pricing p{font-size:16px;margin-top:6px}
  th,td{font-size:14px;padding:13px 4px}
  th:first-child{width:54%;padding-right:12px}

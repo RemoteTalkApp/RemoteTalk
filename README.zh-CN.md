@@ -130,7 +130,7 @@ iTerm2 位于前台时, 每次长按只切换一次. 在 **按键设置 > iTerm2
 | 从 Codex CLI 和 Claude Code 提交前的改词中学习 | 不含 | 手动开启 |
 | AI ASR, AI 整理和 AI 建议 | 不含 | 可选, 需自备密钥 |
 
-**官方版可试用 Pro 7 天, 暂未公开销售.** 项目词库和本机自学习无需 API 密钥. 如果选择云端功能, 服务商可能另行收费. [查看完整版本对比](https://remotetalkapp.com/?lang=zh#editions).
+**官方版可免费试用 Pro 7 天, 也可以直接[购买 Pro](https://remotetalkapp.com/checkout/?lang=zh).** 项目词库和本机自学习无需 API 密钥. 如果选择云端功能, 服务商可能另行收费. [查看完整版本对比](https://remotetalkapp.com/?lang=zh#editions).
 
 ### Pro 怎样从终端改词中学习
 

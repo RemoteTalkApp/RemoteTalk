@@ -130,7 +130,7 @@ This repository contains **Basic**. [Watch the Basic demo (32s)](https://remotet
 | Learn from edits in Codex CLI and Claude Code | — | Opt-in |
 | AI ASR, AI Cleanup and AI Suggestions | — | Optional, bring your own key |
 
-**Try Pro free for seven days in the official app. Public sales have not opened yet.** Its project dictionaries and local learning work without an API key. Optional cloud features may incur provider fees. [Compare editions](https://remotetalkapp.com/#editions).
+**Try Pro free for seven days in the official app or [buy Pro](https://remotetalkapp.com/checkout/).** Its project dictionaries and local learning work without an API key. Optional cloud features may incur provider fees. [Compare editions](https://remotetalkapp.com/#editions).
 
 ### Learning from an edit in Pro
 
