@@ -12,8 +12,8 @@
 <meta property="og:description" content="Dictate prompts to Codex CLI and Claude Code on Mac. Switch iTerm2 tabs and panes with your phone or Bluetooth voice remote, even in free RemoteTalk Basic.">
 <meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=3da00498fc">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=6a5a30c5c1">
-<script defer src="site.js?v=6d1ea642f2"></script>
+<link rel="stylesheet" href="style.css?v=914eeaa4db">
+<script defer src="site.js?v=cfc1c5262f"></script>
 </head>
 <body>
 <header id="top">
@@ -41,11 +41,11 @@
     <h1><span data-zh="让代码">Talk to your</span><br><span data-zh="听你的">terminal</span></h1>
     <p data-zh="用手机或蓝牙遥控器给 Codex CLI 和 Claude Code 口述指令. 松开后核对草稿, 按 OK 发送. 长按方向键就能切换 iTerm2 标签页和分屏.">Dictate to Codex CLI and Claude Code with your phone or Bluetooth remote. Release to review your draft, then press OK to send. Hold the D-pad to switch iTerm2 tabs and panes.</p>
     <div class="hero-actions">
-     <a id="watch" class="primary" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5a1 1 0 0 1 1.5-.9l9.1 5.5a1 1 0 0 1 0 1.8l-9.1 5.5a1 1 0 0 1-1.5-.9Z"/></svg><span data-zh="观看 Basic 演示">Watch Basic</span><time>0:32</time></a>
-     <a id="build" href="https://github.com/RemoteTalkApp/RemoteTalk#build-and-run" class="secondary" data-zh="获取 Basic 源码 ↗">Build Basic ↗</a>
+     <a id="download" class="primary" href="https://github.com/RemoteTalkApp/RemoteTalk/releases/download/v0.6.4/RemoteTalk-0.6.4-arm64.zip"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg><span data-zh="免费下载 Mac 版">Download for Mac</span></a>
+     <a id="watch" class="secondary" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5a1 1 0 0 1 1.5-.9l9.1 5.5a1 1 0 0 1 0 1.8l-9.1 5.5a1 1 0 0 1-1.5-.9Z"/></svg><span data-zh="观看演示">Watch demo</span><time>0:32</time></a>
     </div>
     <div class="requirement"><a href="#compatibility" data-zh="查看兼容的蓝牙遥控器">Compatible Bluetooth remotes</a> · <a href="#phone-remote" data-zh="没有遥控器? 试试手机">No remote? Try your phone</a></div>
-    <div class="availability"><span class="dot"></span><span data-zh="Basic 免费开源">Free, open-source Basic</span><i></i>macOS 14+<i></i>Apple silicon</div>
+    <div class="availability"><span class="dot"></span><span data-zh="免费 Basic · 0.6.4">Free Basic · 0.6.4</span><i></i>macOS 14+<i></i>Apple silicon</div>
    </div>
    <div class="workflow" aria-hidden="true">
     <div class="terminal">
@@ -122,7 +122,7 @@
     </div>
   <details id="pro-preview">
    <summary data-zh="查看 Pro 界面">Preview the Pro interface</summary>
-   <figure><img id="pro-view" loading="lazy" width="620" height="630" src="assets/app-en.png?v=7e33370f03" alt="RemoteTalk Pro with AI cleanup and project dictionaries"><figcaption data-zh="RemoteTalk Pro 内测版, 使用示例指令.">RemoteTalk Pro preview with a sample prompt.</figcaption></figure>
+   <figure><img id="pro-view" loading="lazy" width="620" height="630" src="assets/app-en.png?v=7e33370f03" alt="RemoteTalk Pro with AI cleanup and project dictionaries"><figcaption data-zh="RemoteTalk Pro, 使用示例指令.">RemoteTalk Pro preview with a sample prompt.</figcaption></figure>
   </details>
  </section>
  <section id="accuracy" aria-labelledby="accuracy-title">
@@ -180,7 +180,7 @@
   <h2 id="compare-heading" data-zh="Basic 和 Pro 有什么区别?">Basic or Pro?</h2>
   <p data-zh="Basic 免费提供本地识别, 开发词典和 iTerm2 方向键切换. Pro 增加项目词库和带状态的会话列表. 这些功能都无需 API 密钥.">Basic includes on-device dictation, a developer dictionary and iTerm2 navigation. Pro adds project dictionaries and a session list with status. All of these work without an API key.</p>
   <table aria-labelledby="compare-heading">
-   <thead><tr><th scope="col" data-zh="功能">Feature</th><th scope="col">Basic<small data-zh="免费开源 (MIT)">Free, open source (MIT)</small></th><th scope="col">Pro<small data-zh="内测中">Private testing</small><small><a href="#pricing" data-zh="早鸟价 ↓">Pricing ↓</a></small></th></tr></thead>
+   <thead><tr><th scope="col" data-zh="功能">Feature</th><th scope="col">Basic<small data-zh="免费开源 (MIT)">Free, open source (MIT)</small></th><th scope="col">Pro<small data-zh="免费试用 7 天">7-day free trial</small><small><a href="#pricing" data-zh="早鸟价 ↓">Pricing ↓</a></small></th></tr></thead>
    <tbody>
     <tr><th scope="row" data-zh="本地识别和内置开发词典">On-device dictation and built-in developer vocabulary</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="用手机或蓝牙遥控器核对, 编辑和发送指令">Review, edit and send from your phone or Bluetooth remote</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
@@ -202,10 +202,10 @@
     <p data-zh="海外 US$9.90">China ¥29.90</p>
    </div>
    <div>
-    <h3 data-zh="Pro 仍在内测, 暂未开放购买.">Pro is in private testing. Sales haven’t opened.</h3>
-    <p data-zh="受邀用户验证邮箱后可免费试用 7 天, 无需绑卡. 试用到期自动回到 Basic, 不会扣费.">Invited testers get 7 days free after email verification. No card is required. After the trial, the app returns to Basic at no charge.</p>
+    <h3 data-zh="Pro 可试用, 暂未公开销售.">Try Pro free before public sales open.</h3>
+    <p data-zh="官方版默认免费使用 Basic. 点 &quot;升级 Pro&quot; 可验证邮箱试用 7 天, 无需绑卡. 已有激活码? 选 &quot;已购买 · 激活 Pro&quot; 直接激活.">The official app starts in free Basic. Choose Upgrade to Pro to try it for seven days by email, with no card required. Already have a key? Select Activate purchased Pro.</p>
     <p data-zh="一次买断, 可同时用于两台 Mac, 含一年更新, 不自动续费. 已获授权的版本可永久使用. 价格仅含软件, 可使用自己的手机或兼容的蓝牙遥控器.">Pay once for two Macs and one year of updates. Keep using covered versions indefinitely. No automatic renewal. The price covers software only. Use your own phone or a compatible Bluetooth remote.</p>
-    <p data-zh="开放购买后, Paddle 会在结账时显示适用税费和最终金额. 可选的云端功能需自备 API 密钥, 服务商可能另行收费.">When sales open, Paddle will show applicable taxes and the final price at checkout. Optional cloud features require your own API key and may incur provider fees.</p>
+    <p data-zh="Paddle 会在结账时显示适用税费和最终金额. 可选的云端功能需自备 API 密钥, 服务商可能另行收费.">Paddle shows applicable taxes and the final price at checkout. Optional cloud features require your own API key and may incur provider fees.</p>
     <div class="policies">
      <a data-local href="terms/" data-zh="服务条款">Terms of Service</a>
      <a data-local href="refund/" data-zh="退款政策">Refund Policy</a>
@@ -284,7 +284,7 @@
     <article id="phone-remote">
      <h3 id="phone-preview" data-zh="没有遥控器? 先用手机试试">No remote? Try your phone</h3>
      <p data-zh="Basic 和 Pro 都支持直接用手机浏览器口述和修改指令, 无需安装手机 App.">In both Basic and Pro, you can dictate and edit prompts in your phone browser. No mobile app required.</p>
-     <p><a class="secondary" id="phone-build" href="https://github.com/RemoteTalkApp/RemoteTalk#build-and-run" data-zh="编译并打开最新版 Basic">Build and open the latest Basic</a><span data-zh=", 或打开 Pro. 两端接入同一可信 Wi-Fi, 配对时需联网. 在 Mac 点 &quot;连接手机&quot;."> or open Pro. Join the same trusted Wi-Fi with internet access for pairing. Click Connect Phone on your Mac.</span></p>
+     <p><a class="secondary" id="phone-build" href="https://github.com/RemoteTalkApp/RemoteTalk/releases/download/v0.6.4/RemoteTalk-0.6.4-arm64.zip" data-zh="下载 Mac 版">Download for Mac</a><span data-zh=", 解压后将 RemoteTalk 拖入应用程序并打开. 手机和 Mac 接入同一可信 Wi-Fi, 配对时需联网. 在 Mac 点 &quot;连接手机&quot;.">, unzip it and drag RemoteTalk to Applications. Open it, join the same trusted Wi-Fi on both devices and click Connect Phone. Pairing requires internet access.</span></p>
      <p data-zh="用手机扫码, 在浏览器中允许使用麦克风. 核对两端的六位码, 一致后在 Mac 上点允许.">Scan the QR code with your phone and allow microphone access in the browser. Approve on your Mac only if the six digits match.</p>
      <p data-zh="选中终端里的 Codex 或 Claude 输入框. 在手机上按住说话, 试试 &quot;只列出改动的文件&quot;. 松开后轻点草稿修改, 点完成保存, 按 OK 发送.">Focus a Codex or Claude prompt in your terminal. Hold to talk and say “List only the changed files.” Release, tap the draft to edit, then tap Done to save and OK to send.</p>
     </article>
@@ -293,9 +293,11 @@
     <details open><summary data-zh="支持哪些设备?">What hardware do I need?</summary><p data-zh="需要运行 macOS 14 或更高版本的 Apple 芯片 Mac. 已实测 iPhone. 安卓手机可尝试用 Chrome 打开, 尚未做真机验证. 已测试小米蓝牙遥控器 2 和 G9N9N 蓝牙遥控器. 其他型号的语音和按键功能尚未验证.">Use an Apple silicon Mac with macOS 14 or later. We’ve tested iPhone. You can try Chrome on Android, but we haven’t tested an Android device yet. We’ve tested the Xiaomi Bluetooth Remote 2 and G9N9N. Voice and button support on other models is unverified.</p></details>
     <details><summary data-zh="支持哪些应用?">Where can I dictate?</summary><p data-zh="支持 Terminal, iTerm2, Ghostty, kitty, Alacritty, WezTerm 和 Warp. 换行等快捷键可能因终端而异. 其他应用可手动复制草稿.">RemoteTalk targets Terminal, iTerm2, Ghostty, kitty, Alacritty, WezTerm and Warp. Shortcuts can vary. For other apps, copy the draft manually.</p></details>
     <details><summary data-zh="需要更改系统麦克风吗?">Do I need to change my Mac’s microphone?</summary><p data-zh="不用, 也无需另装输入法. 手机遥控使用手机麦克风, 蓝牙遥控器使用自带麦克风. 耳机或内置麦克风可以照常使用. 按提示允许辅助功能和语音识别. 蓝牙遥控器另需蓝牙权限, 部分按键需要输入监控.">No. You can also keep your usual input method. RemoteTalk uses the microphone in your phone or Bluetooth remote. You can keep using your headset or built-in microphone. Allow Accessibility and Speech Recognition when prompted. A physical remote also needs Bluetooth and some buttons require Input Monitoring.</p></details>
-    <details><summary data-zh="可以免费试用 Pro 吗?">Can I try Pro for free?</summary><p data-zh="Pro 仍在内测. 受邀用户在应用内验证邮箱即可试用 7 天, 无需绑卡. 到期后自动回到 Basic, 词库和设置仍保留.">Pro is in private testing. Invited users can verify their email in the app for a seven-day trial. No card is required. When the trial ends, the app returns to Basic and keeps your dictionaries and settings.</p></details>
-    <details><summary data-zh="如何更新?">How do updates work?</summary><p data-zh="自行编译的 Basic 需要手动更新. 官网直装版计划通过 Sparkle 每天检查一次更新, 符合条件的新版会在退出时安装. 可在应用内关闭自动检查或下载.">Update a source build of Basic manually. The planned direct download uses Sparkle to check daily and install eligible updates when you quit. You can turn automatic checks or downloads off in the app.</p></details>
-    <details><summary data-zh="如何安装 Basic?">How do I install Basic?</summary><p data-zh="可按 GitHub 上的步骤在 Mac 上编译 Basic. 暂未提供预编译安装包.">Follow the instructions on GitHub to build Basic on your Mac. A prebuilt installer is not yet available.</p><a class="underline" href="https://github.com/RemoteTalkApp/RemoteTalk" data-zh="查看 Basic 源码和编译说明 ↗">Get the source and build instructions ↗</a></details>
+    <details><summary data-zh="可以免费试用 Pro 吗?">Can I try Pro for free?</summary><p data-zh="在官方版中点 &quot;升级 Pro&quot;, 验证邮箱即可试用 7 天, 无需绑卡. 试用期间启动时需联网. 到期后自动回到 Basic, 词库和设置仍保留.">Choose Upgrade to Pro in the official app and verify your email for a seven-day trial. Connect to the internet at launch during the trial. No card is required. When the trial ends, the app returns to Basic and keeps your dictionaries and settings.</p></details>
+    <details><summary data-zh="如何更新?">How do updates work?</summary><p data-zh="自行编译的 Basic 需要手动更新. 官方版默认通过 Sparkle 每天检查一次更新, 符合条件的新版会在退出时安装. 可在应用内关闭自动检查或下载.">Update a source build of Basic manually. The official app uses Sparkle to check daily and install eligible updates when you quit. You can turn automatic checks or downloads off in the app.</p></details>
+    <details><summary data-zh="如何安装 Basic 和激活 Pro?">How do I install Basic and activate Pro?</summary><p data-zh="先退出旧版. 解压已签名并经 Apple 公证的 ZIP, 将 RemoteTalk 拖入应用程序并打开. Basic 无需注册. 自编译版用户请改用官方版, 按提示重新授权. 有激活码时点 &quot;升级 Pro&quot;, 选择 &quot;已购买 · 激活 Pro&quot;, 输入激活码并点 &quot;激活&quot;.">Quit any older copy. Unzip the signed and notarized app, drag RemoteTalk to Applications and open it. Basic needs no account. If you built from source, switch to the official app and grant permissions again if prompted. Choose Upgrade to Pro, select Activate purchased Pro, enter your key and click Activate.</p>
+     <a class="underline" href="https://github.com/RemoteTalkApp/RemoteTalk/releases/download/v0.6.4/RemoteTalk-0.6.4-arm64.zip" data-zh="下载官方版 (ZIP)">Download the official ZIP</a> · <a id="build" href="https://github.com/RemoteTalkApp/RemoteTalk#build-and-run" class="secondary" data-zh="获取 Basic 源码 ↗">Build Basic ↗</a>
+    </details>
    </div>
  </section>
 </main>

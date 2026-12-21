@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong> ·
+  <a href="https://github.com/RemoteTalkApp/RemoteTalk/releases/download/v0.6.4/RemoteTalk-0.6.4-arm64.zip">下载官方版 0.6.4 (ZIP)</a> ·
   <a href="#编译和运行">编译和运行</a> ·
   <a href="https://remotetalkapp.com/?lang=zh#demo">观看 Basic 演示 (32 秒)</a> ·
   <a href="#basic-和-pro-对比">Basic 和 Pro 对比</a> ·
@@ -45,9 +46,17 @@ RemoteTalk 是一款 Mac 菜单栏应用, 可以[用手机试用](#说出第一�
 
 其他遥控器需支持 Android TV 蓝牙语音协议 (ATVV) 1.0、16 kHz IMA ADPCM 音频和按住说话模式. 蓝牙配对成功不代表语音可用. 通用遥控器保留原生按键功能. 暂不支持 Apple TV 的 Siri Remote.
 
+## 下载官方版
+
+[下载 RemoteTalk 0.6.4 (ZIP)](https://github.com/RemoteTalkApp/RemoteTalk/releases/download/v0.6.4/RemoteTalk-0.6.4-arm64.zip) · [版本说明与 SHA-256 校验文件](https://github.com/RemoteTalkApp/RemoteTalk/releases/tag/v0.6.4)
+
+1. 在 Apple 芯片 Mac (macOS 14+) 上解压 ZIP. 将已签名并经 Apple 公证的 RemoteTalk 拖入应用程序文件夹, 再打开.
+2. 启动后即可免费使用 Basic, 无需注册. 官方版通过 Sparkle 检查更新.
+3. 有激活码时, 点 **升级 Pro** > **已购买 · 激活 Pro**, 输入完整的 `RT-` 激活码, 点 **激活**. 可直接激活, 无需先试用. 试用期间点剩余天数即可输入激活码.
+
 ## 编译和运行
 
-Basic 已开放源码, 暂未提供预编译安装包. 应用使用 Apple 系统框架, 无需安装第三方依赖包.
+这里的源码构建仅提供 Basic. 需要激活 Pro 或自动更新时, 请下载上面的官方版. 应用使用 Apple 系统框架, 无需安装第三方依赖包.
 
 如果尚未安装 Apple 命令行工具, 先运行 `xcode-select --install` 并完成安装. 构建已在 Apple Swift 6.1.2 下验证.
 
@@ -121,7 +130,7 @@ iTerm2 位于前台时, 每次长按只切换一次. 在 **按键设置 > iTerm2
 | 从 Codex CLI 和 Claude Code 提交前的改词中学习 | 不含 | 手动开启 |
 | AI ASR, AI 整理和 AI 建议 | 不含 | 可选, 需自备密钥 |
 
-**Pro 仍在内测.** 项目词库和本机自学习无需 API 密钥. 如果选择云端功能, 服务商可能另行收费. [查看完整版本对比](https://remotetalkapp.com/?lang=zh#editions).
+**官方版可试用 Pro 7 天, 暂未公开销售.** 项目词库和本机自学习无需 API 密钥. 如果选择云端功能, 服务商可能另行收费. [查看完整版本对比](https://remotetalkapp.com/?lang=zh#editions).
 
 ### Pro 怎样从终端改词中学习
 
@@ -129,11 +138,11 @@ iTerm2 位于前台时, 每次长按只切换一次. 在 **按键设置 > iTerm2
 
 提交钩子是 CLI 每次提交时运行的本机命令. Pro 将语音草稿输入终端后, 只比对同一分屏的下一次提交, 最多等待 3 分钟. 词对和简短语境保存在本机, 这次比对不会把改句发给 AI 服务. 关闭 **终端改词** 可暂停比对, 移除 CLI 中的钩子配置可停止调用本机命令. 使用 Basic 无需配置钩子.
 
-### 从自编译 Basic 参加 Pro 内测
+### 从自编译 Basic 切换到官方版
 
-1. 自编译版没有试用入口或自动更新. 收到官方内测包后, 记下原来的按键设置和松键等待时间, 用 **退出** 关闭旧版. 保留旧版作为备份, 只运行一份应用.
-2. 按邀请说明安装官方包. 先用 Basic 检查语言、遥控器和按键, 按 macOS 提示重新授权. 在终端里说一句话, 确认松开只填入草稿.
-3. 点 **升级 Pro** > **邮箱验证 · 免费试用**, 获取并输入 6 位验证码. 验证成功后开始 7 天试用, 无需绑卡或 API 密钥. 用一个经常识别错的项目名测试词库, 在 iTerm2 长按 OK 试试会话列表.
+1. 自编译版没有试用入口或自动更新. 记下原来的按键设置和松键等待时间, 用 **退出** 关闭旧版. 保留旧版作为备份, 只运行一份应用.
+2. 按[下载官方版](#下载官方版)的步骤安装. 有激活码可直接激活, 跳过邮箱试用. 先用 Basic 检查语言、遥控器和按键, 按 macOS 提示重新授权. 在终端里说一句话, 确认松开只填入草稿.
+3. 如需试用, 点 **升级 Pro** > **邮箱验证 · 免费试用**, 获取并输入 6 位验证码. 验证成功后开始 7 天试用, 无需绑卡或 API 密钥. 用一个经常识别错的项目名测试词库, 在 iTerm2 长按 OK 试试会话列表.
 4. 到期后, 同一个应用自动回到 Basic. 项目词库保留, Pro 规则暂停生效. 遇到问题请附上版本信息、macOS 版本、遥控器型号、终端、复现步骤和预期与实际结果, 发送到 [技术支持](mailto:support@remotetalkapp.com). 请勿附带指令、录音、密钥、蓝牙地址或个人路径.
 
 ### 项目名能写对几次?

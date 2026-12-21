@@ -84,7 +84,6 @@ function localize(locale) {
   if (!players.length) return;
   document.querySelector('#build').href = 'https://github.com/RemoteTalkApp/RemoteTalk' +
     (zh ? '/blob/main/README.zh-CN.md#编译和运行' : '#build-and-run');
-  document.querySelector('#phone-build').href = document.querySelector('#build').href;
   const app = document.querySelector('#app-view');
   app.alt = zh ? 'RemoteTalk Basic 界面和登录超时示例指令' : 'RemoteTalk Basic with a sample login timeout prompt';
   app.src = localizedMedia(app.getAttribute('src'), locale);

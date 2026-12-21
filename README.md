@@ -11,6 +11,7 @@
 
 <p align="center">
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="https://github.com/RemoteTalkApp/RemoteTalk/releases/download/v0.6.4/RemoteTalk-0.6.4-arm64.zip">Download 0.6.4 (ZIP)</a> ·
   <a href="#build-and-run">Build and run</a> ·
   <a href="https://remotetalkapp.com/#demo">Watch Basic (32s)</a> ·
   <a href="#basic-vs-pro">Basic vs Pro</a> ·
@@ -45,9 +46,17 @@ RemoteTalk is a Mac menu bar app. Try [your phone](#your-first-prompt) or use a 
 
 Other remotes must support Android TV Voice over Bluetooth (ATVV) 1.0, 16 kHz IMA ADPCM audio and hold-to-talk. Bluetooth pairing alone does not guarantee audio support. Generic remotes keep their native keys. Apple TV Siri Remote is unsupported.
 
+## Download the official app
+
+[Download RemoteTalk 0.6.4 (ZIP)](https://github.com/RemoteTalkApp/RemoteTalk/releases/download/v0.6.4/RemoteTalk-0.6.4-arm64.zip) · [Release notes and SHA-256 checksum](https://github.com/RemoteTalkApp/RemoteTalk/releases/tag/v0.6.4)
+
+1. On an Apple silicon Mac with macOS 14 or later, unzip the signed and notarized app. Drag RemoteTalk to Applications and open it.
+2. Start in free Basic without an account. The official app checks for updates with Sparkle.
+3. Already have a key? Choose **Upgrade to Pro** > **Activate purchased Pro**, enter your full `RT-` key and click **Activate**. You can skip the trial. During a trial, click the days remaining to enter your key.
+
 ## Build and run
 
-Basic is available as source. There is no prebuilt installer yet. The app uses Apple frameworks and has no package dependencies.
+The source build provides Basic only. Download the official app above for Pro activation or automatic updates. The app uses Apple frameworks and has no package dependencies.
 
 Install the Command Line Tools with `xcode-select --install` if needed. The build has been tested with Apple Swift 6.1.2.
 
@@ -121,7 +130,7 @@ This repository contains **Basic**. [Watch the Basic demo (32s)](https://remotet
 | Learn from edits in Codex CLI and Claude Code | — | Opt-in |
 | AI ASR, AI Cleanup and AI Suggestions | — | Optional, bring your own key |
 
-**Pro is in private testing.** Its project dictionaries and local learning work without an API key. Optional cloud features may incur provider fees. [Compare editions](https://remotetalkapp.com/#editions).
+**Try Pro free for seven days in the official app. Public sales have not opened yet.** Its project dictionaries and local learning work without an API key. Optional cloud features may incur provider fees. [Compare editions](https://remotetalkapp.com/#editions).
 
 ### Learning from an edit in Pro
 
@@ -129,11 +138,11 @@ Suppose the draft says `Open Cloud Code before lunch`. Change `Cloud Code` to `C
 
 The hook is a local command the CLI runs when you submit a prompt. After inserting a draft, Pro checks only the next submission from the same pane and stops waiting after three minutes. It keeps short word pairs and context cues locally. This comparison sends no edits to an AI service. Turn off **CLI edits** to pause comparisons. Remove the hook from the CLI configuration to stop running the command. Basic requires no hooks.
 
-### Moving from a source build to the Pro pilot
+### Moving from a source build to the official app
 
-1. The source build has no trial or automatic updater. Once invited, note your button mappings and release delay, then **Quit** Basic. Keep the old build as a backup. Run only one copy at a time.
-2. Install the official app following the invitation. In Basic, check the language, remote and buttons. Grant permissions again if macOS asks. Dictate a short prompt and confirm that releasing the mic only inserts a draft.
-3. Choose **Upgrade to Pro** > **Free trial by email**. Request and enter the six-digit code. The seven days begin on verification. No card or API key is needed. Try a frequently misheard project name in Dictionary and hold OK in iTerm2 to see the session list.
+1. The source build has no trial or automatic updater. Note your button mappings and release delay, then **Quit** Basic. Keep the old build as a backup. Run only one copy at a time.
+2. Follow [the installation steps](#download-the-official-app). If you have a key, you can skip the trial and activate directly. In Basic, check the language, remote and buttons. Grant permissions again if macOS asks. Dictate a short prompt and confirm that releasing the mic only inserts a draft.
+3. To try Pro, choose **Upgrade to Pro** > **Free trial by email**. Request and enter the six-digit code. The seven days begin on verification. No card or API key is needed. Try a frequently misheard project name in Dictionary and hold OK in iTerm2 to see the session list.
 4. The same app returns to Basic at expiry. Project dictionaries remain saved and Pro rules pause. [Email support](mailto:support@remotetalkapp.com) with the build, macOS version, remote model, terminal, steps and expected vs. actual results. Omit prompts, recordings, keys, Bluetooth addresses and personal paths.
 
 ### How often did the project name come out right?
