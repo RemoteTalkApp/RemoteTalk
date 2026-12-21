@@ -206,7 +206,8 @@ struct PhoneButton: View {
             Label(phone.state == .connected ? language.text("手机已连接", "Phone connected") :
                   language.text("连接手机", "Connect Phone"), systemImage: "iphone")
         }
-        .popover(isPresented: $visible) {
+        // A transient popover dismisses when a permission panel returns focus to the Mac.
+        .sheet(isPresented: $visible) {
             VStack(spacing: 14) {
                 Text(language.text("手机遥控器", "Phone Remote")).font(.headline)
                 switch phone.state {
