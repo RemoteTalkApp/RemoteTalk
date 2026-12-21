@@ -46,11 +46,30 @@ globalThis.PhonePeer = (() => {
     return lines.join("\r\n")
   }
 
+  // WebKit may publish mDNS candidates after the final ICE event, especially
+  // while a local-network permission dialog is open. Re-read the live SDP.
+  async function gather(pc, timeout = 15000) {
+    const start = performance.now()
+    while (pc.signalingState !== "closed") {
+      const elapsed = performance.now() - start
+      const sdp = pc.localDescription?.sdp || ""
+      const complete = pc.iceGatheringState === "complete"
+      if (elapsed >= timeout || ((complete || elapsed >= 3500) && sdp.split(/\r?\n/).some(local))) {
+        return direct(sdp)
+      }
+      await new Promise(resolve => setTimeout(resolve, Math.min(100, timeout - elapsed)))
+    }
+    throw Error("connection closed")
+  }
+
+  const failureStages = ["read", "remote", "description", "address", "send"]
+
   async function connect(base, secret, mac, events) {
     const pair = await room(secret)
     const pc = new RTCPeerConnection({iceServers:[]})
     const socket = new WebSocket(base + "/pair/" + pair.id + (mac ? "/mac" : "/phone"))
-    let channel, closed = false, exchanged = false, ping, last = Date.now()
+    let channel, closed = false, received = false, ping, last = Date.now()
+    let stage = "signal"
     const deadline = setTimeout(close, 90000)
     function close() {
       if (closed) return
@@ -60,13 +79,14 @@ globalThis.PhonePeer = (() => {
       socket.close()
       channel?.close()
       pc.close()
-      events.close()
+      events.close(stage)
     }
     function wire(dc) {
       if (channel || dc.label !== "remote") return close()
       channel = dc
       dc.binaryType = "arraybuffer"
       dc.onopen = () => {
+        stage = "connected"
         clearTimeout(deadline)
         last = Date.now()
         ping = setInterval(() => {
@@ -88,28 +108,47 @@ globalThis.PhonePeer = (() => {
       if (["failed", "closed", "disconnected"].includes(pc.connectionState)) close()
     }
     async function description(type) {
-      const ready = new Promise(resolve => {
-        pc.onicecandidate = e => { if (!e.candidate) resolve() }
-        setTimeout(resolve, 3500)
-      })
+      stage = "description"
       await pc.setLocalDescription(type === "offer" ? await pc.createOffer() : await pc.createAnswer())
-      await ready
-      socket.send(await pair.seal(type, direct(pc.localDescription.sdp)))
+      stage = "address"
+      const sdp = await gather(pc)
+      stage = "send"
+      socket.send(await pair.seal(type, sdp))
+      stage = mac ? "answer" : "direct"
     }
-    socket.onopen = () => events.ready?.()
+    socket.onopen = () => {
+      stage = mac ? "join" : "offer"
+      events.ready?.()
+    }
     socket.onmessage = async e => {
       try {
         if (mac && e.data === "joined") return await description("offer")
         const type = mac ? "answer" : "offer"
-        const sdp = direct(await pair.open(type, e.data))
+        // A successful exchange closes the socket before decryption may finish.
+        received = true
+        stage = "read"
+        const body = await pair.open(type, e.data)
+        if (mac && failureStages.some(key => body === "pairing-failure:" + key)) {
+          stage = "phone-" + body.split(":")[1]
+          return close()
+        }
+        const sdp = direct(body)
+        stage = "remote"
         await pc.setRemoteDescription({type, sdp})
         if (!mac) await description("answer")
-        exchanged = true
-      } catch { close() }
+        if (mac) stage = "direct"
+      } catch {
+        // Reuse the encrypted answer slot. Never send an exception, address or device ID.
+        if (!mac && !closed && socket.readyState === 1 && failureStages.includes(stage)) {
+          try {
+            socket.send(await pair.seal("answer", "pairing-failure:" + stage))
+          } finally { close() }
+        } else close()
+      }
     }
     socket.onerror = close
-    socket.onclose = e => { if (!exchanged && e.code !== 1000) close() }
+    socket.onclose = () => { if (!received) close() }
     return {close}
   }
-  return {local, room, connect}
+  return {local, room, gather, connect}
 })()

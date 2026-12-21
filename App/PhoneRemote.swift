@@ -6,6 +6,7 @@ import CoreImage.CIFilterBuiltins
 final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKNavigationDelegate {
     enum State: Equatable { case off, opening, scan, approve(String), connected, failed }
     @Published private(set) var state = State.off
+    private(set) var failureStage: String?
     private(set) var code: NSImage?
     private var page: WKWebView?
     private var timeout: Task<Void, Never>?
@@ -37,6 +38,7 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
 
     func pair() {
         disconnect()
+        failureStage = nil
         guard let script = Bundle.main.url(forResource: "PhonePeer", withExtension: "js"),
               let peer = try? String(contentsOf: script, encoding: .utf8) else { state = .failed; return }
         let token = (UUID().uuidString + UUID().uuidString).replacingOccurrences(of: "-", with: "").lowercased()
@@ -59,9 +61,9 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
         PhonePeer.connect("\(socket)", "\(token)", true, {
             ready() {post("ready")},
             open(dc) {channel = dc},
-            close() {post("closed")},
+            close(stage) {post("closed:" + stage)},
             message(data) {
-                if (typeof data === "string" && data.length <= 32) post(data === "ready" ? "invalid" : data)
+                if (typeof data === "string" && data.length <= 32) post(data === "ready" || data.startsWith("closed:") ? "invalid" : data)
                 else if (data instanceof ArrayBuffer && data.byteLength <= 8192)
                     post("pcm:" + btoa(String.fromCharCode(...new Uint8Array(data))))
                 else post("closed")
@@ -138,7 +140,11 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard let page, message.webView === page, message.frameInfo.isMainFrame,
               let key = message.body as? String else { return }
-        if key == "closed" { disconnect(failed: true); return }
+        if key == "closed" || key.hasPrefix("closed:") {
+            if state != .connected, key.hasPrefix("closed:") { failureStage = String(key.dropFirst(7)) }
+            disconnect(failed: true)
+            return
+        }
         if state == .opening, key == "ready" { state = .scan; return }
         if state == .scan, key.range(of: #"^pair:[0-9]{6}$"#, options: .regularExpression) != nil {
             state = .approve(String(key.suffix(6)))
@@ -227,7 +233,10 @@ struct PhoneButton: View {
                 case .connected:
                     Text(language.text("保持手机网页在前台, 在 Mac 上选中目标终端.", "Keep the page visible and focus a terminal on your Mac."))
                 case .off, .failed:
-                    Text(language.text("连接已结束. 请检查局域网权限及网络.", "Connection ended. Check local network access and Wi-Fi."))
+                    if let stage = phone.failureStage {
+                        Text(language.text("配对失败", "Pairing failed") + " · " + stage).font(.callout.monospaced())
+                    }
+                    Text(language.text("请检查两端的本地网络权限和 Wi-Fi, 再重新配对.", "Check local network permissions and Wi-Fi on both devices, then pair again."))
                     Button(language.text("重新配对", "Pair again")) { phone.pair() }
                 }
                 Button(phone.state == .connected ? language.text("断开", "Disconnect") : language.text("取消", "Cancel")) {
