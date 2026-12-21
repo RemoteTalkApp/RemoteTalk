@@ -12,8 +12,8 @@
 <meta property="og:description" content="Dictate prompts to Codex CLI and Claude Code on Mac. Switch iTerm2 tabs and panes with your phone or Bluetooth voice remote, even in free RemoteTalk Basic.">
 <meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=3da00498fc">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=ed02a2ceba">
-<script defer src="site.js?v=cfc1c5262f"></script>
+<link rel="stylesheet" href="style.css?v=ec37db7f3b">
+<script defer src="site.js?v=b2a45b144f"></script>
 </head>
 <body>
 <a href="#main" class="skip" data-zh="跳到正文">Skip to content</a>
@@ -123,24 +123,33 @@
  </section>
  <section id="sessions" class="wrap section split" aria-labelledby="switch-title">
   <div>
-   <div class="edition-label" data-zh="RemoteTalk Pro · 多会话管理">RemoteTalk Pro · Multiple sessions</div>
+   <div class="edition-label" data-zh="RemoteTalk Pro · Agent 状态栏与会话切换">RemoteTalk Pro · Agent status &amp; session switching</div>
    <h2 id="switch-title" data-zh="哪个 Agent 跑完了?">Which agent finished?</h2>
-   <p data-zh="在 Mac 菜单栏开启 Agent 计数, 就能看到当前 iTerm2 窗口里有多少个 Codex 和 Claude Code 会话在运行, 已完成或待审批.">The Mac menu bar can show how many Codex and Claude Code sessions in your current iTerm2 window are working, done or waiting for approval.</p>
-   <p data-zh="长按实体遥控器的 OK 查看列表. 上下选标签页, 左右选分屏. 按 OK 切换, 按返回键取消. 在列表里按 OK 不会发送指令.">Hold OK on a Bluetooth remote for the list. Use Up and Down for tabs, Left and Right for panes. OK switches sessions without sending a prompt. Back cancels.</p>
-   <p class="try-keys" data-zh="试一试. 选中已完成的 API / Codex CLI, 按 OK 切过去.">Try it. Select the finished API / Codex CLI session, then press OK to switch.</p>
+   <p data-zh="看一眼 Mac 菜单栏. 这里有 2 个会话还在跑, 1 个已完成, 1 个空闲. 绿色的勾亮了, 就可以切过去看结果.">Glance at your Mac menu bar. Two sessions are working, one is done and one is idle. The green check tells you there’s a result to review.</p>
+   <figure class="menu-example">
+    <img src="assets/agent-menu.png?v=0626abc43f" width="1224" height="216" loading="lazy" alt="">
+    <figcaption class="sr-only" data-zh="Mac 菜单栏示例. RemoteTalk 图标旁依次是橙色实心圆 2, 绿色对勾 1, 蓝色空心圆 1.">Mac menu bar example. The RemoteTalk icon is followed by an orange dot with 2, a green check with 1 and a blue ring with 1.</figcaption>
+   </figure>
+   <ul class="agent-states">
+    <li><b class="running" aria-hidden="true">●</b><span data-zh="进行中">Working</span></li>
+    <li><b class="done" aria-hidden="true">✓</b><span data-zh="已完成">Done</span></li>
+    <li><b class="idle" aria-hidden="true">○</b><span data-zh="空闲">Idle</span></li>
+    <li><b class="approval" aria-hidden="true">!</b><span data-zh="待审批">Approval</span></li>
+    <li><b class="waiting" aria-hidden="true">…</b><span data-zh="等待输入">Needs input</span></li>
+    <li><b class="error" aria-hidden="true">×</b><span data-zh="出错">Error</span></li>
+   </ul>
+   <p data-zh="右键点击 RemoteTalk 菜单栏图标, 选择 &quot;显示 Agent 数量&quot;. 只统计当前 iTerm2 窗口里的 Codex CLI 和 Claude Code 分屏, 不读取终端正文.">Right-click the RemoteTalk icon and choose “Show agent counts.” Pro checks Codex CLI and Claude Code panes in the current iTerm2 window without reading terminal text.</p>
   </div>
   <div>
-   <div class="menu-example"><span data-zh="Mac 菜单栏示例">Mac menu bar preview</span>
-    <div class="counts"><span class="sr-only" data-zh="进行中 2, 已完成 1, 空闲 1">2 working, 1 done, 1 idle</span><img src="assets/logo.png" alt="" width="24" height="24">
-     <span aria-hidden="true" class="running">● 2</span><span aria-hidden="true" class="done">✓ 1</span><span aria-hidden="true" class="idle">○ 1</span>
-    </div>
-   </div>
+   <h3 data-zh="长按遥控器上的 OK, 打开会话列表">Hold OK on your remote to see sessions</h3>
+   <p data-zh="上下选标签页, 左右选分屏. 按 OK 切换, 按返回键取消. 在列表里按 OK 不会发送指令.">Use Up and Down for tabs, Left and Right for panes. Press OK to switch without sending a prompt, or Back to cancel.</p>
+   <p class="try-keys" data-zh="试试按 OK, 切到已完成的 API / Codex CLI.">Try pressing OK to switch to the finished API / Codex CLI session.</p>
   <div class="switch-demo" role="group" aria-labelledby="switch-label">
    <header><img width="28" height="28" src="assets/logo.png" alt=""><strong id="switch-label" data-zh="会话切换器">Session Switcher</strong><small data-zh="交互示例">Demo</small></header>
-    <button class="pane" data-tab="Web" data-agent="Claude Code"><b>Web</b><span>Claude Code</span><span class="state" data-state="working" data-zh="工作中">Working</span></button>
+    <button class="pane" data-tab="Web" data-agent="Claude Code"><b>Web</b><span>Claude Code</span><span class="state" data-state="working" data-zh="进行中">Working</span></button>
     <button class="pane" data-tab="API" data-agent="Codex CLI"><b>API</b><span>Codex CLI</span><span class="state" data-state="done" data-zh="已完成">Done</span></button>
     <button class="pane" data-tab="API" data-agent="Claude Code"><b>API</b><span>Claude Code</span><span class="state" data-state="idle" data-zh="空闲">Idle</span></button>
-    <button class="pane" data-tab="Tests" data-agent="Codex CLI"><b>Tests</b><span>Codex CLI</span><span class="state" data-state="working" data-zh="工作中">Working</span></button>
+    <button class="pane" data-tab="Tests" data-agent="Codex CLI"><b>Tests</b><span>Codex CLI</span><span class="state" data-state="working" data-zh="进行中">Working</span></button>
    <div class="keyrow">
     <button data-key="ArrowUp" aria-label="Up / 上">↑</button><button data-key="ArrowDown" aria-label="Down / 下">↓</button>
     <button data-key="ArrowLeft" aria-label="Left / 左">←</button><button data-key="ArrowRight" aria-label="Right / 右">→</button>
@@ -201,6 +210,32 @@
   </div>
  </section>
 
+ <section id="learning" aria-labelledby="learning-title">
+  <div class="wrap section split">
+   <div>
+    <div class="edition-label" data-zh="RemoteTalk Pro · 本机自学习">RemoteTalk Pro · On-device learning</div>
+    <h2 id="learning-title" data-zh="越用越懂你">Pro learns from your corrections</h2>
+    <p data-zh="开启自学习后, Pro 会在 Mac 上比对你修改前后的语音草稿. 比如把 Cloud Code 改成 Claude Code, 就可能看到这样的纠错建议.">Turn on Learn and Pro compares your voice drafts before and after you edit them on your Mac. If you change “Cloud Code” to “Claude Code,” Pro can suggest this correction for review.</p>
+    <p data-zh="点 &quot;记住&quot;, 下次在同一项目里遇到相同语境, Pro 就会按你的写法纠正. 只想改这一次, 点 &quot;忽略&quot; 即可.">Choose Remember to apply the correction in the same project when the context matches. Choose Ignore for a one-off edit.</p>
+    <p class="local-note" data-zh="自学习默认关闭. 无需 API 密钥, 也不用开启 AI 建议或录音历史.">Learning is off by default. It works without an API key, AI Suggestions or recording history.</p>
+   </div>
+   <div class="learn-demo" role="group" aria-labelledby="learn-label">
+    <div class="learn-heading"><strong id="learn-label" data-zh="待确认">Review</strong><span data-zh="交互示例">Demo</span></div>
+    <div class="learn-pair"><del>Cloud Code</del><span aria-hidden="true">→</span><ins>Claude Code</ins></div>
+    <div class="learn-actions" hidden>
+     <button type="button" data-choice="remember" data-zh="记住">Remember</button>
+     <button type="button" data-choice="ignore" data-zh="忽略">Ignore</button>
+    </div>
+    <div class="learn-result" aria-live="polite" aria-atomic="true">
+     <small data-zh="下次口述同一句话">Next time you dictate the same prompt</small>
+     <p data-zh="记住后会写成 Claude Code, 忽略则保留 Cloud Code.">Remember gives you Claude Code. Ignore keeps Cloud Code.</p>
+     <p hidden data-result="ignore" data-zh="打开 Cloud Code 检查改动.">Open Cloud Code to review the changes.</p>
+     <p hidden data-result="remember" data-zh="打开 Claude Code 检查改动.">Open Claude Code to review the changes.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
  <section id="editions" class="wrap section" aria-labelledby="compare-heading">
   <div id="pricing">
    <h2 id="compare-heading" data-zh="一个应用, 两个版本">One app, two editions</h2>
@@ -220,11 +255,11 @@
     <article>
      <h3>Pro <span data-zh="试用 7 天">7-day trial</span></h3>
      <p class="wide-copy" data-zh="包含 Basic 全部功能, 适合多项目并行.">Everything in Basic, plus tools for parallel projects.</p>
-     <p class="brief" data-zh="包含 Basic, 另有项目词库, Mac 菜单栏 Agent 状态和实体遥控器会话列表.">Basic plus project dictionaries, Mac agent counts and a session list for Bluetooth remotes.</p>
+     <p class="brief" data-zh="包含 Basic, 另有项目词库, 本机自学习, Mac 菜单栏 Agent 状态和实体遥控器会话切换.">Basic plus project dictionaries, on-device learning, agent counts in the Mac menu bar and session switching by remote.</p>
      <ul>
-      <li data-zh="在 Mac 菜单栏查看 Agent 状态数量">See agent counts in the Mac menu bar</li>
-      <li data-zh="用实体遥控器长按 OK 选 iTerm2 会话">Hold OK on a remote for the iTerm2 session list</li>
-      <li data-zh="为项目专有名词设置词库和纠错规则">Set rules for project-specific terms</li>
+      <li><a href="#sessions" data-zh="菜单栏看 Agent 状态, 遥控器切换会话">Menu bar status and session switching by remote</a></li>
+      <li><a href="#learning" data-zh="本机自学习, 记住你确认过的改法">Learn from your edits on your Mac</a></li>
+      <li><a href="#accuracy" data-zh="为项目专有名词设置词库和纠错规则">Set rules for project-specific terms</a></li>
      </ul>
      <small data-zh="在应用内点 &quot;升级 Pro&quot;, 验证邮箱试用, 无需绑卡.">Select Upgrade to Pro and verify your email. No card needed.</small>
     </article>
@@ -249,7 +284,7 @@
     <tr><th scope="row" data-zh="可选的历史记录、回放和重新识别">Optional history, replay and retranscription</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="手动添加词库纠错规则">Manual dictionary corrections</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="按项目管理独立词库">Separate dictionaries for each project</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
-    <tr><th scope="row" data-zh="根据语境纠错, 提出待确认的学习建议">Context-aware corrections and suggestions for review</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
+    <tr><th scope="row" data-zh="本机自学习, 按语境提出待确认的纠错建议">On-device learning and context-aware suggestions for review</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="AI ASR 云端语音识别 (自备密钥)">AI ASR with your own provider key</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="AI 精简和编程模式, 可对比原稿 (自备密钥)">Concise and Coding modes with draft comparison (own key)</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="Mac 菜单栏显示 iTerm2 中的 Agent 状态数量">Agent counts for iTerm2 in the Mac menu bar</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
@@ -282,7 +317,7 @@
     <details><summary data-zh="需要更改系统麦克风吗?">Do I need to change my Mac’s microphone?</summary><p data-zh="不用, 也无需另装输入法. 手机遥控使用手机麦克风, 蓝牙遥控器使用自带麦克风. 耳机或内置麦克风可以照常使用. 按提示允许辅助功能和语音识别. 蓝牙遥控器另需蓝牙权限, 部分按键需要输入监控.">No. You can also keep your usual input method. RemoteTalk uses the microphone in your phone or Bluetooth remote. You can keep using your headset or built-in microphone. Allow Accessibility and Speech Recognition when prompted. A physical remote also needs Bluetooth and some buttons require Input Monitoring.</p></details>
     <details><summary data-zh="可以免费试用 Pro 吗?">Can I try Pro for free?</summary><p data-zh="在官方版中点 &quot;升级 Pro&quot;, 验证邮箱即可试用 7 天, 无需绑卡. 试用期间启动时需联网. 到期后自动回到 Basic, 词库和设置仍保留.">Choose Upgrade to Pro in the official app and verify your email for a seven-day trial. Connect to the internet at launch during the trial. No card is required. When the trial ends, the app returns to Basic and keeps your dictionaries and settings.</p></details>
     <details><summary data-zh="如何更新?">How do updates work?</summary><p data-zh="自行编译的 Basic 需要手动更新. 官方版默认通过 Sparkle 每天检查一次更新, 符合条件的新版会在退出时安装. 可在应用内关闭自动检查或下载.">Update a source build of Basic manually. The official app uses Sparkle to check daily and install eligible updates when you quit. You can turn automatic checks or downloads off in the app.</p></details>
-    <details><summary data-zh="如何安装 Basic 和激活 Pro?">How do I install Basic and activate Pro?</summary><p data-zh="先退出旧版. 解压已签名并经 Apple 公证的 ZIP, 将 RemoteTalk 拖入应用程序并打开. Basic 无需注册. 自编译版用户请改用官方版, 按提示重新授权. 有激活码时点 &quot;升级 Pro&quot;, 选择 &quot;已购买 · 激活 Pro&quot;, 输入激活码并点 &quot;激活&quot;.">Quit any older copy. Unzip the signed and notarized app, drag RemoteTalk to Applications and open it. Basic needs no account. If you built from source, switch to the official app and grant permissions again if prompted. Choose Upgrade to Pro, select Activate purchased Pro, enter your key and click Activate.</p>
+    <details><summary data-zh="如何安装 Basic 和激活 Pro?">How do I install Basic and activate Pro?</summary><p data-zh="先退出旧版. 解压 ZIP, 将已签名并经 Apple 公证的 RemoteTalk.app 拖入 &quot;应用程序&quot; 文件夹, 然后打开它. Basic 无需注册. 自编译版用户请改用官方版, 按提示重新授权. 有激活码时点 &quot;升级 Pro&quot;, 选择 &quot;已购买 · 激活 Pro&quot;, 输入激活码并点 &quot;激活&quot;.">Quit any older copy. Unzip the download, drag RemoteTalk.app to Applications and open it. The app is signed with a Developer ID and notarized by Apple. Basic needs no account. If you built from source, switch to the official app and grant permissions again if prompted. Choose Upgrade to Pro, select Activate purchased Pro, enter your key and click Activate.</p>
      <a class="underline" href="https://github.com/RemoteTalkApp/RemoteTalk/releases/download/v0.6.4/RemoteTalk-0.6.4-arm64.zip" data-zh="下载官方版 (ZIP)">Download the official ZIP</a> · <a id="build" href="https://github.com/RemoteTalkApp/RemoteTalk#build-and-run" class="secondary" data-zh="获取 Basic 源码 ↗">Build Basic ↗</a>
     </details>
     <details><summary data-zh="如何申请退款?">How do I request a refund?</summary>
@@ -319,6 +354,8 @@
     <h3 data-zh="产品">Product</h3>
     <a data-local href="#phone-remote" data-zh="快速上手">Get started</a>
     <a data-local href="#app" data-zh="功能">Features</a>
+    <a data-local href="#sessions" data-zh="Agent 状态与会话切换">Agent status &amp; switching</a>
+    <a data-local href="#learning" data-zh="本机自学习">On-device learning</a>
     <a data-local href="#editions" data-zh="版本对比">Basic vs Pro</a>
     <a data-local href="#pricing" data-zh="价格与授权">Pricing &amp; licensing</a>
     <a data-local href="#roadmap" data-zh="产品路线图">Roadmap</a>

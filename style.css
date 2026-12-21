@@ -105,13 +105,14 @@ figcaption{margin-top:30px}
 .chapters summary,.name-test summary{font-size:17px;align-items:center}
 .chapters,.chapters summary{color:var(--teal)}
 .chapters button{color:var(--body)}
-.menu-example,.counts{display:flex;align-items:center;gap:16px}
-.menu-example{justify-content:space-between;border-radius:12px;background:#193439;color:#d2e9e6;padding:10px 20px;font-size:14px;margin-bottom:12px}
-.counts{font-weight:600;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.counts img{border-radius:6px}
-.running{color:#ffbe64}.done{color:var(--mint)}.idle{color:#80ceff}
-#sessions p{color:var(--soft);line-height:1.58}
-#sessions .try-keys{margin-top:18px;color:var(--teal);font-weight:600}
+.menu-example{margin:24px 0 16px;max-width:100%}
+.menu-example img{border-radius:12px;box-shadow:0 10px 22px -14px #122e3588}
+.agent-states{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 6px;margin:0 0 20px;font-size:15px}
+.agent-states li{display:flex;align-items:center;gap:8px}
+.agent-states b{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--ink);font:600 17px/1 system-ui}
+.running{color:#ff9f32}.done{color:#38d566}.idle{color:#58acff}
+.approval{color:#ff6a65}.waiting{color:#d795ff}.error{color:#ff7898}
+#sessions .try-keys,#learning .local-note{margin:14px 0 18px;color:var(--teal);font-size:16px;font-weight:550}
 .switch-demo{background:var(--ink);color:var(--paper);border-radius:18px;padding:clamp(16px,2vw,32px);font-size:15px}
 .switch-demo header{display:flex;align-items:center;gap:9px;padding-bottom:18px}
 .switch-demo header small{margin-left:auto;color:var(--mint);font:13px var(--mono)}
@@ -121,7 +122,8 @@ figcaption{margin-top:30px}
 .switch-demo .pane[aria-pressed=true]{background:#11352f;border-color:var(--mint);color:white}
 .pane .state{white-space:nowrap;color:#a8bdbc;text-align:right;font-size:13px}
 .pane .state[data-state=working]{color:#ffcb7c}
-.pane .state[data-state=done]{color:var(--mint)}
+.pane .state[data-state=done]{color:#48e486}
+.pane .state[data-state=idle]{color:#80c5ff}
 .pane .state:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;vertical-align:middle;margin-right:6px}
 .switch-demo .keyrow{display:flex;gap:7px;border-top:1px solid #304445;padding-top:20px;margin-top:16px}
 .keyrow button{border:1px solid #405656;border-radius:7px;height:42px;flex:1;font-weight:600}
@@ -157,6 +159,23 @@ figcaption{margin-top:30px}
 .tally{height:24px;margin-top:10px;background:linear-gradient(to right,var(--fill) calc(100% * var(--hits) / 60),#30494b 0);mask:linear-gradient(to right,black calc(100% - 2px),transparent 0) 0 0 / calc(100% / 60) 100%}
 .name-test figcaption{margin-top:20px;font-size:15px}
 
+/* On-device learning */
+#learning{background:#e0efea}
+.learn-demo{border-radius:18px;background:white;border:1px solid var(--line);padding:clamp(20px,3vw,40px)}
+.learn-heading,.learn-actions,.learn-pair{display:flex;align-items:center;gap:12px}
+.learn-heading{justify-content:space-between}
+.learn-heading span{color:var(--teal);font:14px var(--mono)}
+.learn-pair{margin:24px 0;font:500 clamp(17px,1.6vw,22px)/1.4 var(--mono);flex-wrap:wrap}
+.learn-pair del{color:#8d4130}.learn-pair ins{color:var(--teal);text-underline-offset:4px}
+.learn-actions[hidden]{display:none}
+.learn-actions button{min-height:44px;border-radius:30px;background:#edf3f1;color:var(--teal);padding:8px 20px;font-weight:600}
+.learn-actions button:hover{background:#d9ece5}
+.learn-actions button[aria-pressed=true]{background:var(--teal);color:white}
+.learn-result{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.learn-result small{font-size:14px;margin:0}
+.learn-result p{color:var(--body);font:500 16px/1.55 var(--mono)}
+.plans a{text-decoration:underline;text-decoration-color:#aacbc0;text-underline-offset:4px}
+.plans a:hover{color:var(--teal);text-decoration-color:currentColor}
 /* Edition summary stays visible above the full comparison */
 #pricing>p{margin-top:7px}
 #pricing h2{margin-bottom:12px}
@@ -317,8 +336,10 @@ footer .brand{color:var(--paper)}
  .split p,details p,strong{font-size:16px}
  .split [data-film] h3{font-size:17px}
  .chapters button{grid-template-columns:48px 1fr}
- .menu-example{padding:10px 14px;font-size:13px}
- .counts{gap:10px;font-size:14px}
+ .agent-states{font-size:14px;grid-template-columns:1fr 1.25fr 1fr}
+ .agent-states li{gap:6px}
+ .learn-pair{font-size:clamp(14px,4.35vw,19px);gap:7px}
+ .learn-actions button{font-size:16px;padding:8px 16px}
  .score{gap:8px;font-size:15px;flex-wrap:wrap}
  .score span{font-size:13px}
  .tally{height:19px}
@@ -335,6 +356,7 @@ footer .brand{color:var(--paper)}
  .switch-demo .keyrow{gap:4px}
  .switch-demo output{font-size:12px}
 }
+@media(max-width:370px){.agent-states{grid-template-columns:1fr 1fr}}
 @media(max-width:400px){
  .links,#lang{font-size:13px}
  .brand{font-size:17px}.brand img{width:30px;height:30px}

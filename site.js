@@ -103,6 +103,20 @@ lang.addEventListener('click', () => {
 });
 localize(new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en');
 
+const learning = document.querySelector('.learn-demo');
+if (learning) {
+  const choices = learning.querySelectorAll('[data-choice]');
+  const results = learning.querySelectorAll('.learn-result p');
+  for (const button of choices) {
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      for (const choice of choices) choice.setAttribute('aria-pressed', String(choice === button));
+      for (const result of results) result.hidden = result.dataset.result !== button.dataset.choice;
+    });
+  }
+  learning.querySelector('.learn-actions').hidden = false;
+}
+
 const switcher = document.querySelector('.switch-demo');
 if (switcher) {
   const panes = [...switcher.querySelectorAll('.pane')];
