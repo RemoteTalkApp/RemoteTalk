@@ -12,20 +12,20 @@
 <meta property="og:description" content="Dictate prompts to Codex CLI and Claude Code on Mac. Switch iTerm2 tabs and panes with your phone or Bluetooth voice remote, even in free RemoteTalk Basic.">
 <meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=3da00498fc">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=914eeaa4db">
+<link rel="stylesheet" href="style.css?v=4fdc7b43a9">
 <script defer src="site.js?v=cfc1c5262f"></script>
 </head>
 <body>
+<a href="#main" class="skip" data-zh="跳到正文">Skip to content</a>
 <header id="top">
  <nav class="wrap">
    <a href="#top" class="brand"><img src="assets/logo.png" alt="" width="44" height="44">RemoteTalk</a>
    <div class="links">
-    <a href="#demo" data-zh="使用演示">Demo</a>
+    <a href="#phone-remote"><span data-zh="快速上手">Get started</span><span data-zh="上手">Start</span></a>
     <a href="#app" data-zh="功能">Features</a>
-    <a href="#pro-demo" data-zh="Pro 演示">Pro demo</a>
     <a href="#editions"><span data-zh="版本与价格">Editions &amp; pricing</span><span data-zh="价格">Pricing</span></a>
-    <a href="#roadmap" data-zh="路线图">Roadmap</a>
     <a href="#compatibility" data-zh="常见问题">FAQ</a>
+    <a href="#roadmap" data-zh="路线图">Roadmap</a>
    </div>
    <div class="actions">
     <button id="lang" type="button" lang="zh-Hans" title="Switch language">中文</button>
@@ -33,18 +33,18 @@
    </div>
  </nav>
 </header>
-<main>
+<main id="main">
  <section class="hero">
   <div class="wrap intro">
    <div class="copy">
-    <div class="platform" data-zh="Mac 终端语音输入应用">Voice input app for macOS</div>
+    <div class="platform" data-zh="Mac 上的 Codex CLI 和 Claude Code">Codex CLI and Claude Code on Mac</div>
     <h1><span data-zh="让代码">Talk to your</span><br><span data-zh="听你的">terminal</span></h1>
-    <p data-zh="用手机或蓝牙遥控器给 Codex CLI 和 Claude Code 口述指令. 松开后核对草稿, 按 OK 发送. 长按方向键就能切换 iTerm2 标签页和分屏.">Dictate to Codex CLI and Claude Code with your phone or Bluetooth remote. Release to review your draft, then press OK to send. Hold the D-pad to switch iTerm2 tabs and panes.</p>
+    <p data-zh="用手机说出下一步, 改好草稿再按 OK 发送. 也支持蓝牙语音遥控器.">Speak into your phone, edit the draft, then press OK to send. You can also use a compatible Bluetooth voice remote.</p>
     <div class="hero-actions">
      <a id="download" class="primary" href="https://github.com/RemoteTalkApp/RemoteTalk/releases/download/v0.6.4/RemoteTalk-0.6.4-arm64.zip"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg><span data-zh="免费下载 Mac 版">Download for Mac</span></a>
-     <a id="watch" class="secondary" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5a1 1 0 0 1 1.5-.9l9.1 5.5a1 1 0 0 1 0 1.8l-9.1 5.5a1 1 0 0 1-1.5-.9Z"/></svg><span data-zh="观看演示">Watch demo</span><time>0:32</time></a>
+     <a class="try-phone" href="#phone-remote"><span data-zh="用手机试试">Try your phone</span> <span aria-hidden="true">↘</span></a>
+     <a id="watch" class="secondary" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5a1 1 0 0 1 1.5-.9l9.1 5.5a1 1 0 0 1 0 1.8l-9.1 5.5a1 1 0 0 1-1.5-.9Z"/></svg><span data-zh="观看演示">Watch demo</span><span data-zh="演示">Demo</span><time>0:32</time></a>
     </div>
-    <div class="requirement"><a href="#compatibility" data-zh="查看兼容的蓝牙遥控器">Compatible Bluetooth remotes</a> · <a href="#phone-remote" data-zh="没有遥控器? 试试手机">No remote? Try your phone</a></div>
     <div class="availability"><span class="dot"></span><span data-zh="免费 Basic · 0.6.4">Free Basic · 0.6.4</span><i></i>macOS 14+<i></i>Apple silicon</div>
    </div>
    <div class="workflow" aria-hidden="true">
@@ -53,115 +53,83 @@
      <div class="screen">
       <div><span>$</span> npm test</div>
       <div class="failure"><b>FAIL</b> login.test.ts</div>
-      <div class="reason" data-zh="到达超时时间后, 会话仍然有效">Session still active at timeout</div>
-      <div class="prompt"><span data-zh="修复登录超时的问题, 再跑一遍测试.">Fix the login timeout and rerun the tests.</span></div>
+      <div class="reason" data-zh="登录超时后, 会话仍然有效">Session still active at timeout</div>
+      <div class="prompt"><span></span></div>
      </div>
     </div>
-    <div class="voice">
-     <div class="voice-title"><img src="assets/logo.png" width="36" height="36" alt="">RemoteTalk Basic</div>
-     <svg viewBox="0 0 516 92" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M2 44v4M8 42v8M14 42v8M20 40v12M26 37.5v17M32 37v18M38 39v14M44 34v24M50 32v28M56 40v12M62 34v24M68 30.5v31M74 40.5v11M80 36v20M86 33v26M92 40.5v11M98 38.5v15M104 36v20M110 38.5v15M116 39v14M122 36v20M128 33.5v25M134 37.5v17M140 34v24M146 22.5v47M152 34v24M158 31.5v29M164 12v68M170 30v32M176 30v32M182 10.5v71M188 25.5v41M194 29v34M200 19v54M206 23v46M212 30.5v31M218 31v30M224 25.5v41M230 33.5v25M236 38.5v15M242 30v32M248 35.5v21M254 40.5v11M260 30v32M266 33.5v25M272 39v14M278 26.5v39M284 27v38M290 33v26M296 25v42M302 19.5v53M308 23.5v45M314 29.5v33M320 15v62M326 17.5v57M332 35.5v21M338 17.5v57M344 18.5v55M350 38.5v15M356 26v40M362 26.5v39M368 38.5v15M374 34v24M380 33.5v25M386 38.5v15M392 39v14M398 37v18M404 36.5v19M410 40v12M416 36v20M422 31.5v29M428 39.5v13M434 35v22M440 27.5v37M446 38.5v15M452 35v22M458 28.5v35M464 37.5v17M470 37v18M476 34.5v23M482 37.5v17M488 40.5v11M494 40.5v11M500 40.5v11M506 43v6M512 44v4"/></svg>
-     <div class="review"><span data-zh="草稿已填入终端">Draft ready in terminal</span><span data-zh="按遥控器 OK 键发送">Press OK on the remote</span></div>
+    <div class="handset">
+     <div class="phone-title"><img src="assets/logo.png" alt="" width="26" height="26">RemoteTalk</div>
+     <div class="draft">
+      <div data-zh="手机草稿 · 待确认">Phone draft · Review</div>
+      <span data-zh="修复登录超时的问题, 再跑一遍测试.">Fix the login timeout and rerun the tests.</span>
+     </div>
+     <div class="send">OK</div>
     </div>
    </div>
   </div>
  </section>
- <section id="demo" class="wrap section" data-film="basic">
-   <h2 data-zh="Basic · 在终端里口述指令">Basic · From voice to prompt</h2>
-   <div class="showcase">
-    <div>
+
+ <section class="wrap section split" id="phone-remote" aria-labelledby="phone-preview">
+  <div>
+   <div class="edition-label" data-zh="快速上手 · 免费 Basic">Get started · Free with Basic</div>
+   <h2 id="phone-preview" data-zh="手机就是遥控器">Your phone is the remote</h2>
+   <ol class="steps">
+    <li><h3 data-zh="在 Mac 上打开 RemoteTalk">Open RemoteTalk on your Mac</h3>
+     <p data-zh="用 Mac 访问 remotetalkapp.com, 下载并解压, 将应用拖入应用程序文件夹. 打开后点 &quot;连接手机&quot;.">Visit remotetalkapp.com on your Mac. Unzip the download, drag RemoteTalk to Applications, open it and click Connect Phone.</p></li>
+    <li><h3 data-zh="扫码并核对六位码">Scan and match the six digits</h3>
+     <p data-zh="两端连同一可信 Wi-Fi, 配对时需联网. 用手机扫码, 在浏览器中允许使用麦克风. 核对两端数字后在 Mac 上确认. 无需安装手机 App.">Use the same trusted Wi-Fi with internet access. Scan the QR code and allow microphone access in your browser. Approve on your Mac if the codes match. No mobile app needed.</p></li>
+    <li><h3 data-zh="按住说话, 松开改稿">Hold to talk, release to edit</h3>
+     <p data-zh="选中 Mac 上的终端输入框, 在手机上按住说 &quot;只列出改动的文件&quot;. 轻点草稿修改, 点完成保存, 按 OK 才发送.">Focus the terminal prompt on your Mac. Hold the mic on your phone and say “List the changed files.” Tap the draft to edit, tap Done, then press OK to send.</p></li>
+   </ol>
+   <a class="underline mac-link" href="https://github.com/RemoteTalkApp/RemoteTalk/releases/download/v0.6.4/RemoteTalk-0.6.4-arm64.zip" data-zh="下载 Mac 版">Download for Mac</a>
+   <a class="underline" href="#compatibility" data-zh="查看兼容设备和权限">Check devices and permissions</a>
+  </div>
+   <figure><img id="app-view" loading="lazy" width="550" height="456" src="assets/basic-en.png?v=ddbe6c92c2" alt="RemoteTalk Basic with a sample login timeout prompt"><figcaption data-zh="Basic 开源版 · 示例草稿">Open-source Basic with a sample draft.</figcaption></figure>
+ </section>
+
+ <section id="app">
+  <div class="wrap section split">
+   <div>
+    <div class="edition-label" data-zh="RemoteTalk Basic · 免费开源">RemoteTalk Basic · Free and open source</div>
+    <h2 data-zh="在终端里口述指令">Dictate, edit, switch</h2>
+    <article id="local-speech"><h3 data-zh="在 Mac 上识别中英文">Dictate on your Mac</h3>
+     <p data-zh="内置 340 组中英文开发词汇, 试着说 &quot;检查 GitHub 仓库的 Docker 配置&quot;. 安装支持的听写语言包后可离线识别, 无需账号或 API 密钥.">Basic adds 340 English and Chinese developer terms to on-device recognition. Install a supported dictation language to transcribe offline. No account or API key needed.</p></article>
+    <article><h3 data-zh="发出去之前, 先看一眼">Check the draft before sending</h3>
+     <p data-zh="手机上直接改稿. 用实体遥控器时, 松手后在终端核对文字, 短按方向键移动光标. 还可以回放录音, 重新识别.">Edit on your phone or review text in the terminal with a Bluetooth remote. Tap the arrows to move the cursor. Replay a recording or transcribe it again.</p></article>
+    <article id="switch-tabs"><h3 data-zh="等测试时, 切到另一个项目">Switch projects while tests run</h3>
+     <p data-zh="在 iTerm2 里, 长按左右切换标签页, 长按上下切换分屏. 手机和实体遥控器都支持.">In iTerm2, hold Left or Right to switch tabs and Up or Down to switch panes. It works from your phone or remote.</p></article>
+   </div>
+    <div id="demo" data-film="basic">
+     <h3 data-zh="实体遥控器演示 · 0:32">Bluetooth remote demo · 0:32</h3>
      <div class="film">
-      <video width="1920" height="1080" preload="metadata" playsinline controls poster="assets/poster-en.jpg?v=3da00498fc" src="assets/demo-en.mp4?v=fccb27d77b" aria-label="RemoteTalk demonstration"></video>
+      <video width="1920" height="1080" preload="none" playsinline controls poster="assets/poster-en.jpg?v=3da00498fc" src="assets/demo-en.mp4?v=fccb27d77b" aria-label="RemoteTalk demonstration"></video>
       <button class="play" type="button" aria-label="Play demo" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 6 20Z"/></svg></button>
      </div>
      <div class="caption"><span data-zh="Codex CLI 实际画面, 模拟按键与语音输入, AI 配音.">Codex CLI capture with simulated input and AI voices.</span><a id="video-link" class="video-link" href="assets/demo-en.mp4?v=fccb27d77b" data-zh="打开视频 ↗">Open video ↗</a></div>
-    </div>
-    <div class="chapters">
+     <details class="chapters">
+      <summary data-zh="查看演示章节">Explore video chapters</summary>
      <button type="button" data-time="0"><time>0:00</time><span><strong data-zh="停留在 Codex CLI">Stay in Codex CLI</strong><small data-zh="登录测试超时了. 打开 RemoteTalk Basic, 将焦点放在 Codex 输入框.">The login test timed out. With RemoteTalk Basic running, focus the Codex prompt.</small></span></button>
      <button type="button" data-time="6"><time>0:06</time><span><strong data-zh="按住语音键说话">Hold the mic and speak</strong><small data-zh="说 &quot;修复登录超时的问题.&quot; 松开语音键, 文字填入终端, 等你确认.">Say “Fix the login timeout.” Release the mic button to insert the text without submitting it.</small></span></button>
      <button type="button" data-time="13"><time>0:13</time><span><strong data-zh="按主页键换行">Tap Home for a new line</strong><small data-zh="再按住语音键说 &quot;再跑一遍测试.&quot; 松手后检查两行指令.">Hold the mic again and say “Run the tests again.” Release and review both lines.</small></span></button>
      <button type="button" data-time="23"><time>0:23</time><span><strong data-zh="按遥控器的 OK 键">Press OK on the remote</strong><small data-zh="中间的 OK 键相当于回车. 确认光标在 Codex 输入框, 再提交指令.">The center button sends Return. Check that Codex has focus before you submit the prompt.</small></span></button>
+     </details>
     </div>
-   </div>
- </section>
- <section id="app">
-  <div class="wrap section features">
-   <div>
-    <div class="edition-label" data-zh="RemoteTalk Basic · 免费开源">RemoteTalk Basic · Free and open source</div>
-    <h2 data-zh="开口写指令, 随手切会话">Dictate, edit, switch</h2>
-    <article><h3 data-zh="340 组中英文开发词汇">340 English and Chinese term pairs</h3>
-     <p data-zh="Basic 为 Mac 的本地语音识别加入开发词汇, 包括 &quot;GitHub 仓库&quot; 和 &quot;切换 Session&quot; 等中英文混合短语. 系统会尝试自动添加标点.">Basic gives Apple’s on-device speech model developer terms like GitHub, Docker and pull request. It also supports automatic punctuation and English terms in Mandarin prompts.</p></article>
-    <article id="local-speech"><h3 data-zh="本地识别, 免费离线用">Free. Offline. Private.</h3>
-     <p data-zh="装好支持的 macOS 听写语言包即可离线识别. 无需账号、订阅或 API 密钥. Basic 不上传录音.">With a supported macOS dictation language installed, transcribe offline without an account, subscription or API key. Basic never uploads recordings.</p></article>
-    <article id="switch-tabs"><h3 data-zh="免费切换 iTerm2 会话">Switch iTerm2 sessions for free</h3>
-     <p data-zh="长按左右切换标签页, 长按上下切换分屏. 默认按住 0.6 秒切换一次. 如果在录音或识别时用遥控器切换, 草稿会留在 RemoteTalk 里, 方便核对.">Hold Left or Right for tabs, Up or Down for panes. Each hold switches once after 0.6 seconds by default. If you switch while speaking or transcribing, RemoteTalk keeps the draft out of the new session.</p></article>
-    <article><h3 data-zh="用拇指改稿">Edit from the remote</h3>
-     <p data-zh="短按方向键移动光标. 退格, 换行和空格都可以分配给你顺手的按键.">Tap the D-pad to move the cursor. Choose which buttons handle backspace, spaces and line breaks.</p></article>
-    <article><h3 data-zh="回听刚才说的话">Replay a recording</h3>
-     <p data-zh="最后几个字没听清? 回放上一段录音, 或从历史记录里重新识别. 原草稿会保留, 方便对照.">Missed the last few words? Replay the recording or transcribe it again from History. Your original draft stays available for comparison.</p></article>
-    <a class="underline" href="#pro-demo" data-zh="观看 Pro 演示 · 0:43 ↓">Watch Pro · 0:43 ↓</a>
-   </div>
-   <figure><img id="app-view" loading="lazy" width="550" height="456" src="assets/basic-en.png?v=24de659717" alt="RemoteTalk Basic with a sample login timeout prompt"><figcaption data-zh="RemoteTalk Basic 普通版, 使用示例指令.">RemoteTalk Basic preview with a sample prompt.</figcaption></figure>
   </div>
  </section>
- <section id="pro-demo" class="wrap section" data-film="pro" aria-labelledby="pro-heading">
-    <h2 id="pro-heading" data-zh="Pro · 让指令用对词">Pro · Get the words right</h2>
-    <div class="showcase">
-      <div>
-     <div class="film">
-      <video width="1920" height="1080" preload="metadata" playsinline controls poster="assets/pro-poster-en.jpg?v=411d446bec" src="assets/pro-demo-en.mp4?v=3be373fcba" aria-label="RemoteTalk demonstration"></video>
-      <button class="play" type="button" aria-label="Play demo" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 6 20Z"/></svg></button>
-     </div>
-     <div class="caption"><span data-zh="示例词条和 AI 整理效果, AI 配音.">Sample corrections and AI cleanup with synthetic voices.</span><a id="pro-video-link" class="video-link" href="assets/pro-demo-en.mp4?v=3be373fcba" data-zh="打开视频 ↗">Open video ↗</a></div>
-      </div>
-      <div class="chapters">
-     <button type="button" data-time="0"><time>0:00</time><span><strong data-zh="读音相近, 意思不同">One sound, two meanings</strong><small data-zh="长裤还是仓库? 看看项目词库如何区分.">Cash or cache? Hear the difference a project dictionary makes.</small></span></button>
-<button type="button" data-time="8"><time>0:08</time><span><strong data-zh="按项目设置纠错规则">Set a project rule</strong><small data-zh="保留商城里的长裤. 在后端项目里, 遇到 &quot;远程&quot; 才改成 &quot;仓库&quot;.">Keep cash at checkout. Use cache when Redis appears in a backend prompt.</small></span></button>
-<button type="button" data-time="21"><time>0:21</time><span><strong data-zh="整理成编程指令">Clean up a spoken request</strong><small data-zh="编程模式帮你去掉口头禅. AI 整理需要自备 API Key.">Coding mode removes filler words. AI cleanup requires your own API key.</small></span></button>
-<button type="button" data-time="33"><time>0:33</time><span><strong data-zh="核对后发送">Review and send</strong><small data-zh="在 Codex 里检查整理好的草稿, 按遥控器的 OK 键发送.">Check the edited prompt in Codex, then press OK on your remote.</small></span></button>
-    </div>
-    </div>
-  <details id="pro-preview">
-   <summary data-zh="查看 Pro 界面">Preview the Pro interface</summary>
-   <figure><img id="pro-view" loading="lazy" width="620" height="630" src="assets/app-en.png?v=7e33370f03" alt="RemoteTalk Pro with AI cleanup and project dictionaries"><figcaption data-zh="RemoteTalk Pro, 使用示例指令.">RemoteTalk Pro preview with a sample prompt.</figcaption></figure>
-  </details>
- </section>
- <section id="accuracy" aria-labelledby="accuracy-title">
-  <div class="wrap section name-test">
-   <div>
-    <div class="edition-label" data-zh="RemoteTalk Pro · 项目词库">RemoteTalk Pro · Project dictionaries</div>
-    <h2 id="accuracy-title" data-zh="让 Pro 记住项目名">Spend less time fixing project names</h2>
-    <p data-zh="把项目名加入 Pro 词库, 再为常见的误听写法加一条纠错规则. 两个版本听到同一条测试指令, 草稿里只差一个字.">Add your project names to Pro and set rules for recurring mistakes. Here’s how the same test clip came out in each draft.</p>
-    <div class="example">
-     <div><b>Basic</b><span><span data-zh="运行">Run the test for </span><del data-zh="新桥">pixel Forge</del><span data-zh="的单元测试"></span></span></div>
-     <div><b>Pro</b><span><span data-zh="运行">Run the test for </span><ins data-zh="星桥">PixelForge</ins><span data-zh="的单元测试"></span></span></div>
-    </div>
-    <a class="underline" href="#editions" data-zh="对比 Basic 和 Pro ↓">Compare Basic and Pro ↓</a>
-   </div>
-   <figure aria-labelledby="score-title">
-    <h3 id="score-title" data-zh="项目名写对率 · 60 条合成语音">Exact project names in 60 synthetic voice prompts</h3>
-    <div class="score">Basic<span>23 / 60</span><b>38.3%</b></div>
-    <div aria-hidden="true" class="tally" style="--hits:23;--fill:#b2c7c8"></div>
-    <div class="score pro"><strong data-zh="Pro · 已配置">Pro · Configured</strong><span>55 / 60</span><b>91.7%</b></div>
-    <div aria-hidden="true" class="tally" style="--hits:55;--fill:var(--mint)"></div>
-    <figcaption data-zh="两版均用 Apple 本地识别. Pro 预先配置了词库和纠错规则. 只统计最终草稿中的项目名, 区分大小写和空格. 真人口述和整句识别效果可能不同.">Both used Apple’s on-device recognition. Pro had a dictionary and correction rules set up in advance. We scored only the project name in the final draft, including case and spacing. Live dictation and full-sentence accuracy may differ.</figcaption>
-   </figure>
-   <details>
-    <summary data-zh="查看分项结果与测试样本">See the method, language breakdown and all samples</summary>
-    <p data-zh="我们用 macOS 26.5 的 Samantha 和 Tingting 合成语音. 英语和普通话各选 10 个项目名, 每个名字先用 1 条指令设置 Pro, 共添加 8 条英文和 5 条中文纠错规则. 这 20 条不计分.">We used the Samantha and Tingting voices on macOS 26.5 with 10 project names per language. One setup clip per name gave us 8 English and 5 Mandarin correction rules for Pro. We excluded all 20 setup clips from scoring.</p>
-    <p data-zh="每个名字再换 3 条指令, 两版使用同一批合成音频生成草稿, 不经过遥控器, 关闭云端识别和 AI 整理. 测试只覆盖已配置的名字, 没有评估其他词被误改的情况.">We ran three new prompts per name through both editions’ local recognition and draft processing using identical audio, without a remote, cloud recognition or AI cleanup. The test covers known names only. It doesn’t measure unwanted corrections to other words.</p>
-    <p data-zh="英语 30 条, Basic 写对 7 条, Pro 写对 29 条. 普通话 30 条, Basic 写对 16 条, Pro 写对 26 条. Pro 加载项目词库后, 应用纠错规则前写对了 47 条, 规则又改对了 8 条.">In English, Basic got 7 of 30 names right and Pro got 29. In Mandarin, Basic got 16 of 30 and Pro got 26. With its dictionary loaded, Pro got 47 names right before correction rules fixed another 8.</p>
-    <a class="underline" href="assets/project-names.csv" download data-zh="下载全部 80 条样本和结果 (CSV) ↓">Download all 80 prompts and results (CSV) ↓</a>
-   </details>
-  </div>
- </section>
- <section id="sessions" class="wrap section" aria-labelledby="switch-title">
+ <section id="sessions" class="wrap section split" aria-labelledby="switch-title">
   <div>
-   <strong data-zh="RemoteTalk Pro · 会话切换器">RemoteTalk Pro · Session Switcher</strong>
-   <h2 id="switch-title" data-zh="随时切换开发会话">Switch sessions in iTerm2</h2>
-   <p data-zh="想知道哪个任务跑完了? 长按 OK 查看当前窗口的会话和状态. 在列表里, 短按上下选标签页, 左右选分屏. 按 OK 切换, 按返回键取消. 两种操作都不会发送指令.">Which task finished first? Hold OK to see sessions and their status in the current window. In the list, tap Up or Down to choose a tab and Left or Right to choose a pane. Press OK to switch or Back to cancel. Neither action sends a prompt.</p>
-   <p class="try-keys" data-zh="试一试. 在 API 行按 →, 再按 OK.">Try it here. On the API row, press → then OK.</p>
-   <a class="underline" href="#editions" data-zh="对比 Basic 和 Pro ↓">Compare Basic and Pro ↓</a>
+   <div class="edition-label" data-zh="RemoteTalk Pro · 多会话管理">RemoteTalk Pro · Multiple sessions</div>
+   <h2 id="switch-title" data-zh="哪个 Agent 跑完了?">Which agent finished?</h2>
+   <p data-zh="在 Mac 菜单栏开启 Agent 计数, 就能看到当前 iTerm2 窗口里有多少个 Codex 和 Claude Code 会话在运行, 已完成或待审批.">The Mac menu bar can show how many Codex and Claude Code sessions in your current iTerm2 window are working, done or waiting for approval.</p>
+   <p data-zh="长按实体遥控器的 OK 查看列表. 上下选标签页, 左右选分屏. 按 OK 切换, 按返回键取消. 在列表里按 OK 不会发送指令.">Hold OK on a Bluetooth remote for the list. Use Up and Down for tabs, Left and Right for panes. OK switches sessions without sending a prompt. Back cancels.</p>
+   <p class="try-keys" data-zh="试一试. 选中已完成的 API / Codex CLI, 按 OK 切过去.">Try it. Select the finished API / Codex CLI session, then press OK to switch.</p>
   </div>
+  <div>
+   <div class="menu-example"><span data-zh="Mac 菜单栏示例">Mac menu bar preview</span>
+    <div class="counts"><span class="sr-only" data-zh="进行中 2, 已完成 1, 空闲 1">2 working, 1 done, 1 idle</span><img src="assets/logo.png" alt="" width="24" height="24">
+     <span aria-hidden="true" class="running">● 2</span><span aria-hidden="true" class="done">✓ 1</span><span aria-hidden="true" class="idle">○ 1</span>
+    </div>
+   </div>
   <div class="switch-demo" role="group" aria-labelledby="switch-label">
    <header><img width="28" height="28" src="assets/logo.png" alt=""><strong id="switch-label" data-zh="会话切换器">Session Switcher</strong><small data-zh="交互示例">Demo</small></header>
     <button class="pane" data-tab="Web" data-agent="Claude Code"><b>Web</b><span>Claude Code</span><span class="state" data-state="working" data-zh="工作中">Working</span></button>
@@ -175,119 +143,133 @@
    </div>
    <output aria-live="polite"></output>
   </div>
+  </div>
  </section>
+
+ <section id="accuracy" aria-labelledby="accuracy-title">
+  <div class="wrap section name-test split">
+   <div>
+    <div class="edition-label" data-zh="RemoteTalk Pro · 项目词库">RemoteTalk Pro · Project dictionaries</div>
+    <h2 id="accuracy-title" data-zh="让 Pro 记住项目名">Spend less time fixing project names</h2>
+    <p data-zh="把项目名加入词库, 再为常见误听设置纠错规则. 对比同一段录音生成的两份草稿.">Save a project name and add a rule for a recurring mistake. Here’s how the same recording reads with those local rules in place.</p>
+    <div class="example">
+     <div><b>Basic</b><span><span data-zh="运行">Run the test for </span><del data-zh="新桥">pixel Forge</del><span data-zh="的单元测试"></span></span></div>
+     <div><b>Pro</b><span><span data-zh="运行">Run the test for </span><ins data-zh="星桥">PixelForge</ins><span data-zh="的单元测试"></span></span></div>
+    </div>
+    <p class="rule" data-zh="本项目规则 · 新桥 → 星桥">Project rule · pixel Forge → PixelForge</p>
+    <p data-zh="词库和纠错在本机运行. 也可以自备 API 密钥, 开启云端识别或 AI 整理.">Dictionaries and corrections work on your Mac. Cloud speech recognition and AI cleanup are optional and use your own API key.</p>
+   </div>
+    <div id="pro-demo" data-film="pro">
+     <h3 data-zh="项目纠错与 AI 整理 · 0:43">Project rules and AI cleanup · 0:43</h3>
+     <div class="film">
+      <video width="1920" height="1080" preload="none" playsinline controls poster="assets/pro-poster-en.jpg?v=411d446bec" src="assets/pro-demo-en.mp4?v=3be373fcba" aria-label="RemoteTalk demonstration"></video>
+      <button class="play" type="button" aria-label="Play demo" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 6 20Z"/></svg></button>
+     </div>
+     <div class="caption"><span data-zh="示例词条和 AI 整理效果, AI 配音.">Sample corrections and AI cleanup with synthetic voices.</span><a id="pro-video-link" class="video-link" href="assets/pro-demo-en.mp4?v=3be373fcba" data-zh="打开视频 ↗">Open video ↗</a></div>
+     <details class="chapters">
+      <summary data-zh="查看演示章节">Explore video chapters</summary>
+     <button type="button" data-time="0"><time>0:00</time><span><strong data-zh="读音相近, 意思不同">One sound, two meanings</strong><small data-zh="长裤还是仓库? 看看项目词库如何区分.">Cash or cache? Hear the difference a project dictionary makes.</small></span></button>
+     <button type="button" data-time="8"><time>0:08</time><span><strong data-zh="按项目设置纠错规则">Set a project rule</strong><small data-zh="保留商城里的长裤. 在后端项目里, 遇到 &quot;远程&quot; 才改成 &quot;仓库&quot;.">Keep cash at checkout. Use cache when Redis appears in a backend prompt.</small></span></button>
+     <button type="button" data-time="21"><time>0:21</time><span><strong data-zh="整理成编程指令">Clean up a spoken request</strong><small data-zh="编程模式帮你去掉口头禅. AI 整理需要自备 API Key.">Coding mode removes filler words. AI cleanup requires your own API key.</small></span></button>
+     <button type="button" data-time="33"><time>0:33</time><span><strong data-zh="核对后发送">Review and send</strong><small data-zh="在 Codex 里检查整理好的草稿, 按遥控器的 OK 键发送.">Check the edited prompt in Codex, then press OK on your remote.</small></span></button>
+     </details>
+    </div>
+   <details class="benchmark">
+    <summary data-zh="查看项目名测试结果和样本 · 60 条合成语音">See project name results for 60 synthetic prompts</summary>
+   <figure aria-labelledby="score-title">
+    <h3 id="score-title" data-zh="项目名写对率 · 60 条合成语音">Exact project names in 60 synthetic voice prompts</h3>
+    <div class="score">Basic<span>23 / 60</span><b>38.3%</b></div>
+    <div aria-hidden="true" class="tally" style="--hits:23;--fill:#b2c7c8"></div>
+    <div class="score pro"><strong data-zh="Pro · 已配置">Pro · Configured</strong><span>55 / 60</span><b>91.7%</b></div>
+    <div aria-hidden="true" class="tally" style="--hits:55;--fill:var(--mint)"></div>
+    <figcaption data-zh="两版均用 Apple 本地识别. Pro 预先配置了词库和纠错规则. 只统计最终草稿中的项目名, 区分大小写和空格. 真人口述和整句识别效果可能不同.">Both used Apple’s on-device recognition. Pro had a dictionary and correction rules set up in advance. We scored only the project name in the final draft, including case and spacing. Live dictation and full-sentence accuracy may differ.</figcaption>
+   </figure>
+    <p data-zh="我们用 macOS 26.5 的 Samantha 和 Tingting 合成语音. 英语和普通话各选 10 个项目名, 每个名字先用 1 条指令设置 Pro, 共添加 8 条英文和 5 条中文纠错规则. 这 20 条不计分.">We used the Samantha and Tingting voices on macOS 26.5 with 10 project names per language. One setup clip per name gave us 8 English and 5 Mandarin correction rules for Pro. We excluded all 20 setup clips from scoring.</p>
+    <p data-zh="每个名字再换 3 条指令, 两版使用同一批合成音频生成草稿, 不经过遥控器, 关闭云端识别和 AI 整理. 测试只覆盖已配置的名字, 没有评估其他词被误改的情况.">We ran three new prompts per name through both editions’ local recognition and draft processing using identical audio, without a remote, cloud recognition or AI cleanup. The test covers known names only. It doesn’t measure unwanted corrections to other words.</p>
+    <p data-zh="英语 30 条, Basic 写对 7 条, Pro 写对 29 条. 普通话 30 条, Basic 写对 16 条, Pro 写对 26 条. Pro 加载项目词库后, 应用纠错规则前写对了 47 条, 规则又改对了 8 条.">In English, Basic got 7 of 30 names right and Pro got 29. In Mandarin, Basic got 16 of 30 and Pro got 26. With its dictionary loaded, Pro got 47 names right before correction rules fixed another 8.</p>
+    <a class="underline" href="assets/project-names.csv" download data-zh="下载全部 80 条样本和结果 (CSV) ↓">Download all 80 prompts and results (CSV) ↓</a>
+   </details>
+  <details id="pro-preview">
+   <summary data-zh="查看 Pro 界面">Preview the Pro interface</summary>
+   <figure><img id="pro-view" loading="lazy" width="620" height="630" src="assets/app-en.png?v=9899b069f2" alt="RemoteTalk Pro with AI cleanup and project dictionaries"><figcaption data-zh="RemoteTalk Pro, 使用示例指令.">RemoteTalk Pro preview with a sample prompt.</figcaption></figure>
+  </details>
+  </div>
+ </section>
+
  <section id="editions" class="wrap section" aria-labelledby="compare-heading">
-  <h2 id="compare-heading" data-zh="Basic 和 Pro 有什么区别?">Basic or Pro?</h2>
-  <p data-zh="Basic 免费提供本地识别, 开发词典和 iTerm2 方向键切换. Pro 增加项目词库和带状态的会话列表. 这些功能都无需 API 密钥.">Basic includes on-device dictation, a developer dictionary and iTerm2 navigation. Pro adds project dictionaries and a session list with status. All of these work without an API key.</p>
+  <div id="pricing">
+   <h2 id="compare-heading" data-zh="一个应用, 两个版本">One app, two editions</h2>
+   <p data-zh="官方版打开就是免费 Basic. 在应用里试用或激活 Pro, 无需重新安装.">The official download starts in free Basic. Try or activate Pro in the same app.</p>
+   <div class="plans">
+    <article>
+     <h3>Basic <span data-zh="免费">Free</span></h3>
+     <p class="wide-copy" data-zh="说出指令, 核对后发送.">Dictate and review your next prompt.</p>
+     <p class="brief" data-zh="手机或遥控器输入, Mac 本地识别, 支持切换 iTerm2 标签页和分屏.">Dictate locally from your phone or remote and navigate iTerm2 tabs and panes.</p>
+     <ul>
+      <li data-zh="用手机或蓝牙遥控器输入">Use your phone or Bluetooth remote</li>
+      <li data-zh="Mac 本地识别和内置开发词汇">On-device speech with developer terms</li>
+      <li data-zh="长按方向键切换 iTerm2 标签页和分屏">Switch iTerm2 tabs and panes with the arrows</li>
+     </ul>
+     <small data-zh="无需注册或密钥. Basic 源码采用 MIT 协议.">No account or API key. Basic source uses the MIT license.</small>
+    </article>
+    <article>
+     <h3>Pro <span data-zh="试用 7 天">7-day trial</span></h3>
+     <p class="wide-copy" data-zh="包含 Basic 全部功能, 适合多项目并行.">Everything in Basic, plus tools for parallel projects.</p>
+     <p class="brief" data-zh="包含 Basic, 另有项目词库, Mac 菜单栏 Agent 状态和实体遥控器会话列表.">Basic plus project dictionaries, Mac agent counts and a session list for Bluetooth remotes.</p>
+     <ul>
+      <li data-zh="在 Mac 菜单栏查看 Agent 状态数量">See agent counts in the Mac menu bar</li>
+      <li data-zh="用实体遥控器长按 OK 选 iTerm2 会话">Hold OK on a remote for the iTerm2 session list</li>
+      <li data-zh="每个项目单独配置词库和纠错规则">Keep separate project dictionaries and rules</li>
+     </ul>
+     <small data-zh="在应用内点 &quot;升级 Pro&quot;, 验证邮箱试用, 无需绑卡.">Select Upgrade to Pro and verify your email. No card needed.</small>
+    </article>
+   </div>
+   <div class="offer">
+    <h3 data-zh="Pro 早鸟价">Pro early bird pricing</h3>
+    <div class="price"><span data-zh="国内 ¥29.90">International US$9.90</span> <span data-zh="海外 US$9.90">China ¥29.90</span></div>
+    <b data-zh="可试用, 暂未公开销售">Free trial only. Sales haven’t opened yet.</b>
+   </div>
+   <p data-zh="一次买断, 可同时用于两台 Mac, 含一年更新. 授权覆盖的版本可永久使用, 不自动续费.">Pay once for two Macs and a year of updates. Keep using covered versions indefinitely. No automatic renewal.</p>
+   <p data-zh="云端识别和 AI 整理需自备 API 密钥, 服务商可能另行收费.">Optional cloud recognition and AI cleanup require your own API key. Provider fees may apply.</p>
+  </div>
+  <details id="comparison">
+   <summary data-zh="完整功能与授权说明">All features and licensing details</summary>
   <table aria-labelledby="compare-heading">
-   <thead><tr><th scope="col" data-zh="功能">Feature</th><th scope="col">Basic<small data-zh="免费开源 (MIT)">Free, open source (MIT)</small></th><th scope="col">Pro<small data-zh="免费试用 7 天">7-day free trial</small><small><a href="#pricing" data-zh="早鸟价 ↓">Pricing ↓</a></small></th></tr></thead>
+   <thead><tr><th scope="col" data-zh="功能">Feature</th><th scope="col">Basic</th><th scope="col">Pro</th></tr></thead>
    <tbody>
     <tr><th scope="row" data-zh="本地识别和内置开发词典">On-device dictation and built-in developer vocabulary</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="用手机或蓝牙遥控器核对, 编辑和发送指令">Review, edit and send from your phone or Bluetooth remote</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="长按方向键切换 iTerm2 标签页和分屏">Hold the D-pad to switch iTerm2 tabs and panes</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
-    <tr><th scope="row" data-zh="自定义按键">Custom button mappings</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
+    <tr><th scope="row" data-zh="自定义实体遥控器按键">Remap Bluetooth remote buttons</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="可选的历史记录、回放和重新识别">Optional history, replay and retranscription</th><td data-zh="支持">Yes</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="手动添加词库纠错规则">Manual dictionary corrections</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="按项目管理独立词库">Separate dictionaries for each project</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="根据语境纠错, 提出待确认的学习建议">Context-aware corrections and suggestions for review</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
     <tr><th scope="row" data-zh="AI ASR 云端语音识别 (自备密钥)">AI ASR with your own provider key</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
-    <tr><th scope="row" data-zh="AI 精简和编程模式, 可对比原稿">Concise and Coding modes with original draft comparison</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
-    <tr><th scope="row" data-zh="长按 OK 打开 iTerm2 会话列表和状态预览">Hold OK for the iTerm2 Session Switcher and status</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
+    <tr><th scope="row" data-zh="AI 精简和编程模式, 可对比原稿 (自备密钥)">Concise and Coding modes with draft comparison (own key)</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
+    <tr><th scope="row" data-zh="Mac 菜单栏显示 iTerm2 中的 Agent 状态数量">Agent counts for iTerm2 in the Mac menu bar</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
+    <tr><th scope="row" data-zh="实体遥控器长按 OK 打开 iTerm2 会话列表和状态预览">Hold OK on a Bluetooth remote for the iTerm2 Session Switcher and status</th><td class="excluded" data-zh="不含">No</td><td data-zh="支持">Yes</td></tr>
    </tbody>
   </table>
-  <div id="pricing">
-   <div>
-    <h3 data-zh="Pro 早鸟价">Pro early bird pricing</h3>
-    <p class="price"><b data-zh="¥29.90">US$9.90</b> <span data-zh="国内">International</span></p>
-    <p data-zh="海外 US$9.90">China ¥29.90</p>
-   </div>
-   <div>
-    <h3 data-zh="Pro 可试用, 暂未公开销售.">Try Pro free before public sales open.</h3>
-    <p data-zh="官方版默认免费使用 Basic. 点 &quot;升级 Pro&quot; 可验证邮箱试用 7 天, 无需绑卡. 已有激活码? 选 &quot;已购买 · 激活 Pro&quot; 直接激活.">The official app starts in free Basic. Choose Upgrade to Pro to try it for seven days by email, with no card required. Already have a key? Select Activate purchased Pro.</p>
-    <p data-zh="一次买断, 可同时用于两台 Mac, 含一年更新, 不自动续费. 已获授权的版本可永久使用. 价格仅含软件, 可使用自己的手机或兼容的蓝牙遥控器.">Pay once for two Macs and one year of updates. Keep using covered versions indefinitely. No automatic renewal. The price covers software only. Use your own phone or a compatible Bluetooth remote.</p>
-    <p data-zh="Paddle 会在结账时显示适用税费和最终金额. 可选的云端功能需自备 API 密钥, 服务商可能另行收费.">Paddle shows applicable taxes and the final price at checkout. Optional cloud features require your own API key and may incur provider fees.</p>
+   <p data-zh="已有激活码? 在官方版里点 &quot;升级 Pro&quot;, 选择 &quot;已购买 · 激活 Pro&quot;. 自行编译的 Basic 需先换装官方版.">Have a code? Select Upgrade to Pro, then Already purchased? Activate Pro. If you built Basic from source, install the official download first.</p>
+   <p data-zh="价格仅含软件. 结账时以 Paddle 显示的税费和金额为准.">Prices cover software only. Paddle shows applicable taxes and the final total at checkout.</p>
+  </details>
     <div class="policies">
      <a data-local href="terms/" data-zh="服务条款">Terms of Service</a>
      <a data-local href="refund/" data-zh="退款政策">Refund Policy</a>
      <a data-local href="privacy/" data-zh="隐私政策">Privacy Policy</a>
     </div>
-   </div>
-  </div>
  </section>
- <section id="roadmap" aria-labelledby="roadmap-heading">
-  <div class="wrap section">
-   <div>
-    <p class="edition-label" data-zh="产品路线图">Roadmap</p>
-    <h2 id="roadmap-heading" data-zh="从语音输入到掌控 AI Agent">From voice input to agent control</h2>
-    <p class="roadmap-intro" data-zh="我们希望你离开 Mac 后, 看一眼手机就知道哪个项目跑完了测试, 哪个 Agent 正在等你回复.">Our goal is to let you glance at your phone and see which project finished testing and which agent needs your input.</p>
-   </div>
-   <div class="milestones">
-    <div>
-     <h3 data-zh="已上线">Available now</h3>
-     <ul>
-      <li><a href="#phone-remote" data-zh="用手机扫码配对, 口述和修改指令">Pair your phone to dictate and edit prompts</a></li>
-      <li><a href="#local-speech" data-zh="在 Mac 上离线识别语音">Transcribe speech offline on your Mac</a></li>
-      <li><a href="#switch-tabs" data-zh="长按方向键切换 iTerm2 标签页和分屏">Hold an arrow key to switch iTerm2 tabs and panes</a></li>
-     </ul>
-    </div>
-    <div>
-     <h3 data-zh="下一步">Up next</h3>
-     <ul>
-      <li data-zh="在手机上查看多个 Agent 的任务状态">Track multiple agents on a mobile dashboard</li>
-      <li data-zh="通过任务摘要了解结果和待确认事项">See a brief summary of results and decisions you need to make</li>
-     </ul>
-    </div>
-    <div>
-     <h3 data-zh="计划中">Planned</h3>
-     <ul>
-      <li data-zh="任务完成或需要你回复时, 在手机上收到提醒">Get a phone alert when work finishes or an agent needs a reply</li>
-      <li data-zh="出门后通过 Tailscale 连回 Mac, 继续下指令">Send follow-ups to your Mac over Tailscale while away</li>
-     </ul>
-    </div>
-    <div>
-     <h3 data-zh="探索中">Exploring</h3>
-     <ul>
-      <li data-zh="说出项目名, 切换到对应的 Agent 会话">Switch to an agent session by saying the project name</li>
-      <li data-zh="用原生手机 App 的桌面小组件查看任务进度">Check progress with a home screen widget in a native mobile app</li>
-     </ul>
-    </div>
-   </div>
-   <div class="roadmap-feedback">
-    <p data-zh="你最想用手机完成哪一步?">What would you like to do from your phone?</p>
-    <a href="https://github.com/RemoteTalkApp/RemoteTalk/issues" data-zh="在 GitHub 上提建议">Suggest a feature on GitHub</a>
-   </div>
-  </div>
- </section>
- <section id="privacy" aria-labelledby="privacy-heading">
-  <div class="wrap section faq">
-   <div>
-    <h2 id="privacy-heading" data-zh="哪些内容会离开 Mac?">What leaves your Mac?</h2>
-    <p data-zh="RemoteTalk 不收集使用统计, 不追踪你的操作, 也不会自动上传诊断日志.">We don’t collect usage statistics or track your activity. RemoteTalk never uploads diagnostic logs automatically.</p>
+
+ <section id="compatibility" aria-labelledby="faq-title">
+  <div class="wrap section split faq">
+   <div id="privacy">
+    <h2 id="faq-title" data-zh="常见问题">Common questions</h2>
+    <h3 data-zh="哪些内容会离开 Mac?">What leaves your Mac?</h3>
+    <p data-zh="本地识别在 Mac 上完成. 手机和 Mac 加密直连, 语音和草稿不经过配对服务器.">On-device speech runs on your Mac. The phone connects directly over an encrypted link. Voice and drafts never pass through the pairing server.</p>
+    <p data-zh="Pro 的云端识别会把录音发给你选择的服务. 即使使用本地识别, 开启 AI 整理或 AI 建议也可能在按 OK 前把文字发给你选择的模型.">Cloud speech in Pro sends audio to your chosen provider. Even with local speech, optional AI cleanup or suggestions can send text to your model before you press OK.</p>
     <a class="underline" href="privacy/" data-local data-zh="查看隐私政策">Read the privacy policy</a>
-   </div>
-   <div>
-    <article><h3 data-zh="本地识别">On-Device Recognition</h3>
-     <p data-zh="录音在 Mac 上识别. 关闭 AI 整理和 AI 建议后, RemoteTalk 也不会把文字发给 AI 服务.">Your Mac transcribes audio locally. With AI Cleanup and AI Suggestions off, RemoteTalk does not send text to AI services.</p></article>
-    <article><h3 data-zh="手机遥控">Phone remote</h3>
-     <p data-zh="手机和 Mac 加密直连. 配对需要联网, 语音和草稿不经过配对服务器.">Your phone connects directly to your Mac over an encrypted link. Pairing requires internet access. Audio and drafts never pass through the pairing server.</p>
-     <a class="underline" data-local href="privacy/#phone-remote" data-zh="了解配对和重连">How pairing and reconnection work</a></article>
-    <article><h3 data-zh="Pro 的 AI ASR">AI ASR in Pro</h3>
-     <p data-zh="松开语音键后, Mac 将录音直接发到你确认的语音识别地址. RemoteTalk 服务器不转发录音.">On release, your Mac sends the recording directly to the speech recognition URL you confirmed. RemoteTalk servers never relay your audio.</p></article>
-    <article><h3 data-zh="Pro 的 AI 整理和 AI 建议">AI Cleanup and AI Suggestions in Pro</h3>
-     <p data-zh="两项功能可分别开启. 即使语音在本地识别, 开启这些功能后, 草稿或识别文字也可能在按 OK 前直接发给你确认的文字模型服务.">Each feature is optional. Even with local recognition, enabling either can send draft or transcript text directly to the text service you approve before you press OK.</p></article>
-   </div>
-  </div>
- </section>
- <section id="compatibility" class="wrap section faq">
-   <div>
-    <h2 data-zh="开始前">Before you start</h2>
-    <article id="phone-remote">
-     <h3 id="phone-preview" data-zh="没有遥控器? 先用手机试试">No remote? Try your phone</h3>
-     <p data-zh="Basic 和 Pro 都支持直接用手机浏览器口述和修改指令, 无需安装手机 App.">In both Basic and Pro, you can dictate and edit prompts in your phone browser. No mobile app required.</p>
-     <p><a class="secondary" id="phone-build" href="https://github.com/RemoteTalkApp/RemoteTalk/releases/download/v0.6.4/RemoteTalk-0.6.4-arm64.zip" data-zh="下载 Mac 版">Download for Mac</a><span data-zh=", 解压后将 RemoteTalk 拖入应用程序并打开. 手机和 Mac 接入同一可信 Wi-Fi, 配对时需联网. 在 Mac 点 &quot;连接手机&quot;.">, unzip it and drag RemoteTalk to Applications. Open it, join the same trusted Wi-Fi on both devices and click Connect Phone. Pairing requires internet access.</span></p>
-     <p data-zh="用手机扫码, 在浏览器中允许使用麦克风. 核对两端的六位码, 一致后在 Mac 上点允许.">Scan the QR code with your phone and allow microphone access in the browser. Approve on your Mac only if the six digits match.</p>
-     <p data-zh="选中终端里的 Codex 或 Claude 输入框. 在手机上按住说话, 试试 &quot;只列出改动的文件&quot;. 松开后轻点草稿修改, 点完成保存, 按 OK 发送.">Focus a Codex or Claude prompt in your terminal. Hold to talk and say “List only the changed files.” Release, tap the draft to edit, then tap Done to save and OK to send.</p>
-    </article>
+     <a class="underline" data-local href="privacy/#phone-remote" data-zh="了解配对和重连">How pairing and reconnection work</a>
    </div>
    <div>
     <details open><summary data-zh="支持哪些设备?">What hardware do I need?</summary><p data-zh="需要运行 macOS 14 或更高版本的 Apple 芯片 Mac. 已实测 iPhone. 安卓手机可尝试用 Chrome 打开, 尚未做真机验证. 已测试小米蓝牙遥控器 2 和 G9N9N 蓝牙遥控器. 其他型号的语音和按键功能尚未验证.">Use an Apple silicon Mac with macOS 14 or later. We’ve tested iPhone. You can try Chrome on Android, but we haven’t tested an Android device yet. We’ve tested the Xiaomi Bluetooth Remote 2 and G9N9N. Voice and button support on other models is unverified.</p></details>
@@ -298,7 +280,27 @@
     <details><summary data-zh="如何安装 Basic 和激活 Pro?">How do I install Basic and activate Pro?</summary><p data-zh="先退出旧版. 解压已签名并经 Apple 公证的 ZIP, 将 RemoteTalk 拖入应用程序并打开. Basic 无需注册. 自编译版用户请改用官方版, 按提示重新授权. 有激活码时点 &quot;升级 Pro&quot;, 选择 &quot;已购买 · 激活 Pro&quot;, 输入激活码并点 &quot;激活&quot;.">Quit any older copy. Unzip the signed and notarized app, drag RemoteTalk to Applications and open it. Basic needs no account. If you built from source, switch to the official app and grant permissions again if prompted. Choose Upgrade to Pro, select Activate purchased Pro, enter your key and click Activate.</p>
      <a class="underline" href="https://github.com/RemoteTalkApp/RemoteTalk/releases/download/v0.6.4/RemoteTalk-0.6.4-arm64.zip" data-zh="下载官方版 (ZIP)">Download the official ZIP</a> · <a id="build" href="https://github.com/RemoteTalkApp/RemoteTalk#build-and-run" class="secondary" data-zh="获取 Basic 源码 ↗">Build Basic ↗</a>
     </details>
+    <details><summary data-zh="如何申请退款?">How do I request a refund?</summary>
+     <p><span data-zh="请用购买时的邮箱将订单信息发至 ">Send your order details from the email address used at checkout to </span><a href="mailto:support@remotetalkapp.com">support@remotetalkapp.com</a><span data-zh=", 我们会人工核对. ">. We review requests manually. </span><a data-local href="refund/" data-zh="查看退款政策">Read the refund policy</a></p>
+    </details>
    </div>
+  </div>
+ </section>
+ <section id="roadmap" aria-labelledby="roadmap-heading">
+  <div class="wrap section split">
+   <div>
+    <div class="edition-label" data-zh="产品路线图">Roadmap</div>
+    <h2 id="roadmap-heading" data-zh="手机遥控的下一步">What’s next for your phone?</h2>
+    <p data-zh="用手机发指令, 在 Mac 上看 Agent 状态. 我们计划把任务进度也带到手机上.">You can already send prompts from your phone. Agent status is available on Mac, with phone support planned.</p>
+    <a href="https://github.com/RemoteTalkApp/RemoteTalk/issues" data-zh="在 GitHub 上提建议">Suggest a feature on GitHub</a>
+   </div>
+   <div class="milestones">
+    <div><h3 data-zh="已上线">Available now</h3><p data-zh="手机扫码配对, 口述和编辑草稿, 切换 iTerm2 标签页和分屏.">Pair your phone, dictate and edit drafts, and switch iTerm2 tabs and panes.</p></div>
+    <div><h3 data-zh="下一步">Up next</h3><p data-zh="在手机上查看多个 Agent 的状态, 任务摘要和待确认事项.">See agent status, task summaries and pending decisions on your phone.</p></div>
+    <div><h3 data-zh="计划中">Planned</h3><p data-zh="手机提醒, 通过 Tailscale 远程连接 Mac.">Get phone alerts and reach your Mac remotely via Tailscale.</p></div>
+    <div><h3 data-zh="探索中">Exploring</h3><p data-zh="说出项目名切换会话, 用原生 App 小组件查看进度.">Switch by saying a project name and check progress in a native phone widget.</p></div>
+   </div>
+  </div>
  </section>
 </main>
 <footer>
@@ -310,6 +312,7 @@
    </div>
    <div>
     <h3 data-zh="产品">Product</h3>
+    <a data-local href="#phone-remote" data-zh="快速上手">Get started</a>
     <a data-local href="#app" data-zh="功能">Features</a>
     <a data-local href="#editions" data-zh="版本对比">Basic vs Pro</a>
     <a data-local href="#pricing" data-zh="价格与授权">Pricing &amp; licensing</a>
