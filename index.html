@@ -12,7 +12,7 @@
 <meta property="og:description" content="Dictate prompts to Codex CLI and Claude Code on Mac. Switch iTerm2 tabs and panes with your phone or Bluetooth voice remote, even in free RemoteTalk Basic.">
 <meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=3da00498fc">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=b331a85e63">
+<link rel="stylesheet" href="style.css?v=6a5a30c5c1">
 <script defer src="site.js?v=6d1ea642f2"></script>
 </head>
 <body>
@@ -23,7 +23,8 @@
     <a href="#demo" data-zh="使用演示">Demo</a>
     <a href="#app" data-zh="功能">Features</a>
     <a href="#pro-demo" data-zh="Pro 演示">Pro demo</a>
-    <a href="#editions" data-zh="版本与价格">Editions &amp; pricing</a>
+    <a href="#editions"><span data-zh="版本与价格">Editions &amp; pricing</span><span data-zh="价格">Pricing</span></a>
+    <a href="#roadmap" data-zh="路线图">Roadmap</a>
     <a href="#compatibility" data-zh="常见问题">FAQ</a>
    </div>
    <div class="actions">
@@ -89,9 +90,9 @@
     <h2 data-zh="开口写指令, 随手切会话">Dictate, edit, switch</h2>
     <article><h3 data-zh="340 组中英文开发词汇">340 English and Chinese term pairs</h3>
      <p data-zh="Basic 为 Mac 的本地语音识别加入开发词汇, 包括 &quot;GitHub 仓库&quot; 和 &quot;切换 Session&quot; 等中英文混合短语. 系统会尝试自动添加标点.">Basic gives Apple’s on-device speech model developer terms like GitHub, Docker and pull request. It also supports automatic punctuation and English terms in Mandarin prompts.</p></article>
-    <article><h3 data-zh="本地识别, 免费离线用">Free. Offline. Private.</h3>
+    <article id="local-speech"><h3 data-zh="本地识别, 免费离线用">Free. Offline. Private.</h3>
      <p data-zh="装好支持的 macOS 听写语言包即可离线识别. 无需账号、订阅或 API 密钥. Basic 不上传录音.">With a supported macOS dictation language installed, transcribe offline without an account, subscription or API key. Basic never uploads recordings.</p></article>
-    <article><h3 data-zh="免费切换 iTerm2 会话">Switch iTerm2 sessions for free</h3>
+    <article id="switch-tabs"><h3 data-zh="免费切换 iTerm2 会话">Switch iTerm2 sessions for free</h3>
      <p data-zh="长按左右切换标签页, 长按上下切换分屏. 默认按住 0.6 秒切换一次. 如果在录音或识别时用遥控器切换, 草稿会留在 RemoteTalk 里, 方便核对.">Hold Left or Right for tabs, Up or Down for panes. Each hold switches once after 0.6 seconds by default. If you switch while speaking or transcribing, RemoteTalk keeps the draft out of the new session.</p></article>
     <article><h3 data-zh="用拇指改稿">Edit from the remote</h3>
      <p data-zh="短按方向键移动光标. 退格, 换行和空格都可以分配给你顺手的按键.">Tap the D-pad to move the cursor. Choose which buttons handle backspace, spaces and line breaks.</p></article>
@@ -213,6 +214,50 @@
    </div>
   </div>
  </section>
+ <section id="roadmap" aria-labelledby="roadmap-heading">
+  <div class="wrap section">
+   <div>
+    <p class="edition-label" data-zh="产品路线图">Roadmap</p>
+    <h2 id="roadmap-heading" data-zh="从语音输入到掌控 AI Agent">From voice input to agent control</h2>
+    <p class="roadmap-intro" data-zh="我们希望你离开 Mac 后, 看一眼手机就知道哪个项目跑完了测试, 哪个 Agent 正在等你回复.">Our goal is to let you glance at your phone and see which project finished testing and which agent needs your input.</p>
+   </div>
+   <div class="milestones">
+    <div>
+     <h3 data-zh="已上线">Available now</h3>
+     <ul>
+      <li><a href="#phone-remote" data-zh="用手机扫码配对, 口述和修改指令">Pair your phone to dictate and edit prompts</a></li>
+      <li><a href="#local-speech" data-zh="在 Mac 上离线识别语音">Transcribe speech offline on your Mac</a></li>
+      <li><a href="#switch-tabs" data-zh="长按方向键切换 iTerm2 标签页和分屏">Hold an arrow key to switch iTerm2 tabs and panes</a></li>
+     </ul>
+    </div>
+    <div>
+     <h3 data-zh="下一步">Up next</h3>
+     <ul>
+      <li data-zh="在手机上查看多个 Agent 的任务状态">Track multiple agents on a mobile dashboard</li>
+      <li data-zh="通过任务摘要了解结果和待确认事项">See a brief summary of results and decisions you need to make</li>
+     </ul>
+    </div>
+    <div>
+     <h3 data-zh="计划中">Planned</h3>
+     <ul>
+      <li data-zh="任务完成或需要你回复时, 在手机上收到提醒">Get a phone alert when work finishes or an agent needs a reply</li>
+      <li data-zh="出门后通过 Tailscale 连回 Mac, 继续下指令">Send follow-ups to your Mac over Tailscale while away</li>
+     </ul>
+    </div>
+    <div>
+     <h3 data-zh="探索中">Exploring</h3>
+     <ul>
+      <li data-zh="说出项目名, 切换到对应的 Agent 会话">Switch to an agent session by saying the project name</li>
+      <li data-zh="用原生手机 App 的桌面小组件查看任务进度">Check progress with a home screen widget in a native mobile app</li>
+     </ul>
+    </div>
+   </div>
+   <div class="roadmap-feedback">
+    <p data-zh="你最想用手机完成哪一步?">What would you like to do from your phone?</p>
+    <a href="https://github.com/RemoteTalkApp/RemoteTalk/issues" data-zh="在 GitHub 上提建议">Suggest a feature on GitHub</a>
+   </div>
+  </div>
+ </section>
  <section id="privacy" aria-labelledby="privacy-heading">
   <div class="wrap section faq">
    <div>
@@ -266,6 +311,7 @@
     <a data-local href="#app" data-zh="功能">Features</a>
     <a data-local href="#editions" data-zh="版本对比">Basic vs Pro</a>
     <a data-local href="#pricing" data-zh="价格与授权">Pricing &amp; licensing</a>
+    <a data-local href="#roadmap" data-zh="产品路线图">Roadmap</a>
    </div>
    <div>
     <h3 data-zh="资源">Resources</h3>
