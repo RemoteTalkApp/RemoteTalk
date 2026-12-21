@@ -431,30 +431,24 @@ struct ControlPanel: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Button(language.text("检查连接", "Check Connection")) { session.checkConnection() }
             }
-            if PhoneRemote.available || session.frameBytes != nil || !session.candidates.isEmpty {
-                HStack {
-                    if let size = session.frameBytes {
-                        Text(language.text("ATVV 1.0 · 16 kHz · \(size) 字节/帧", "ATVV 1.0 · 16 kHz · \(size) bytes/frame"))
-                            .font(.callout).foregroundStyle(.secondary)
-                        Spacer()
-                        Button(language.text("更换遥控器", "Switch Remote")) { session.chooseAnother() }
-                            .disabled(session.recording || session.busy)
-                    } else {
-                        if !session.candidates.isEmpty {
-                            Menu(language.text("选择遥控器", "Choose Remote")) {
-                                ForEach(Array(session.candidates.enumerated()), id: \.offset) { index, name in
-                                    let title = name == "ATVV 遥控器" ? language.text(name, "ATVV remote") : name
-                                    Button("\(index + 1). \(title)") { session.selectRemote(index) }
-                                }
-                            }
-                            Spacer()
+            HStack {
+                if let size = session.frameBytes {
+                    Text(language.text("ATVV 1.0 · 16 kHz · \(size) 字节/帧", "ATVV 1.0 · 16 kHz · \(size) bytes/frame"))
+                        .font(.callout).foregroundStyle(.secondary)
+                    Spacer()
+                    Button(language.text("更换遥控器", "Switch Remote")) { session.chooseAnother() }
+                        .disabled(session.recording || session.busy)
+                } else if !session.candidates.isEmpty {
+                    Menu(language.text("选择遥控器", "Choose Remote")) {
+                        ForEach(Array(session.candidates.enumerated()), id: \.offset) { index, name in
+                            let title = name == "ATVV 遥控器" ? language.text(name, "ATVV remote") : name
+                            Button("\(index + 1). \(title)") { session.selectRemote(index) }
                         }
                     }
-                    if PhoneRemote.available {
-                        PhoneButton(phone: session.phone, language: language,
-                                    suggestPhone: session.frameBytes == nil && session.candidates.isEmpty)
-                    }
+                    Spacer()
                 }
+                PhoneButton(phone: session.phone, language: language,
+                            suggestPhone: session.frameBytes == nil && session.candidates.isEmpty)
             }
             HStack {
                 Text(language.text("松键后等待", "Wait after release"))

@@ -17,7 +17,7 @@
   <a href="https://remotetalkapp.com/">Website</a> · <a href="LICENSE">MIT</a>
 </p>
 
-Hold the mic button on your Bluetooth remote and say **“Fix the login timeout and rerun the tests.”** Release to see the draft in your terminal. Edit it there, then press **OK** to send.
+Hold the mic button on your phone or Bluetooth remote and say **“Fix the login timeout and rerun the tests.”** Release to review the draft on your phone or in your terminal, then press **OK** to send.
 
 While Codex runs the tests, hold **Right** to switch to the next iTerm2 tab or **Down** to switch to the next pane in the current tab. Both shortcuts are free in Basic.
 
@@ -25,7 +25,7 @@ While Codex runs the tests, hold **Right** to switch to the next iTerm2 tab or *
   <a href="https://remotetalkapp.com/#demo"><img src="assets/basic-en.png" width="500" alt="RemoteTalk Basic on macOS with a draft ready for review. Watch the Basic demo."></a>
 </p>
 
-RemoteTalk is a Mac menu bar app. Try [your phone (beta)](#your-first-prompt) or use a [compatible voice remote](#what-you-need). You can keep your usual input method and microphone. Basic runs on your Mac without a RemoteTalk account, API key or virtual audio driver.
+RemoteTalk is a Mac menu bar app. Try [your phone](#your-first-prompt) or use a [compatible voice remote](#what-you-need). You can keep your usual input method and microphone. Basic runs on your Mac without a RemoteTalk account, API key or virtual audio driver.
 
 ## What you get in Basic
 
@@ -38,6 +38,7 @@ RemoteTalk is a Mac menu bar app. Try [your phone (beta)](#your-first-prompt) or
 | | Compatibility |
 | --- | --- |
 | Mac | Apple silicon, macOS 14 or later. The included Makefile targets arm64. |
+| Phone remote | Tested on iPhone. You can try Chrome on Android, but we haven’t tested an Android device yet. |
 | Tested remotes | Xiaomi Bluetooth Remote 2 (RC001) and Chromecast Voice Remote (G9N9N). |
 | Terminal | Tested with Codex CLI and Claude Code in iTerm2. RemoteTalk also recognizes Terminal, Ghostty, kitty, Alacritty, WezTerm and Warp. Shortcuts can vary. |
 | Local speech | A language supported by on-device speech recognition on your Mac. |
@@ -64,13 +65,7 @@ Click the RemoteTalk logo in the top left and choose **Copy version info** for t
 
 ## Your first prompt
 
-### No remote? Try your phone (beta)
-
-After building, use this command instead of the usual launch command. Quit any running copy from the menu bar first. Run it in the project directory to show the phone option for this session.
-
-```sh
-open --env REMOTETALK_PHONE_PREVIEW=1 .build/RemoteTalk.app
-```
+### No remote? Try your phone
 
 1. Connect both devices to the same trusted Wi-Fi with internet access for pairing. No mobile app or Bluetooth remote is required. Click **Connect Phone** on your Mac and scan the QR code with your phone.
 2. Allow microphone access in the browser. Approve on your Mac only if the six digits match. Keep the code and link private.
@@ -118,6 +113,7 @@ This repository contains **Basic**. [Watch the Basic demo (32s)](https://remotet
 | --- | :---: | :---: |
 | On-device dictation and 340 bilingual term pairs | Yes | Yes |
 | Remote editing, custom buttons, replay and optional history | Yes | Yes |
+| Pair a phone to dictate and edit drafts | Yes | Yes |
 | Hold arrows to switch iTerm2 tabs and panes | Yes | Yes |
 | Hold OK for an iTerm2 session list with per-pane status | — | Yes |
 | Optional iTerm2 agent counts in the menu bar | — | Yes |

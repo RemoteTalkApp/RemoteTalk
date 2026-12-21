@@ -29,13 +29,10 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
     var sent: ((Bool) -> Void)?
     private let origin: URL
 
-    // Keep the unfinished preview out of normal launches. Loopback is for same-Mac tests.
-    static let preview = ProcessInfo.processInfo.environment["REMOTETALK_PHONE_PREVIEW"]
-    static var available: Bool { preview == "1" || preview == "local" }
-
     init(origin: URL? = nil) {
-        self.origin = origin ?? URL(string: Self.preview == "local" ? "http://127.0.0.1:8787" :
-                                     "https://phone.remotetalkapp.com")!
+        // Loopback is only for same-Mac testing with a local Worker.
+        let local = ProcessInfo.processInfo.environment["REMOTETALK_PHONE_PREVIEW"] == "local"
+        self.origin = origin ?? URL(string: local ? "http://127.0.0.1:8787" : "https://phone.remotetalkapp.com")!
         super.init()
         for event in [NSWorkspace.willSleepNotification, NSWorkspace.sessionDidResignActiveNotification] {
             NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(suspend), name: event, object: nil)
@@ -290,7 +287,7 @@ struct PhoneButton: View {
         if suggestPhone {
             Text(phone.state == .connected
                  ? language.text("请选中终端输入框, 在手机上按住说话", "Focus a terminal prompt, then hold to talk on your phone.")
-                 : language.text("没有遥控器? 先用手机试试 (测试版)", "No remote? Try your phone (beta)."))
+                 : language.text("没有遥控器? 先用手机试试", "No remote? Try your phone."))
                 .font(.callout).foregroundStyle(.secondary)
             Spacer()
         }
@@ -304,7 +301,7 @@ struct PhoneButton: View {
         // A transient popover dismisses when a permission panel returns focus to the Mac.
         .sheet(isPresented: $visible) {
             VStack(spacing: 14) {
-                Text(language.text("手机遥控器 (测试版)", "Phone Remote (Beta)")).font(.headline)
+                Text(language.text("手机遥控器", "Phone Remote")).font(.headline)
                 switch phone.state {
                 case .opening: ProgressView()
                 case .scan:

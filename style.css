@@ -107,9 +107,8 @@ td.excluded{color:var(--soft);font-weight:400}
 #pro-preview summary{width:fit-content;font-size:17px;align-items:center}
 #pro-preview figure{margin:32px auto 0}
 .faq{grid-template-columns:1fr 1.48fr;gap:7%;align-items:start}
-#phone-preview{margin-top:32px;scroll-margin-top:24px}
-#phone-preview h3{color:var(--teal)}
-#phone-preview code{display:block;margin-top:12px;padding:12px 14px;border-radius:8px;background:#e0efea;overflow-wrap:anywhere;font:14px/1.5 var(--mono)}
+#phone-remote{margin-top:32px;scroll-margin-top:24px}
+#phone-remote h3{color:var(--teal)}
 details{border-bottom:1px solid var(--line);padding-block:24px}
 details:first-child{padding-top:6px}
 summary{font-size:21px;font-weight:550;cursor:pointer;display:flex;justify-content:space-between;gap:15px;line-height:1.3;letter-spacing:-.02em}
