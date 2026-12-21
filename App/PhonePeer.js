@@ -149,6 +149,7 @@ globalThis.PhonePeer = (() => {
         if (hidden) {
           if (pending) return
           arm(Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2,"0")).join(""))
+          events.suspended?.({key:pending.key, until:pending.until})
           active.link.background(true, pending.key)
         } else if (pending && !pending.returning) {
           if (Date.now() >= pending.until) return close("connected")
