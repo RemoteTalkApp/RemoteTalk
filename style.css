@@ -32,7 +32,7 @@ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:#54dbbb35
 nav a,nav button{display:flex;align-items:center;min-height:44px}
 .split{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:7%;align-items:center}
 .platform{line-height:1.5}
-.workflow{position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:1.16}
+.workflow{position:relative;isolation:isolate;pointer-events:none;container-type:inline-size;aspect-ratio:1.16}
 .workflow:before{content:"";position:absolute;inset:-18%;background:radial-gradient(#a0ffe233 1px,transparent 1px) center/19px 19px;mask-image:radial-gradient(ellipse,#000 35%,transparent 72%);z-index:-1}
 .terminal,.handset{border:1px solid #385354;border-radius:3.5cqw;overflow:hidden;background:#07141a;box-shadow:0 28px 58px #0006}
 .terminal{width:92%;margin-top:2%;font:3.25cqw/1.5 var(--mono)}
