@@ -283,9 +283,17 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
 struct PhoneButton: View {
     @ObservedObject var phone: PhoneRemote
     let language: InterfaceLanguage
+    let suggestPhone: Bool
     @State private var visible = false
 
     var body: some View {
+        if suggestPhone {
+            Text(phone.state == .connected
+                 ? language.text("请选中终端输入框, 在手机上按住说话", "Focus a terminal prompt, then hold to talk on your phone.")
+                 : language.text("没有遥控器? 先用手机试试 (测试版)", "No remote? Try your phone (beta)."))
+                .font(.callout).foregroundStyle(.secondary)
+            Spacer()
+        }
         Button {
             if phone.state != .connected { phone.pair() }
             visible = true
@@ -296,7 +304,7 @@ struct PhoneButton: View {
         // A transient popover dismisses when a permission panel returns focus to the Mac.
         .sheet(isPresented: $visible) {
             VStack(spacing: 14) {
-                Text(language.text("手机遥控器", "Phone Remote")).font(.headline)
+                Text(language.text("手机遥控器 (测试版)", "Phone Remote (Beta)")).font(.headline)
                 switch phone.state {
                 case .opening: ProgressView()
                 case .scan:
@@ -304,8 +312,11 @@ struct PhoneButton: View {
                         Image(nsImage: code).interpolation(.none).resizable().frame(width: 208, height: 208)
                             .padding(16).background(.white)
                     }
-                    Text(language.text("同一局域网内用手机相机扫码. 二维码 90 秒内有效.",
-                                       "Scan with your camera on the same network. The code expires in 90 seconds."))
+                    Text(language.text("用同一网络中的手机扫码, 90 秒内有效. 请勿分享二维码.",
+                                       "Scan on the same network within 90 seconds. Keep this code private."))
+                    Text(language.text("确认前, 扫码设备就能看到 Mac 的局域网地址.",
+                                       "The scanning device can see your Mac’s local IP addresses before approval."))
+                        .font(.callout).foregroundStyle(.secondary)
                 case .approve(let digits):
                     Text(digits).font(.system(size: 32, weight: .medium, design: .monospaced))
                     Text(language.text("核对手机上的数字后再允许. 手机可使用 Mac 当前的语音服务, 切换 iTerm2 会话和发送终端指令.",
@@ -320,6 +331,10 @@ struct PhoneButton: View {
                     Text(language.text("请检查两端的本地网络权限和 Wi-Fi, 再重新配对.", "Check local network permissions and Wi-Fi on both devices, then pair again."))
                     Button(language.text("重新配对", "Pair again")) { phone.pair() }
                 }
+                Link(language.text("手机遥控隐私说明", "Phone remote privacy"),
+                     destination: URL(string: language.text("https://remotetalkapp.com/privacy/?lang=zh#phone-remote",
+                                                           "https://remotetalkapp.com/privacy/#phone-remote"))!)
+                    .font(.callout)
                 Button(phone.state == .connected ? language.text("断开", "Disconnect") : language.text("取消", "Cancel")) {
                     phone.disconnect()
                     visible = false

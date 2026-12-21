@@ -25,7 +25,7 @@ While Codex runs the tests, hold **Right** to switch to the next iTerm2 tab or *
   <a href="https://remotetalkapp.com/#demo"><img src="assets/basic-en.png" width="500" alt="RemoteTalk Basic on macOS with a draft ready for review. Watch the Basic demo."></a>
 </p>
 
-RemoteTalk is a Mac menu bar app. Bring your own [compatible voice remote](#what-you-need). You can keep your usual input method and microphone. Basic runs on your Mac without a RemoteTalk account, API key or virtual audio driver.
+RemoteTalk is a Mac menu bar app. Try [your phone (beta)](#your-first-prompt) or use a [compatible voice remote](#what-you-need). You can keep your usual input method and microphone. Basic runs on your Mac without a RemoteTalk account, API key or virtual audio driver.
 
 ## What you get in Basic
 
@@ -63,6 +63,21 @@ The tests use simulated inputs and need no remote or API key. For everyday use, 
 Click the RemoteTalk logo in the top left and choose **Copy version info** for the version, build number and Git revision. You can also run `.build/RemoteTalk.app/Contents/MacOS/RemoteTalk --version`. A `-modified` suffix indicates local changes at build time. Builds without Git metadata show `unknown`.
 
 ## Your first prompt
+
+### No remote? Try your phone (beta)
+
+After building, use this command instead of the usual launch command. Quit any running copy from the menu bar first. Run it in the project directory to show the phone option for this session.
+
+```sh
+open --env REMOTETALK_PHONE_PREVIEW=1 .build/RemoteTalk.app
+```
+
+1. Connect both devices to the same trusted Wi-Fi with internet access for pairing. No mobile app or Bluetooth remote is required. Click **Connect Phone** on your Mac and scan the QR code with your phone.
+2. Allow microphone access in the browser. Approve on your Mac only if the six digits match. Keep the code and link private.
+3. Allow Accessibility and on-device Speech Recognition on your Mac when prompted. Focus a Codex CLI or Claude Code prompt. Hold the talk button on your phone and say **“List only the changed files.”**
+4. Release, tap the draft to edit and tap **Done** to save. Check the text before pressing **OK** to send. Tap **Disconnect** when finished. [Phone remote privacy](https://remotetalkapp.com/privacy/#phone-remote)
+
+### Use a Bluetooth remote
 
 1. Pair the remote in **System Settings > Bluetooth**. For the RC001, hold **Home + Menu** and look for `MI RC`.
 2. Open RemoteTalk from the waveform in the menu bar. Allow Bluetooth and select your remote if prompted. Wait for **Ready for push-to-talk**.

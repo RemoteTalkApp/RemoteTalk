@@ -25,7 +25,7 @@
   <a href="https://remotetalkapp.com/?lang=zh#demo"><img src="assets/basic-zh.png" width="470" alt="RemoteTalk Basic 中文界面, 草稿等待核对. 点击观看 Basic 演示."></a>
 </p>
 
-RemoteTalk 是一款 Mac 菜单栏应用, 需要自备[兼容的蓝牙语音遥控器](#准备工作). 你可以继续用原来的输入法和麦克风. Basic 在 Mac 上完成识别, 无需注册 RemoteTalk 账号, 也不用提供 API 密钥或安装虚拟音频驱动.
+RemoteTalk 是一款 Mac 菜单栏应用, 可以[用手机试用](#说出第一条指令), 也可以用[兼容的蓝牙语音遥控器](#准备工作). 你可以继续用原来的输入法和麦克风. Basic 在 Mac 上完成识别, 无需注册 RemoteTalk 账号, 也不用提供 API 密钥或安装虚拟音频驱动.
 
 ## Basic 免费提供哪些功能
 
@@ -63,6 +63,21 @@ open .build/RemoteTalk.app
 点窗口左上角的 RemoteTalk 图标, 选择 **复制版本信息**, 即可复制版本号、构建号和 Git 提交. 也可以运行 `.build/RemoteTalk.app/Contents/MacOS/RemoteTalk --version`. `-modified` 表示编译时工作区有改动, `unknown` 表示没有可用的 Git 信息.
 
 ## 说出第一条指令
+
+### 没有遥控器? 先用手机试试 (测试版)
+
+编译完成后, 可用下面的命令代替普通启动命令. 如果 RemoteTalk 已打开, 先从菜单栏退出. 在项目目录运行, 本次启动才会显示手机入口.
+
+```sh
+open --env REMOTETALK_PHONE_PREVIEW=1 .build/RemoteTalk.app
+```
+
+1. 手机和 Mac 连接同一可信 Wi-Fi. 配对需要联网, 无需安装手机 App 或配对蓝牙遥控器. 在 Mac 点 **连接手机**, 用手机相机扫描二维码.
+2. 在浏览器允许使用麦克风. 核对两端的六位码, 数字一致才在 Mac 上点 **允许**. 不要分享二维码或链接.
+3. 按提示允许 Mac 使用辅助功能和本地语音识别. 选中 Codex CLI 或 Claude Code 的输入框, 在手机上按住说话, 试试 **"只列出改动的文件"**.
+4. 松开后在手机上轻点草稿修改, 点 **完成** 保存. 核对后按 **OK** 发送. 用完点 **断开**. [手机遥控隐私说明](https://remotetalkapp.com/privacy/?lang=zh#phone-remote)
+
+### 使用蓝牙遥控器
 
 1. 在 **系统设置 > 蓝牙** 配对遥控器. 小米 RC001 同时长按 **主页 + 菜单**, 选择 `MI RC`.
 2. 点菜单栏里的声波图标, 允许蓝牙访问. 界面默认英文, 点击顶部的 **中文** 可切换语言. 如果出现多个遥控器, 选择你要用的那只. 等待显示 **支持按住说话, 松开后识别**.

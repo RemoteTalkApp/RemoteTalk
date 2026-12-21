@@ -12,8 +12,8 @@
 <meta property="og:description" content="Dictate prompts to Codex CLI and Claude Code on Mac. Switch iTerm2 tabs and panes with your own Bluetooth voice remote, even in free RemoteTalk Basic.">
 <meta property="og:image" content="https://remotetalkapp.com/assets/poster-en.jpg?v=3da00498fc">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=803560c703">
-<script defer src="site.js?v=cfc1c5262f"></script>
+<link rel="stylesheet" href="style.css?v=bff6e2baf7">
+<script defer src="site.js?v=6d1ea642f2"></script>
 </head>
 <body>
 <header id="top">
@@ -43,7 +43,7 @@
      <a id="watch" class="primary" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5a1 1 0 0 1 1.5-.9l9.1 5.5a1 1 0 0 1 0 1.8l-9.1 5.5a1 1 0 0 1-1.5-.9Z"/></svg><span data-zh="观看 Basic 演示">Watch Basic</span><time>0:32</time></a>
      <a id="build" href="https://github.com/RemoteTalkApp/RemoteTalk#build-and-run" class="secondary" data-zh="获取 Basic 源码 ↗">Build Basic ↗</a>
     </div>
-    <div class="requirement"><span data-zh="仅提供软件, 需自备">Software only. Bring your own </span><a href="#compatibility" data-zh="兼容的蓝牙语音遥控器">compatible voice remote</a>.</div>
+    <div class="requirement"><a href="#compatibility" data-zh="查看兼容的蓝牙遥控器">Compatible Bluetooth remotes</a> · <a href="#phone-preview" data-zh="没有遥控器? 试试手机 (测试版)">No remote? Try your phone (beta)</a></div>
     <div class="availability"><span class="dot"></span><span data-zh="Basic 免费开源">Free, open-source Basic</span><i></i>macOS 14+<i></i>Apple silicon</div>
    </div>
    <div class="workflow" aria-hidden="true">
@@ -222,7 +222,10 @@
    </div>
    <div>
     <article><h3 data-zh="本地识别">On-Device Recognition</h3>
-     <p data-zh="录音在 Mac 上识别. 关闭 AI 整理和 AI 建议后, RemoteTalk 也不会把文字发给 AI 服务.">Your Mac transcribes the audio locally. With AI Cleanup and AI Suggestions off, RemoteTalk keeps the text on your Mac too.</p></article>
+     <p data-zh="录音在 Mac 上识别. 关闭 AI 整理和 AI 建议后, RemoteTalk 也不会把文字发给 AI 服务.">Your Mac transcribes audio locally. With AI Cleanup and AI Suggestions off, RemoteTalk does not send text to AI services.</p></article>
+    <article><h3 data-zh="手机遥控 (测试版)">Phone remote (beta)</h3>
+     <p data-zh="手机和 Mac 加密直连. 配对需要联网, 语音和草稿不经过配对服务器.">Your phone connects directly to your Mac over an encrypted link. Pairing requires internet access. Audio and drafts never pass through the pairing server.</p>
+     <a class="underline" data-local href="privacy/#phone-remote" data-zh="了解配对和重连">How pairing and reconnection work</a></article>
     <article><h3 data-zh="Pro 的 AI ASR">AI ASR in Pro</h3>
      <p data-zh="松开语音键后, Mac 将录音直接发到你确认的语音识别地址. RemoteTalk 服务器不转发录音.">On release, your Mac sends the recording directly to the speech recognition URL you confirmed. RemoteTalk servers never relay your audio.</p></article>
     <article><h3 data-zh="Pro 的 AI 整理和 AI 建议">AI Cleanup and AI Suggestions in Pro</h3>
@@ -231,11 +234,21 @@
   </div>
  </section>
  <section id="compatibility" class="wrap section faq">
-   <h2 data-zh="开始前">Before you start</h2>
    <div>
-    <details open><summary data-zh="支持哪些设备?">What hardware do I need?</summary><p data-zh="需要运行 macOS 14 或更高版本的 Apple 芯片 Mac. 已测试小米蓝牙遥控器 2 和 G9N9N 蓝牙遥控器. 其他蓝牙遥控器的语音和按键功能尚未验证. 遥控器需自备.">Use an Apple silicon Mac with macOS 14 or later. We’ve tested the Xiaomi Bluetooth Remote 2 and the G9N9N Bluetooth Remote. Voice and button support on other models is unverified. Bring your own remote.</p></details>
+    <h2 data-zh="开始前">Before you start</h2>
+    <article id="phone-preview">
+     <h3 data-zh="没有遥控器? 先用手机试试">No remote? Try your phone</h3>
+     <p data-zh="手机遥控测试版让你用浏览器口述和修改指令, 无需安装手机 App.">The phone remote beta lets you dictate and edit prompts in your browser. No mobile app required.</p>
+     <p><a class="secondary" id="phone-build" href="https://github.com/RemoteTalkApp/RemoteTalk#build-and-run" data-zh="编译最新版 Basic">Build the latest Basic</a><span data-zh=" 后, 退出已运行的 RemoteTalk. 在项目目录运行以下命令, 仅本次启动显示手机入口."> and quit any running copy. In the project directory, run this command to enable the beta for this session.</span></p>
+     <code>open --env REMOTETALK_PHONE_PREVIEW=1 .build/RemoteTalk.app</code>
+     <p data-zh="两端接入同一 Wi-Fi. 在 Mac 点 &quot;连接手机&quot;, 用手机扫码并允许使用麦克风. 六位码一致才批准连接.">Join the same Wi-Fi on both devices. Click Connect Phone on your Mac, scan the QR code and allow microphone access. Approve only if the six digits match.</p>
+     <p data-zh="选中终端里的 Codex 或 Claude 输入框. 在手机上按住说话, 试试 &quot;只列出改动的文件&quot;. 松开后轻点草稿修改, 点完成保存, 按 OK 发送.">Focus a Codex or Claude prompt in your terminal. Hold to talk and say “List only the changed files.” Release, tap the draft to edit, then tap Done to save and OK to send.</p>
+    </article>
+   </div>
+   <div>
+    <details open><summary data-zh="支持哪些设备?">What hardware do I need?</summary><p data-zh="需要运行 macOS 14 或更高版本的 Apple 芯片 Mac. 可用手机遥控测试版, 或自备蓝牙遥控器. 已测试小米蓝牙遥控器 2 和 G9N9N 蓝牙遥控器. 其他型号的语音和按键功能尚未验证.">Use an Apple silicon Mac with macOS 14 or later. Try the phone remote beta or use your own Bluetooth remote. We’ve tested the Xiaomi Bluetooth Remote 2 and G9N9N. Voice and button support on other models is unverified.</p></details>
     <details><summary data-zh="支持哪些应用?">Where can I dictate?</summary><p data-zh="支持 Terminal, iTerm2, Ghostty, kitty, Alacritty, WezTerm 和 Warp. 换行等快捷键可能因终端而异. 其他应用可手动复制草稿.">RemoteTalk targets Terminal, iTerm2, Ghostty, kitty, Alacritty, WezTerm and Warp. Shortcuts can vary. For other apps, copy the draft manually.</p></details>
-    <details><summary data-zh="需要更改系统麦克风吗?">Do I need to change my Mac’s microphone?</summary><p data-zh="不用, 也无需另装输入法. RemoteTalk 通过蓝牙直接接收遥控器音频. 耳机或内置麦克风可以照常使用. 首次设置时按提示允许蓝牙和辅助功能, 部分功能还需要输入监控和语音识别权限.">No. You can also keep your usual input method. RemoteTalk receives audio directly over Bluetooth. You can keep using your headset or built-in microphone. Allow Bluetooth and Accessibility during setup, plus Input Monitoring and Speech Recognition when prompted.</p></details>
+    <details><summary data-zh="需要更改系统麦克风吗?">Do I need to change my Mac’s microphone?</summary><p data-zh="不用, 也无需另装输入法. 手机遥控使用手机麦克风, 蓝牙遥控器使用自带麦克风. 耳机或内置麦克风可以照常使用. 按提示允许辅助功能和语音识别. 蓝牙遥控器另需蓝牙权限, 部分按键需要输入监控.">No. You can also keep your usual input method. RemoteTalk uses the microphone in your phone or Bluetooth remote. You can keep using your headset or built-in microphone. Allow Accessibility and Speech Recognition when prompted. A physical remote also needs Bluetooth and some buttons require Input Monitoring.</p></details>
     <details><summary data-zh="可以免费试用 Pro 吗?">Can I try Pro for free?</summary><p data-zh="Pro 仍在内测. 受邀用户在应用内验证邮箱即可试用 7 天, 无需绑卡. 到期后自动回到 Basic, 词库和设置仍保留.">Pro is in private testing. Invited users can verify their email in the app for a seven-day trial. No card is required. When the trial ends, the app returns to Basic and keeps your dictionaries and settings.</p></details>
     <details><summary data-zh="如何更新?">How do updates work?</summary><p data-zh="自行编译的 Basic 需要手动更新. 官网直装版计划通过 Sparkle 每天检查一次更新, 符合条件的新版会在退出时安装. 可在应用内关闭自动检查或下载.">Update a source build of Basic manually. The planned direct download uses Sparkle to check daily and install eligible updates when you quit. You can turn automatic checks or downloads off in the app.</p></details>
     <details><summary data-zh="如何安装 Basic?">How do I install Basic?</summary><p data-zh="可按 GitHub 上的步骤在 Mac 上编译 Basic. 暂未提供预编译安装包.">Follow the instructions on GitHub to build Basic on your Mac. A prebuilt installer is not yet available.</p><a class="underline" href="https://github.com/RemoteTalkApp/RemoteTalk" data-zh="查看 Basic 源码和编译说明 ↗">Get the source and build instructions ↗</a></details>

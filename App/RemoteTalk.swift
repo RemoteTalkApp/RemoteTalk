@@ -447,10 +447,13 @@ struct ControlPanel: View {
                                     Button("\(index + 1). \(title)") { session.selectRemote(index) }
                                 }
                             }
+                            Spacer()
                         }
-                        Spacer()
                     }
-                    if PhoneRemote.available { PhoneButton(phone: session.phone, language: language) }
+                    if PhoneRemote.available {
+                        PhoneButton(phone: session.phone, language: language,
+                                    suggestPhone: session.frameBytes == nil && session.candidates.isEmpty)
+                    }
                 }
             }
             HStack {
