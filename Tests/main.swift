@@ -858,6 +858,28 @@ do {
     }
 }
 
+do {
+    var link = PhoneInput()
+    let audio = Data(repeating: 1, count: 3200)
+    check(!link.replaceDraft("x", cursorUTF16: 1, id: UUID()), "ignore unpaired keyboard input")
+    link.approve()
+    check(link.start() && link.append(audio), "start keyboard review fixture")
+    let id = link.finish()!.id
+    check(!link.replaceDraft("x", cursorUTF16: 1, id: id) && link.review("原文", id: id), "require a recognized draft before editing")
+    let revised = "修🐞\nGitHub: OK"
+    check(!link.replaceDraft(revised, cursorUTF16: 3, id: UUID()), "reject an edit for a different recording")
+    check(!link.replaceDraft(revised, cursorUTF16: 2, id: id) &&
+          !link.replaceDraft("e\u{301}", cursorUTF16: 1, id: id), "require a complete grapheme at the keyboard cursor")
+    for bad in ["x\r", "x\u{1B}[A", "x\t", "x\u{0085}", "x\u{2028}", String(repeating: "键", count: 2731)] {
+        check(!link.replaceDraft(bad, cursorUTF16: 0, id: id) && link.text == "原文", "reject control characters or oversized edits without replacing text")
+    }
+    check(link.replaceDraft("", cursorUTF16: 0, id: id) && link.takeDraft() == nil, "empty edits cannot submit")
+    check(link.replaceDraft(revised, cursorUTF16: 3, id: id) && link.cursor == 2, "map the native UTF-16 cursor to Swift characters")
+    link.edit("delete")
+    check(link.takeDraft() == "修\nGitHub: OK" && !link.replaceDraft("again", cursorUTF16: 5, id: id),
+          "remote keys continue at the edited cursor and consumed drafts stay closed")
+}
+
 // Phone input must stay inert before Mac approval and after cancellation.
 do {
     var link = PhoneInput()

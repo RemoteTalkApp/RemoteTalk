@@ -4,6 +4,12 @@ import CoreImage.CIFilterBuiltins
 
 @MainActor
 final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKNavigationDelegate {
+    private struct DraftEdit: Decodable {
+        let id: UUID
+        let text: String
+        let cursor: Int
+    }
+
     enum State: Equatable { case off, opening, scan, approve(String), connected, failed }
     @Published private(set) var state = State.off
     private(set) var failureStage: String?
@@ -64,7 +70,8 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
             open(dc) {channel = dc},
             close(stage) {post("closed:" + stage)},
             message(data) {
-                if (typeof data === "string" && data.length <= 32) post(data === "ready" || data.startsWith("closed:") ? "invalid" : data)
+                if (typeof data === "string" && data.startsWith("edit:") && data.length <= 16512) post(data)
+                else if (typeof data === "string" && data.length <= 32) post(data === "ready" || data.startsWith("closed:") ? "invalid" : data)
                 else if (data instanceof ArrayBuffer && data.byteLength <= 8192)
                     post("pcm:" + btoa(String.fromCharCode(...new Uint8Array(data))))
                 else post("closed")
@@ -138,7 +145,8 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
     private func reply(_ kind: String) {
         guard input.approved else { return }
         let split = input.text.index(input.text.startIndex, offsetBy: input.cursor)
-        let data = ["kind": kind, "left": String(input.text[..<split]), "right": String(input.text[split...])]
+        var data = ["kind": kind, "left": String(input.text[..<split]), "right": String(input.text[split...])]
+        data["draftID"] = input.reviewID?.uuidString
         page?.callAsyncJavaScript("window.reply(data)", arguments: ["data": data], in: nil, in: .page)
     }
 
@@ -187,6 +195,15 @@ final class PhoneRemote: NSObject, ObservableObject, WKScriptMessageHandler, WKN
                   SessionNavigation.isITerm(NSWorkspace.shared.frontmostApplication?.bundleIdentifier ?? ""),
                   let terminal = Terminal.focused() else { cancel("focus"); return }
             cancel(terminal.navigate(direction) ? "switched" : "focus")
+        } else if key.hasPrefix("edit:"), input.reviewing {
+            guard let edit = try? JSONDecoder().decode(DraftEdit.self, from: Data(key.dropFirst(5).utf8)),
+                  input.replaceDraft(edit.text, cursorUTF16: edit.cursor, id: edit.id) else {
+                reply("editRejected")
+                return
+            }
+            // Keep the original DraftTarget, even if the Mac changed panes during editing.
+            updateDraft?(input.text)
+            reply("edited")
         } else if key == "send", let draft = input.takeDraft() {
             submission = Task { [weak self] in
                 guard let self, !Task.isCancelled else { return }

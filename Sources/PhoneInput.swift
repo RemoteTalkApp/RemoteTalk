@@ -8,7 +8,8 @@ struct PhoneInput {
     private(set) var pending: UUID?
     private(set) var text = ""
     private(set) var cursor = 0
-    private(set) var reviewing = false
+    private(set) var reviewID: UUID?
+    var reviewing: Bool { reviewID != nil }
 
     mutating func approve() { approved = true }
     mutating func disconnect() { self = PhoneInput() }
@@ -49,9 +50,26 @@ struct PhoneInput {
     mutating func review(_ draft: String, id: UUID) -> Bool {
         guard pending == id, let line = Draft.clean(draft), line.utf8.count <= 8192 else { return false }
         pending = nil
-        reviewing = true
+        reviewID = id
         text = line
         cursor = line.count
+        return true
+    }
+
+    // Textarea selection offsets use UTF-16. Remote buttons operate on whole characters.
+    mutating func replaceDraft(_ value: String, cursorUTF16: Int, id: UUID) -> Bool {
+        guard approved, reviewID == id, value.utf8.count <= 8192,
+              value.unicodeScalars.allSatisfy({ scalar in
+                  switch scalar.value {
+                  case 0...9, 11...31, 127...159, 0x2028, 0x2029: return false
+                  default: return true
+                  }
+              }),
+              (0...value.utf16.count).contains(cursorUTF16),
+              let point = String.Index(value.utf16.index(value.utf16.startIndex, offsetBy: cursorUTF16), within: value)
+        else { return false }
+        text = value
+        cursor = value.distance(from: value.startIndex, to: point)
         return true
     }
 
